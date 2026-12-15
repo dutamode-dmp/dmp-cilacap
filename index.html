@@ -394,6 +394,44 @@ ol.st{padding-left:20px;margin:10px 0} ol.st li{margin:6px 0}
 .hb,.hb-r{min-width:0;max-width:100%}
 .card{min-width:0}
 
+/* login: ikon mata */
+.pwbox{position:relative}.pwbox input{padding-right:48px}
+.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;background:none;color:var(--mut);border-radius:10px;display:grid;place-items:center}
+.eye:hover{color:var(--ink);background:var(--soft2)} .eye .eye-off{display:none} .eye.on .eye-off{display:block} .eye.on .eye-on{display:none}
+
+/* ===== dashboard karyawan 3x3 ===== */
+.hero{padding:18px}.hero-b{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.d9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.t9{position:relative;aspect-ratio:1/1.02;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:12px 10px 10px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);transition:transform .18s,box-shadow .2s,border-color .2s;min-width:0;overflow:hidden;--ac:var(--g)}
+.t9:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--ac) 50%,var(--line));box-shadow:0 14px 28px -16px color-mix(in srgb,var(--ac) 60%,transparent)}
+.t9:active{transform:scale(.96)}
+.t9-ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:color-mix(in srgb,var(--ac) 16%,var(--card));flex:none}
+.t9 b{font-size:13.5px;line-height:1.15;margin-top:8px;max-width:100%}
+.t9-s{font-size:11px;line-height:1.25;color:var(--mut);max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;min-height:2.5em}
+.t9 .bdg{position:absolute;right:8px;top:8px}
+.t9.c1{--ac:#1B8A3D}.t9.c2{--ac:#3B82F6}.t9.c3{--ac:#F4B400}.t9.c4{--ac:#8B5CF6}.t9.c5{--ac:#D7372B}.t9.c6{--ac:#0EA5A4}.t9.c7{--ac:#F97316}.t9.c8{--ac:#10B981}.t9.c9{--ac:#EC4899}
+@media(min-width:700px){.d9{gap:14px}.t9{padding:16px 14px 14px}.t9-ic{width:46px;height:46px;font-size:24px}.t9 b{font-size:15px}.t9-s{font-size:12.5px}}
+@media(max-width:360px){.t9 b{font-size:12.5px}.t9-s{font-size:10.5px}}
+.big-n{font-size:34px;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums}.big-n small{font-size:14px;font-weight:600;color:var(--mut)}
+.bar{height:9px;background:var(--soft2);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g);border-radius:99px}
+/* insight & laporan */
+.ins-l{display:grid;gap:10px;margin:0;padding:0;list-style:none}.ins-l li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:var(--soft);border:1px solid var(--line);border-radius:12px;font-size:14px}
+.ins-l li i{font-style:normal;font-size:18px;line-height:1.2;flex:none}
+.rep-t{font-size:12.5px}.rep-t th,.rep-t td{padding:7px 8px}
+.mb{display:flex;align-items:stretch;gap:3px;height:170px;padding-top:8px}.mb-c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}.mb-c i{width:100%;display:block;border-radius:5px 5px 0 0;min-height:3px;transform-origin:bottom;animation:rise .5s both;animation-delay:calc(var(--i,0)*25ms)}.mb-c span{font-size:9.5px;color:var(--mut);margin-top:4px;line-height:1}
+/* jadwal shift & pelatihan */
+.jd-w{max-height:70vh;overflow:auto}.jd{border-collapse:separate;border-spacing:2px;font-size:11px}.jd th,.jd td{padding:0;text-align:center}
+.jd-h{min-width:30px;font-weight:600;color:var(--mut,#667085)}.jd-h small{display:block;font-weight:400;font-size:9px}.jd-h.mg{color:#D7372B}.jd-h.td div{background:#1B8A3D;color:#fff;border-radius:6px}
+.jd-n{position:sticky;left:0;z-index:2;background:var(--card,#fff);text-align:left!important;min-width:108px;max-width:120px;padding:2px 6px 2px 0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.jd-n small{display:block;font-weight:400;color:#98a2a0;font-size:9.5px}
+.jd-c{width:30px;height:30px;border-radius:8px;border:0;font-weight:700;font-size:11px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-style:normal;padding:0}
+.jd0{background:#d9f0df;color:#14682f}.jd1{background:#fdf0c4;color:#8a6500}.jd2{background:#dbe8fd;color:#1d4ed8}.jd3{background:#eadcf9;color:#6d28d9}.jd4{background:#fde0cc;color:#c2410c}.jdL{background:#fbdcd9;color:#b42318}.jdC{background:#d5f0ee;color:#0f766e;outline:1.5px dashed #0f766e;outline-offset:-2px}.jdD{background:transparent;color:#98a2a0;box-shadow:inset 0 0 0 1px #d6dbd8}
+.jd-f{font-size:10px;color:#667085;padding-top:4px!important}.jd-leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0;font-size:12px;align-items:center}.jd-leg span{display:inline-flex;align-items:center;gap:6px}.jd-leg .jd-c{width:22px;height:22px;font-size:10px;border-radius:6px}
+.jcal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}.jh{text-align:center;font-size:11px;font-weight:600;color:#667085;padding:2px 0}
+.jcd{min-height:54px;border-radius:10px;padding:4px 3px;display:flex;flex-direction:column;align-items:center;gap:1px;overflow:hidden}.jcd.x{background:none}.jcd b{font-size:13px}.jcd span{font-size:9.5px;line-height:1.1;text-align:center;word-break:break-word}.jcd.now{outline:2px solid #1B8A3D;outline-offset:1px}
+.pick{max-height:220px;overflow:auto;border:1px solid var(--line,#e3e8e4);border-radius:12px;padding:6px 10px;margin-top:4px}
+.dbx{width:46px;min-width:46px;height:50px;border-radius:12px;background:#1B8A3D;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}.dbx b{font-size:18px;line-height:1}.dbx small{font-size:10px;text-transform:uppercase}
+@media print{.jd-w{max-height:none;overflow:visible}}
+
 </style>
 </head>
 <body>
@@ -423,7 +461,7 @@ const LOGO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4
 /* ===================================================================== */
 
 const FORMS = {"busana": {"nama": "Busana Pria & Wanita", "fokus": "Cross-selling, pemahaman tren/styling, dan penataan visual (Visual Merchandising)", "s1": [{"j": "Pencapaian Target Penjualan Konter", "d": "Karyawan berhasil mencapai target penjualan konter yang ditetapkan.", "bobot": 0.1}, {"j": "Pemahaman Produk & Mix & Match / Styling", "d": "Karyawan memahami produk dengan baik serta mampu memberikan rekomendasi mix & match / styling pakaian yang sesuai untuk pelanggan.", "bobot": 0.15}, {"j": "Standar Display & Visual Merchandising (VM)", "d": "Karyawan konsisten menjaga standar display & Visual Merchandising (gantungan rapi, folding rapi sesuai ukuran, stok lengkap).", "bobot": 0.2}, {"j": "Kualitas Pelayanan Customer Service & Greet", "d": "Karyawan menerapkan 5S (Senyum, Salam, Sapa, Sopan, Santun) dan terampil dalam melayani kebutuhan pelanggan.", "bobot": 0.25}, {"j": "Kedisiplinan, Kehadiran, & Grooming", "d": "Karyawan memiliki tingkat kehadiran yang baik, tepat waktu, serta berpakaian seragam & berpenampilan rapi.", "bobot": 0.3}], "s2": [{"j": "Kerja Sama & Kerjasama Tim (Teamwork)", "d": "Keinginan membantu rekan kerja/bagian lain saat area sedang ramai atau kewalahan.", "bobot": 0.25}, {"j": "Komunikasi Interpersonal", "d": "Kejelasan dan kesantunan dalam menyampaikan informasi antarbagian (contoh: koordinasi permintaan stok konter & gudang).", "bobot": 0.25}, {"j": "Inisiatif & Tanggung Jawab", "d": "Keaktifan dalam menjaga kebersihan lingkungan kerja bersama dan ketepatan waktu operasional.", "bobot": 0.25}, {"j": "Sikap & Profesionalisme", "d": "Bebas dari konflik personal dan mendukung iklim kerja yang positif.", "bobot": 0.25}]}, "sepatu": {"nama": "Sepatu, Tas & Aksesoris", "fokus": "Pengetahuan persediaan ukuran/stok, kebersihan material (kulit/kain), serta ketersediaan barang", "s1": [{"j": "Pencapaian Target Penjualan Konter", "d": "Karyawan berhasil mencapai target penjualan konter yang ditetapkan.", "bobot": 0.25}, {"j": "Kecepatan & Ketepatan Pengambilan Stok/Ukuran", "d": "Karyawan cekatan dan tepat saat mengambilkan stok/ukuran produk dari gudang untuk pelanggan.", "bobot": 0.2}, {"j": "Perawatan & Kebersihan Display Produk", "d": "Karyawan rutin membersihkan dan merawat display produk (bebas debu, bahan kulit terawat, sampel kondisi prima).", "bobot": 0.1}, {"j": "Kualitas Pelayanan Customer Service & Greet", "d": "Karyawan menerapkan 5S (Senyum, Salam, Sapa, Sopan, Santun) dan terampil dalam melayani kebutuhan pelanggan.", "bobot": 0.25}, {"j": "Kedisiplinan, Kehadiran, & Grooming", "d": "Karyawan memiliki kedisiplinan tinggi dalam hal kehadiran, ketepatan waktu, dan standar grooming.", "bobot": 0.2}], "s2": [{"j": "Kerja Sama & Kerjasama Tim (Teamwork)", "d": "Keinginan membantu rekan kerja/bagian lain saat area sedang ramai atau kewalahan.", "bobot": 0.25}, {"j": "Komunikasi Interpersonal", "d": "Kejelasan dan kesantunan dalam menyampaikan informasi antarbagian (contoh: koordinasi permintaan stok konter & gudang).", "bobot": 0.25}, {"j": "Inisiatif & Tanggung Jawab", "d": "Keaktifan dalam menjaga kebersihan lingkungan kerja bersama dan ketepatan waktu operasional.", "bobot": 0.25}, {"j": "Sikap & Profesionalisme", "d": "Bebas dari konflik personal dan mendukung iklim kerja yang positif.", "bobot": 0.25}]}, "baby": {"nama": "Baby, Anak & Underwear", "fokus": "Empati/kesabaran pada orang tua, edukasi bahan aman/nyaman, serta sensitivitas privasi", "s1": [{"j": "Pencapaian Target Penjualan Konter", "d": "Karyawan berhasil mencapai target penjualan konter yang ditetapkan.", "bobot": 0.1}, {"j": "Pemahaman Detail Bahan & Keamanan Produk", "d": "Karyawan menguasai detail bahan (hypoallergenic), kenyamanan, serta panduan ukuran usia/pakaian dalam secara presisi.", "bobot": 0.15}, {"j": "Keramahan, Kesabaran, & Edukasi Pelanggan", "d": "Karyawan bersikap ramah, sabar, serta edukatif kepada pelanggan/orang tua dengan menghormati privasi.", "bobot": 0.2}, {"j": "Kerapian & Hygiene Area Display", "d": "Karyawan menjaga kebersihan, higienitas, serta kerapian barang-barang kecil dan lipatan produk di area display.", "bobot": 0.25}, {"j": "Kedisiplinan, Kehadiran, & Grooming", "d": "Karyawan disiplin terhadap waktu kerja, aturan toko, dan standar kerapian diri.", "bobot": 0.3}], "s2": [{"j": "Kerja Sama & Kerjasama Tim (Teamwork)", "d": "Keinginan membantu rekan kerja/bagian lain saat area sedang ramai atau kewalahan.", "bobot": 0.25}, {"j": "Komunikasi Interpersonal", "d": "Kejelasan dan kesantunan dalam menyampaikan informasi antarbagian (contoh: koordinasi permintaan stok konter & gudang).", "bobot": 0.25}, {"j": "Inisiatif & Tanggung Jawab", "d": "Keaktifan dalam menjaga kebersihan lingkungan kerja bersama dan ketepatan waktu operasional.", "bobot": 0.25}, {"j": "Sikap & Profesionalisme", "d": "Bebas dari konflik personal dan mendukung iklim kerja yang positif.", "bobot": 0.25}]}, "kasir": {"nama": "Kasir", "fokus": "Ketepatan transaksi, kecepatan layanan, dan keamanan keuangan", "s1": [{"j": "Akurasi & Ketepatan Kas (Zero Deviasi)", "d": "Karyawan teliti dalam mengelola uang kasir sehingga terjadi zero variance / tidak ada selisih uang pada akhir shift.", "bobot": 0.25}, {"j": "Kecepatan & Efisiensi Transaksi", "d": "Karyawan memproses transaksi pembayaran secara cepat dan efisien sehingga meminimalisir penumpukan antrean.", "bobot": 0.2}, {"j": "Pencegahan Fraud & Ketepatan Input Data", "d": "Karyawan cermat dalam scan barcode, menginput data member/promo, dan tanggap mencegah potensi fraud.", "bobot": 0.15}, {"j": "Penawaran Produk Promosi/Kasir (Suggestive Selling)", "d": "Karyawan aktif menawarkan produk promosi kasir (suggestive selling) kepada setiap pelanggan.", "bobot": 0.15}, {"j": "Ramah Pelayanan & Sikap Profesional di Area Kasir, serta kedisiplinan kehadiran.", "d": "Karyawan selalu bersikap ramah, sopan, dan profesional selama melayani di meja kasir.", "bobot": 0.25}], "s2": [{"j": "Kerja Sama & Kerjasama Tim (Teamwork)", "d": "Keinginan membantu rekan kerja/bagian lain saat area sedang ramai atau kewalahan.", "bobot": 0.25}, {"j": "Komunikasi Interpersonal", "d": "Kejelasan dan kesantunan dalam menyampaikan informasi antarbagian.", "bobot": 0.25}, {"j": "Inisiatif & Tanggung Jawab", "d": "Keaktifan dalam menjaga kebersihan lingkungan kerja bersama dan ketepatan waktu operasional.", "bobot": 0.25}, {"j": "Sikap & Profesionalisme", "d": "Bebas dari konflik personal dan mendukung iklim kerja yang positif.", "bobot": 0.25}]}, "gudang": {"nama": "Gudang (Warehouse)", "fokus": "Keakuratan stok, kecepatan bongkar muat, kerapian penyimpanan, dan kelancaran suplai", "s1": [{"j": "Keakuratan Stok (Stock Accuracy)", "d": "Karyawan mampu menjaga keakuratan stok (Stock Accuracy) antara data sistem inventori dengan fisik barang nyata.", "bobot": 0.35}, {"j": "Kecepatan & Ketepatan Replenishment", "d": "Karyawan cepat dan tepat dalam merespons permintaan penambahan barang (replenishment) ke area konter.", "bobot": 0.25}, {"j": "Manajemen Penerimaan & Pengiriman Barang", "d": "Karyawan mengelola penerimaan barang masuk (inbound) dan pengiriman barang keluar (outbound) sesuai SOP.", "bobot": 0.2}, {"j": "Kerapian & Keamanan Penyimpanan Gudang", "d": "Karyawan menata susunan kardus/rak gudang secara rapi, tertata sistematis, dan aman.", "bobot": 0.1}, {"j": "Kedisiplinan & Keselamatan Kerja (K3 Gudang)", "d": "Karyawan mematuhi aturan keselamatan kerja (K3 Gudang) serta memiliki kedisiplinan kerja yang baik.", "bobot": 0.1}], "s2": [{"j": "Kerja Sama & Kerjasama Tim (Teamwork)", "d": "Keinginan membantu rekan kerja/bagian lain saat area sedang ramai atau kewalahan.", "bobot": 0.25}, {"j": "Komunikasi Interpersonal", "d": "Kejelasan dan kesantunan dalam menyampaikan informasi antarbagian (contoh: koordinasi permintaan stok konter).", "bobot": 0.25}, {"j": "Inisiatif & Tanggung Jawab", "d": "Keaktifan dalam menjaga kebersihan lingkungan kerja bersama dan ketepatan waktu operasional.", "bobot": 0.25}, {"j": "Sikap & Profesionalisme", "d": "Bebas dari konflik personal dan mendukung iklim kerja yang positif.", "bobot": 0.25}]}, "security": {"nama": "Security", "fokus": "Keamanan toko, pencegahan kerugian (loss prevention), dan pengawasan area", "s1": [{"j": "Pencegahan Kehilangan Barang (Loss Prevention)", "d": "Karyawan waspada dan efektif melakukan pencegahan kehilangan barang (Loss Prevention) di seluruh area toko.", "bobot": 0.35}, {"j": "Kepatuhan Prosedur Keamanan & Penanganan Insiden", "d": "Karyawan patuh pada SOP keamanan, tanggap merespons alarm sensor, dan mampu menangani insiden dengan baik.", "bobot": 0.25}, {"j": "Sikap Keramahan (Customer Service Support)", "d": "Karyawan bersikap ramah (Customer Service Support) dalam menyambut pelanggan tanpa mengurangi kewaspadaan.", "bobot": 0.2}, {"j": "Pemeriksaan Lintas Shift & Kerapian Pos Security", "d": "Karyawan disiplin melakukan serah terima tugas per shift dan menjaga kerapian pos security.", "bobot": 0.1}, {"j": "Kedisiplinan & Sikap Siap Siaga", "d": "Karyawan menunjukkan sikap siap siaga, tegas, dan disiplin tinggi selama bertugas.", "bobot": 0.1}], "s2": [{"j": "Kerja Sama & Kerjasama Tim (Teamwork)", "d": "Keinginan membantu rekan kerja/bagian lain saat area sedang ramai atau kewalahan.", "bobot": 0.25}, {"j": "Komunikasi Interpersonal", "d": "Kejelasan dan kesantunan dalam menyampaikan informasi antarbagian.", "bobot": 0.25}, {"j": "Inisiatif & Tanggung Jawab", "d": "Keaktifan dalam menjaga kebersihan lingkungan kerja bersama dan ketepatan waktu operasional.", "bobot": 0.25}, {"j": "Sikap & Profesionalisme", "d": "Bebas dari konflik personal dan mendukung iklim kerja yang positif.", "bobot": 0.25}]}, "penitipan": {"nama": "Penitipan Barang", "fokus": "Keamanan barang titipan, ketepatan identifikasi, dan kecepatan pelayanan", "s1": [{"j": "Keamanan & Ketepatan Penyerahan Barang", "d": "Karyawan menjamin keamanan barang titipan (tidak ada kasus barang tertukar, rusak, atau hilang).", "bobot": 0.4}, {"j": "Kecepatan & Keramahan Pelayanan", "d": "Karyawan melayani proses penyerahan dan pengambilan barang titipan secara cepat dan ramah.", "bobot": 0.25}, {"j": "Kerapian, Kebersihan, & Penataan Area Penitipan", "d": "Karyawan menjaga kebersihan, kerapian, dan penataan area loker/penitipan barang secara sistematis.", "bobot": 0.15}, {"j": "Pengelolaan Nomor Tag/Kunci", "d": "Karyawan teratur dan cermat dalam mengelola penataan nomor tag / kunci titipan.", "bobot": 0.1}, {"j": "Kedisiplinan & Sikap Penolong", "d": "Karyawan menunjukkan kedisiplinan bertugas serta memiliki sikap sigap penolong kepada pelanggan.", "bobot": 0.1}], "s2": [{"j": "Kerja Sama & Kerjasama Tim (Teamwork)", "d": "Keinginan membantu rekan kerja/bagian lain saat area sedang ramai atau kewalahan.", "bobot": 0.25}, {"j": "Komunikasi Interpersonal", "d": "Kejelasan dan kesantunan dalam menyampaikan informasi antarbagian.", "bobot": 0.25}, {"j": "Inisiatif & Tanggung Jawab", "d": "Keaktifan dalam menjaga kebersihan lingkungan kerja bersama dan ketepatan waktu operasional.", "bobot": 0.25}, {"j": "Sikap & Profesionalisme", "d": "Bebas dari konflik personal dan mendukung iklim kerja yang positif.", "bobot": 0.25}]}, "mkt_admin": {"nama": "Mkt - Admin Sosmed & Penjualan", "fokus": "Penjualan online (Marketplace/Website), respon chat interaktif, manajemen order, dan pertumbuhan followers/engagement", "s1": [{"j": "Pencapaian Target Omzet Penjualan Online", "d": "Berhasil mencapai target omzet penjualan e-commerce / marketplace / sosial media yang ditetapkan.", "bobot": 0.35}, {"j": "Kecepatan & Kualitas Respon Chat (CS Response)", "d": "Membalas pesan/pertanyaan calon pembeli secara cepat, ramah, persuasif, dan komunikatif.", "bobot": 0.25}, {"j": "Ketepatan & Kecepatan Pemrosesan Pesanan", "d": "Mengolah pesanan masuk (order fulfillment), pengemasan, dan penanganan komplain dengan akurat.", "bobot": 0.2}, {"j": "Manajemen Akun & Optimasi Fitur Toko Online", "d": "Aktif memperbarui produk, promo voucher, dekorasi toko online, dan rutin posting media sosial.", "bobot": 0.1}, {"j": "Kedisiplinan & Sikap Kerja Profesional", "d": "Tepat waktu, taat SOP perusahaan, dan bertanggung jawab terhadap inventori toko online.", "bobot": 0.1}], "s2": [{"j": "Kerja Sama & Kerjasama Tim (Teamwork)", "d": "Keinginan membantu rekan kerja/bagian lain saat area sedang ramai atau kewalahan.", "bobot": 0.25}, {"j": "Komunikasi Interpersonal", "d": "Kejelasan dan kesantunan dalam menyampaikan informasi antarbagian (contoh: koordinasi permintaan stok konter & gudang).", "bobot": 0.25}, {"j": "Inisiatif & Tanggung Jawab", "d": "Keaktifan dalam menjaga kebersihan lingkungan kerja bersama dan ketepatan waktu operasional.", "bobot": 0.25}, {"j": "Sikap & Profesionalisme", "d": "Bebas dari konflik personal dan mendukung iklim kerja yang positif.", "bobot": 0.25}]}, "mkt_konten": {"nama": "Mkt - Pembuatan Konten", "fokus": "Kreativitas ide video/foto, jadwal publishing (content planner), kualitas storytelling, dan performa jangkauan (reach/engagement)", "s1": [{"j": "Kualitas & Performa Jangkauan Konten (Reach/Views)", "d": "Mampu menghasilkan konten kreatif (Reels/TikTok/Feed) yang menarik engagement & jangkauan audiens tinggi.", "bobot": 0.2}, {"j": "Ketepatan Jadwal & Produksi Konten (Content Planner)", "d": "Konsisten memproduksi dan mengunggah konten sesuai jadwal (calendar content) yang disepakati.", "bobot": 0.35}, {"j": "Kreativitas & Pemahaman Tren Retail Fashion", "d": "Peka terhadap tren mode, audio viral, dan mampu merancang ide materi promosi yang persuasif.", "bobot": 0.25}, {"j": "Kemampuan Pengambilan Gambar & Editing Video", "d": "Menguasai teknik pengambilan gambar (videografi/fotografi) serta editing video dengan hasil yang rapi.", "bobot": 0.1}, {"j": "Kedisiplinan & Tanggung Jawab Kerja", "d": "Memiliki tingkat keandalan tinggi, memenuhi deadline produksi konten, serta disiplin jam kerja.", "bobot": 0.1}], "s2": [{"j": "Kerja Sama & Kerjasama Tim (Teamwork)", "d": "Keinginan membantu rekan kerja/bagian lain saat area sedang ramai atau kewalahan.", "bobot": 0.25}, {"j": "Komunikasi Interpersonal", "d": "Kejelasan dan kesantunan dalam menyampaikan informasi antarbagian.", "bobot": 0.25}, {"j": "Inisiatif & Tanggung Jawab", "d": "Keaktifan dalam menjaga kebersihan lingkungan kerja bersama dan ketepatan waktu operasional.", "bobot": 0.25}, {"j": "Sikap & Profesionalisme", "d": "Bebas dari konflik personal dan mendukung iklim kerja yang positif.", "bobot": 0.25}]}, "mkt_desain": {"nama": "Mkt - Desain Grafis", "fokus": "Kesesuaian identitas visual merek (brand identity), kecepatan pengerjaan materi promosi, dan kerapian output desain print/digital", "s1": [{"j": "Kualitas Visual & Kesesuaian Identitas Merek (Branding)", "d": "Desain promosi menarik, profesional, estetik, dan konsisten dengan panduan visual brand retail.", "bobot": 0.2}, {"j": "Kecepatan Pengerjaan & Pemenuhan Deadline Desain", "d": "Mampu menyelesaikan permintaan materi desain (digital/cetak) sesuai dengan jangka waktu yang ditentukan.", "bobot": 0.35}, {"j": "Ketepatan Teknis Desain Cetak & Digital", "d": "Bebas dari kesalahan ketik (typo), resolusi gambar tepat, dan siap cetak (lay-out/CMYK/RGB sesuai standar).", "bobot": 0.25}, {"j": "Inovasi Visual & Inisiatif Solusi Desain", "d": "Memberikan ide-ide visual segar untuk materi kampanye promosi toko online maupun offline.", "bobot": 0.1}, {"j": "Kedisiplinan & Manajemen Asset File", "d": "Merapikan arsip file desain secara terorganisir dan memiliki disiplin kerja yang baik.", "bobot": 0.1}], "s2": [{"j": "Kerja Sama & Kerjasama Tim (Teamwork)", "d": "Keinginan membantu rekan kerja/bagian lain saat area sedang ramai atau kewalahan.", "bobot": 0.25}, {"j": "Komunikasi Interpersonal", "d": "Kejelasan dan kesantunan dalam menyampaikan informasi antarbagian.", "bobot": 0.25}, {"j": "Inisiatif & Tanggung Jawab", "d": "Keaktifan dalam menjaga kebersihan lingkungan kerja bersama dan ketepatan waktu operasional.", "bobot": 0.25}, {"j": "Sikap & Profesionalisme", "d": "Bebas dari konflik personal dan mendukung iklim kerja yang positif.", "bobot": 0.25}]}};
-const RULES_TEXT = "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n\n    // ===== Pembantu =====\n    // HRD = satu-satunya akun email/password (dibuat manual di Firebase Authentication)\n    function isHRD() {\n      return request.auth != null\n        && request.auth.token.get('email', '') == 'hrd@kpi-dm-cilacap.app';\n    }\n    function sesiPath() {\n      return /databases/$(database)/documents/sesi/$(request.auth.uid);\n    }\n    function myId() {\n      return get(sesiPath()).data.pegawaiId;\n    }\n    // Penilai sah = punya sesi, karyawannya masih ada, dan PIN di sesi masih sama dengan PIN terbaru\n    function isPegawai() {\n      return request.auth != null\n        && exists(sesiPath())\n        && exists(/databases/$(database)/documents/pegawai/$(myId()))\n        && get(/databases/$(database)/documents/rahasia/$(myId())).data.pin == get(sesiPath()).data.pin;\n    }\n    function cfg() {\n      return get(/databases/$(database)/documents/config/app).data;\n    }\n\n    // ===== Daftar karyawan: penilai boleh baca (untuk daftar yang dinilai), hanya HRD yang boleh ubah =====\n    // Karyawan boleh mengganti FOTO PROFIL miliknya sendiri saja (tidak boleh mengubah field lain)\n    match /pegawai/{id} {\n      allow read: if isHRD() || isPegawai();\n      allow create, delete: if isHRD();\n      allow update: if isHRD()\n        || (isPegawai() && id == myId()\n            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['foto'])\n            && request.resource.data.foto is string\n            && request.resource.data.foto.size() < 60000);\n    }\n\n    // ===== PIN: hanya HRD =====\n    match /rahasia/{id} {\n      allow read, write: if isHRD();\n    }\n\n    // ===== Sesi login penilai: hanya bisa dibuat kalau PIN benar =====\n    match /sesi/{uid} {\n      allow read, delete: if request.auth != null && request.auth.uid == uid;\n      allow create, update: if request.auth != null\n        && request.auth.uid == uid\n        && request.resource.data.keys().hasOnly(['pegawaiId', 'pin', 'ts'])\n        && request.resource.data.pegawaiId is string\n        && request.resource.data.pin is string\n        && exists(/databases/$(database)/documents/rahasia/$(request.resource.data.pegawaiId))\n        && get(/databases/$(database)/documents/rahasia/$(request.resource.data.pegawaiId)).data.pin == request.resource.data.pin;\n    }\n\n    // ===== Pengaturan & periode =====\n    match /config/{docId} {\n      allow read: if isHRD() || isPegawai();\n      allow write: if isHRD();\n    }\n    match /periode/{id} {\n      allow read, write: if isHRD();\n    }\n\n    // ===== Rekap hasil per periode (untuk grafik tren): hanya HRD =====\n    match /rekap/{id} {\n      allow read, write: if isHRD();\n    }\n\n    // ===== Penilaian =====\n    // Id dokumen: periode__penilai__dinilai\n    // Daftar/baca semua penilaian: HANYA HRD. Penilai hanya bisa menulis & membaca isiannya sendiri.\n    match /nilai/{id} {\n      allow list: if isHRD();\n      allow get: if isHRD() || (isPegawai() && id.split('__')[1] == myId());\n      allow delete: if isHRD();\n      allow create, update: if isPegawai()\n        && request.resource.data.keys().hasOnly(['periode', 'rater', 'target', 's1', 's2', 'catatan', 'ts'])\n        && request.resource.data.rater == myId()\n        && request.resource.data.target is string\n        && request.resource.data.target != myId()\n        && id == request.resource.data.periode + '__' + request.resource.data.rater + '__' + request.resource.data.target\n        && cfg().buka == true\n        && cfg().periodeAktif == request.resource.data.periode\n        && exists(/databases/$(database)/documents/pegawai/$(request.resource.data.target))\n        && request.resource.data.s2 is list\n        && request.resource.data.s2.size() >= 1\n        && request.resource.data.s2.size() <= 6\n        && request.resource.data.s2.hasOnly([1, 2, 3, 4, 5])\n        && (\n          request.resource.data.s1 == null\n          || (\n            get(/databases/$(database)/documents/pegawai/$(myId())).data.kepala == true\n            && request.resource.data.s1 is list\n            && request.resource.data.s1.size() >= 1\n            && request.resource.data.s1.size() <= 6\n            && request.resource.data.s1.hasOnly([1, 2, 3, 4, 5])\n          )\n        )\n        && request.resource.data.catatan is string\n        && request.resource.data.catatan.size() <= 600;\n    }\n\n    // ===================================================================\n    // TAHAP 2: Absensi, Tugas, Jurnal, Target & Realisasi KPI\n    // Prinsip: karyawan hanya bisa baca/tulis miliknya sendiri, HRD bisa baca semua.\n    // Id dokumen selalu diawali id karyawan (uid__...) supaya aturan bisa mengecek pemilik.\n    // ===================================================================\n    function milikku(id) {\n      return isPegawai() && id.split('__')[0] == myId();\n    }\n    function waktuWajar(ts) {\n      return ts is number\n        && ts > request.time.toMillis() - 600000\n        && ts < request.time.toMillis() + 600000;\n    }\n\n    // ----- Absensi: data teks (jam + koordinat) -----\n    match /absen/{id} {\n      allow get: if isHRD() || milikku(id);\n      allow list: if isHRD() || (isPegawai() && resource.data.uid == myId());\n      allow delete: if isHRD();\n      allow create: if milikku(id)\n        && request.resource.data.keys().hasOnly(['uid', 'bln', 'tgl', 'masuk', 'ts'])\n        && request.resource.data.uid == myId()\n        && id == request.resource.data.uid + '__' + request.resource.data.tgl\n        && request.resource.data.tgl.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')\n        && request.resource.data.bln == request.resource.data.tgl.split('-')[0] + '-' + request.resource.data.tgl.split('-')[1]\n        && request.resource.data.masuk is map\n        && waktuWajar(request.resource.data.ts);\n      // Pulang: hanya boleh menambah field \"pulang\", sekali saja; data masuk tidak boleh diubah\n      allow update: if milikku(id)\n        && request.resource.data.keys().hasOnly(['uid', 'bln', 'tgl', 'masuk', 'pulang', 'ts'])\n        && request.resource.data.masuk == resource.data.masuk\n        && !('pulang' in resource.data)\n        && request.resource.data.pulang is map\n        && request.resource.data.uid == resource.data.uid\n        && request.resource.data.tgl == resource.data.tgl\n        && waktuWajar(request.resource.data.ts);\n    }\n    // ----- Absensi: foto (dipisah supaya daftar absen ringan) -----\n    match /absenfoto/{id} {\n      allow get: if isHRD() || milikku(id);\n      allow list: if isHRD();\n      allow delete: if isHRD();\n      allow create: if milikku(id)\n        && request.resource.data.keys().hasOnly(['uid', 'masuk'])\n        && request.resource.data.uid == myId()\n        && request.resource.data.masuk is string\n        && request.resource.data.masuk.size() < 90000;\n      allow update: if milikku(id)\n        && request.resource.data.keys().hasOnly(['uid', 'masuk', 'pulang'])\n        && request.resource.data.masuk == resource.data.masuk\n        && !('pulang' in resource.data)\n        && request.resource.data.pulang is string\n        && request.resource.data.pulang.size() < 90000;\n    }\n\n    // ----- Tugas harian -----\n    match /tugas/{id} {\n      allow get: if isHRD() || milikku(id);\n      allow list: if isHRD() || (isPegawai() && resource.data.uid == myId());\n      allow delete: if isHRD() || milikku(id);\n      allow create, update: if milikku(id)\n        && request.resource.data.keys().hasOnly(['uid', 'bln', 'tgl', 'judul', 'prio', 'selesai', 'ts', 'selesaiTs'])\n        && request.resource.data.uid == myId()\n        && request.resource.data.judul is string\n        && request.resource.data.judul.size() >= 1\n        && request.resource.data.judul.size() <= 200\n        && request.resource.data.prio in ['rendah', 'sedang', 'tinggi']\n        && request.resource.data.selesai is bool;\n    }\n\n    // ----- Jurnal harian (teks kaya; satu catatan per hari; id = uid__tanggal) -----\n    // Karyawan membaca miliknya + jurnal rekan yang DIBAGIKAN ke tim (bagikan == true). HRD membaca semua.\n    match /jurnal/{id} {\n      allow get: if isHRD() || milikku(id)\n        || (isPegawai() && resource.data.get('bagikan', false) == true);\n      allow list: if isHRD()\n        || (isPegawai() && (resource.data.uid == myId() || resource.data.get('bagikan', false) == true));\n      allow delete: if isHRD() || milikku(id);\n      allow create, update: if milikku(id)\n        && request.resource.data.keys().hasOnly(['uid', 'bln', 'tgl', 'judul', 'html', 'teks', 'bagikan', 'ts'])\n        && request.resource.data.uid == myId()\n        && id == request.resource.data.uid + '__' + request.resource.data.tgl\n        && request.resource.data.judul is string\n        && request.resource.data.judul.size() <= 120\n        && request.resource.data.html is string\n        && request.resource.data.html.size() <= 40000\n        && request.resource.data.teks is string\n        && request.resource.data.teks.size() <= 3000\n        && request.resource.data.bagikan is bool;\n    }\n\n    // ----- Kalender tim & Pengumuman: dibaca semua karyawan, ditulis HRD saja -----\n    match /acara/{id} {\n      allow read: if isHRD() || isPegawai();\n      allow create, update: if isHRD()\n        && request.resource.data.keys().hasOnly(['judul', 'jenis', 'mulai', 'selesai', 'jam', 'lokasi', 'catatan', 'ts'])\n        && request.resource.data.judul is string && request.resource.data.judul.size() >= 1 && request.resource.data.judul.size() <= 120\n        && request.resource.data.jenis in ['rapat', 'training', 'promo', 'deadline', 'libur', 'lain']\n        && request.resource.data.mulai.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')\n        && request.resource.data.selesai.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')\n        && request.resource.data.selesai >= request.resource.data.mulai\n        && request.resource.data.jam is string && request.resource.data.jam.size() <= 5\n        && request.resource.data.lokasi is string && request.resource.data.lokasi.size() <= 100\n        && request.resource.data.catatan is string && request.resource.data.catatan.size() <= 500;\n      allow delete: if isHRD();\n    }\n    match /info/{id} {\n      allow read: if isHRD() || isPegawai();\n      allow create, update: if isHRD()\n        && request.resource.data.keys().hasOnly(['judul', 'isi', 'penting', 'pin', 'ts'])\n        && request.resource.data.judul is string && request.resource.data.judul.size() >= 1 && request.resource.data.judul.size() <= 120\n        && request.resource.data.isi is string && request.resource.data.isi.size() >= 1 && request.resource.data.isi.size() <= 2000\n        && request.resource.data.penting is bool && request.resource.data.pin is bool;\n      allow delete: if isHRD();\n    }\n\n    // ----- Izin / Cuti: diajukan karyawan -----\n    // Bawaan diputuskan HRD. Bila karyawan punya \"atasan\" (field pegawai/{id}.atasan), izinnya\n    // diputuskan atasan itu saja (HRD hanya memantau). Field izin.approver = id atasan ('' = HRD).\n    match /izin/{id} {\n      allow get: if isHRD() || milikku(id) || (isPegawai() && resource.data.approver == myId());\n      allow list: if isHRD() || (isPegawai() && (resource.data.uid == myId() || resource.data.approver == myId()));\n      allow create: if milikku(id)\n        && request.resource.data.keys().hasOnly(['uid', 'bln', 'jenis', 'mulai', 'selesai', 'alasan', 'status', 'approver', 'ts'])\n        && request.resource.data.uid == myId()\n        && request.resource.data.get('approver', '') == get(/databases/$(database)/documents/pegawai/$(myId())).data.get('atasan', '')\n        && request.resource.data.status == 'menunggu'\n        && request.resource.data.jenis in ['izin', 'sakit', 'cuti', 'dinas']\n        && request.resource.data.mulai.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')\n        && request.resource.data.selesai.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')\n        && request.resource.data.selesai >= request.resource.data.mulai\n        && request.resource.data.bln == request.resource.data.mulai.split('-')[0] + '-' + request.resource.data.mulai.split('-')[1]\n        && request.resource.data.alasan is string\n        && request.resource.data.alasan.size() >= 1\n        && request.resource.data.alasan.size() <= 300\n        && waktuWajar(request.resource.data.ts);\n      // Keputusan: HRD untuk izin tanpa atasan; atasan penyetuju untuk izin anggotanya (hanya status/catatan, hanya yang masih menunggu)\n      allow update: if (isHRD() && resource.data.get('approver', '') == '')\n        || (isPegawai()\n            && resource.data.get('approver', '') == myId()\n            && resource.data.uid != myId()\n            && resource.data.status == 'menunggu'\n            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'catatanHrd', 'putusTs', 'putusOleh'])\n            && request.resource.data.status in ['disetujui', 'ditolak']\n            && request.resource.data.get('catatanHrd', '') is string\n            && request.resource.data.get('catatanHrd', '').size() <= 200);\n      // Karyawan boleh membatalkan pengajuannya yang masih menunggu; HRD boleh menghapus\n      allow delete: if isHRD() || (milikku(id) && resource.data.status == 'menunggu');\n    }\n\n    // ----- Target KPI (ditentukan HRD; karyawan hanya membaca miliknya) -----\n    // Id: bulan__idKaryawan\n    match /kpitarget/{id} {\n      allow list: if isHRD();\n      allow get: if isHRD() || (isPegawai() && id.split('__')[1] == myId());\n      allow write: if isHRD();\n    }\n    // ----- Realisasi KPI (diisi karyawan, HRD boleh koreksi) -----\n    match /kpireal/{id} {\n      allow list: if isHRD();\n      allow get: if isHRD() || (isPegawai() && id.split('__')[1] == myId());\n      allow delete: if isHRD();\n      allow create, update: if isHRD()\n        || (isPegawai()\n            && id.split('__')[1] == myId()\n            && request.resource.data.keys().hasOnly(['uid', 'bln', 'real', 'ts'])\n            && request.resource.data.uid == myId()\n            && id == request.resource.data.bln + '__' + request.resource.data.uid\n            && request.resource.data.real is map\n            && request.resource.data.real.size() <= 12);\n    }\n  }\n}\n";
+const RULES_TEXT = "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n\n    // ===== Pembantu =====\n    // HRD = satu-satunya akun email/password (dibuat manual di Firebase Authentication)\n    function isHRD() {\n      return request.auth != null\n        && request.auth.token.get('email', '') == 'hrd@kpi-dm-cilacap.app';\n    }\n    function sesiPath() {\n      return /databases/$(database)/documents/sesi/$(request.auth.uid);\n    }\n    function myId() {\n      return get(sesiPath()).data.pegawaiId;\n    }\n    // Penilai sah = punya sesi, karyawannya masih ada, dan PIN di sesi masih sama dengan PIN terbaru\n    function isPegawai() {\n      return request.auth != null\n        && exists(sesiPath())\n        && exists(/databases/$(database)/documents/pegawai/$(myId()))\n        && get(/databases/$(database)/documents/rahasia/$(myId())).data.pin == get(sesiPath()).data.pin;\n    }\n    function cfg() {\n      return get(/databases/$(database)/documents/config/app).data;\n    }\n\n    // ===== Daftar karyawan: penilai boleh baca (untuk daftar yang dinilai), hanya HRD yang boleh ubah =====\n    // Karyawan boleh mengganti FOTO PROFIL miliknya sendiri saja (tidak boleh mengubah field lain)\n    match /pegawai/{id} {\n      allow read: if isHRD() || isPegawai();\n      allow create, delete: if isHRD();\n      allow update: if isHRD()\n        || (isPegawai() && id == myId()\n            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['foto'])\n            && request.resource.data.foto is string\n            && request.resource.data.foto.size() < 60000);\n    }\n\n    // ===== PIN: hanya HRD =====\n    match /rahasia/{id} {\n      allow read, write: if isHRD();\n    }\n\n    // ===== Sesi login penilai: hanya bisa dibuat kalau PIN benar =====\n    match /sesi/{uid} {\n      allow read, delete: if request.auth != null && request.auth.uid == uid;\n      allow create, update: if request.auth != null\n        && request.auth.uid == uid\n        && request.resource.data.keys().hasOnly(['pegawaiId', 'pin', 'ts'])\n        && request.resource.data.pegawaiId is string\n        && request.resource.data.pin is string\n        && exists(/databases/$(database)/documents/rahasia/$(request.resource.data.pegawaiId))\n        && get(/databases/$(database)/documents/rahasia/$(request.resource.data.pegawaiId)).data.pin == request.resource.data.pin;\n    }\n\n    // ===== Pengaturan & periode =====\n    match /config/{docId} {\n      allow read: if isHRD() || isPegawai();\n      allow write: if isHRD();\n    }\n    match /periode/{id} {\n      allow read, write: if isHRD();\n    }\n\n    // ===== Rekap hasil per periode (untuk grafik tren): hanya HRD =====\n    match /rekap/{id} {\n      allow read, write: if isHRD();\n    }\n\n    // ===== Penilaian =====\n    // Id dokumen: periode__penilai__dinilai\n    // Daftar/baca semua penilaian: HANYA HRD. Penilai hanya bisa menulis & membaca isiannya sendiri.\n    match /nilai/{id} {\n      allow list: if isHRD();\n      allow get: if isHRD() || (isPegawai() && id.split('__')[1] == myId());\n      allow delete: if isHRD();\n      allow create, update: if isPegawai()\n        && request.resource.data.keys().hasOnly(['periode', 'rater', 'target', 's1', 's2', 'catatan', 'ts'])\n        && request.resource.data.rater == myId()\n        && request.resource.data.target is string\n        && request.resource.data.target != myId()\n        && id == request.resource.data.periode + '__' + request.resource.data.rater + '__' + request.resource.data.target\n        && cfg().buka == true\n        && cfg().periodeAktif == request.resource.data.periode\n        && exists(/databases/$(database)/documents/pegawai/$(request.resource.data.target))\n        && request.resource.data.s2 is list\n        && request.resource.data.s2.size() >= 1\n        && request.resource.data.s2.size() <= 6\n        && request.resource.data.s2.hasOnly([1, 2, 3, 4, 5])\n        && (\n          request.resource.data.s1 == null\n          || (\n            get(/databases/$(database)/documents/pegawai/$(myId())).data.kepala == true\n            && request.resource.data.s1 is list\n            && request.resource.data.s1.size() >= 1\n            && request.resource.data.s1.size() <= 6\n            && request.resource.data.s1.hasOnly([1, 2, 3, 4, 5])\n          )\n        )\n        && request.resource.data.catatan is string\n        && request.resource.data.catatan.size() <= 600;\n    }\n\n    // ===================================================================\n    // TAHAP 2: Absensi, Tugas, Jurnal, Target & Realisasi KPI\n    // Prinsip: karyawan hanya bisa baca/tulis miliknya sendiri, HRD bisa baca semua.\n    // Id dokumen selalu diawali id karyawan (uid__...) supaya aturan bisa mengecek pemilik.\n    // ===================================================================\n    function milikku(id) {\n      return isPegawai() && id.split('__')[0] == myId();\n    }\n    function waktuWajar(ts) {\n      return ts is number\n        && ts > request.time.toMillis() - 600000\n        && ts < request.time.toMillis() + 600000;\n    }\n\n    // ----- Absensi: data teks (jam + koordinat) -----\n    match /absen/{id} {\n      allow get: if isHRD() || milikku(id);\n      allow list: if isHRD() || (isPegawai() && resource.data.uid == myId());\n      allow delete: if isHRD();\n      allow create: if milikku(id)\n        && request.resource.data.keys().hasOnly(['uid', 'bln', 'tgl', 'masuk', 'ts'])\n        && request.resource.data.uid == myId()\n        && id == request.resource.data.uid + '__' + request.resource.data.tgl\n        && request.resource.data.tgl.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')\n        && request.resource.data.bln == request.resource.data.tgl.split('-')[0] + '-' + request.resource.data.tgl.split('-')[1]\n        && request.resource.data.masuk is map\n        && waktuWajar(request.resource.data.ts);\n      // Pulang: hanya boleh menambah field \"pulang\", sekali saja; data masuk tidak boleh diubah\n      allow update: if milikku(id)\n        && request.resource.data.keys().hasOnly(['uid', 'bln', 'tgl', 'masuk', 'pulang', 'ts'])\n        && request.resource.data.masuk == resource.data.masuk\n        && !('pulang' in resource.data)\n        && request.resource.data.pulang is map\n        && request.resource.data.uid == resource.data.uid\n        && request.resource.data.tgl == resource.data.tgl\n        && waktuWajar(request.resource.data.ts);\n    }\n    // ----- Absensi: foto (dipisah supaya daftar absen ringan) -----\n    match /absenfoto/{id} {\n      allow get: if isHRD() || milikku(id);\n      allow list: if isHRD();\n      allow delete: if isHRD();\n      allow create: if milikku(id)\n        && request.resource.data.keys().hasOnly(['uid', 'masuk'])\n        && request.resource.data.uid == myId()\n        && request.resource.data.masuk is string\n        && request.resource.data.masuk.size() < 90000;\n      allow update: if milikku(id)\n        && request.resource.data.keys().hasOnly(['uid', 'masuk', 'pulang'])\n        && request.resource.data.masuk == resource.data.masuk\n        && !('pulang' in resource.data)\n        && request.resource.data.pulang is string\n        && request.resource.data.pulang.size() < 90000;\n    }\n\n    // ----- Tugas harian -----\n    match /tugas/{id} {\n      allow get: if isHRD() || milikku(id);\n      allow list: if isHRD() || (isPegawai() && resource.data.uid == myId());\n      allow delete: if isHRD() || milikku(id);\n      allow create, update: if milikku(id)\n        && request.resource.data.keys().hasOnly(['uid', 'bln', 'tgl', 'judul', 'prio', 'selesai', 'ts', 'selesaiTs'])\n        && request.resource.data.uid == myId()\n        && request.resource.data.judul is string\n        && request.resource.data.judul.size() >= 1\n        && request.resource.data.judul.size() <= 200\n        && request.resource.data.prio in ['rendah', 'sedang', 'tinggi']\n        && request.resource.data.selesai is bool;\n    }\n\n    // ----- Jurnal harian (teks kaya; satu catatan per hari; id = uid__tanggal) -----\n    // Karyawan membaca miliknya + jurnal rekan yang DIBAGIKAN ke tim (bagikan == true). HRD membaca semua.\n    match /jurnal/{id} {\n      allow get: if isHRD() || milikku(id)\n        || (isPegawai() && resource.data.get('bagikan', false) == true);\n      allow list: if isHRD()\n        || (isPegawai() && (resource.data.uid == myId() || resource.data.get('bagikan', false) == true));\n      allow delete: if isHRD() || milikku(id);\n      allow create, update: if milikku(id)\n        && request.resource.data.keys().hasOnly(['uid', 'bln', 'tgl', 'judul', 'html', 'teks', 'bagikan', 'ts'])\n        && request.resource.data.uid == myId()\n        && id == request.resource.data.uid + '__' + request.resource.data.tgl\n        && request.resource.data.judul is string\n        && request.resource.data.judul.size() <= 120\n        && request.resource.data.html is string\n        && request.resource.data.html.size() <= 40000\n        && request.resource.data.teks is string\n        && request.resource.data.teks.size() <= 3000\n        && request.resource.data.bagikan is bool;\n    }\n\n    // ----- Kalender tim & Pengumuman: dibaca semua karyawan, ditulis HRD saja -----\n    match /acara/{id} {\n      allow read: if isHRD() || isPegawai();\n      allow create, update: if isHRD()\n        && request.resource.data.keys().hasOnly(['judul', 'jenis', 'mulai', 'selesai', 'jam', 'lokasi', 'catatan', 'ts'])\n        && request.resource.data.judul is string && request.resource.data.judul.size() >= 1 && request.resource.data.judul.size() <= 120\n        && request.resource.data.jenis in ['rapat', 'training', 'promo', 'deadline', 'libur', 'lain']\n        && request.resource.data.mulai.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')\n        && request.resource.data.selesai.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')\n        && request.resource.data.selesai >= request.resource.data.mulai\n        && request.resource.data.jam is string && request.resource.data.jam.size() <= 5\n        && request.resource.data.lokasi is string && request.resource.data.lokasi.size() <= 100\n        && request.resource.data.catatan is string && request.resource.data.catatan.size() <= 500;\n      allow delete: if isHRD();\n    }\n    match /info/{id} {\n      allow read: if isHRD() || isPegawai();\n      allow create, update: if isHRD()\n        && request.resource.data.keys().hasOnly(['judul', 'isi', 'penting', 'pin', 'ts'])\n        && request.resource.data.judul is string && request.resource.data.judul.size() >= 1 && request.resource.data.judul.size() <= 120\n        && request.resource.data.isi is string && request.resource.data.isi.size() >= 1 && request.resource.data.isi.size() <= 2000\n        && request.resource.data.penting is bool && request.resource.data.pin is bool;\n      allow delete: if isHRD();\n    }\n\n    // ----- Izin / Cuti: diajukan karyawan -----\n    // Bawaan diputuskan HRD. Bila karyawan punya \"atasan\" (field pegawai/{id}.atasan), izinnya\n    // diputuskan atasan itu saja (HRD hanya memantau). Field izin.approver = id atasan ('' = HRD).\n    match /izin/{id} {\n      allow get: if isHRD() || milikku(id) || (isPegawai() && resource.data.approver == myId());\n      allow list: if isHRD() || (isPegawai() && (resource.data.uid == myId() || resource.data.approver == myId()));\n      allow create: if milikku(id)\n        && request.resource.data.keys().hasOnly(['uid', 'bln', 'jenis', 'mulai', 'selesai', 'alasan', 'status', 'approver', 'ts'])\n        && request.resource.data.uid == myId()\n        && request.resource.data.get('approver', '') == get(/databases/$(database)/documents/pegawai/$(myId())).data.get('atasan', '')\n        && request.resource.data.status == 'menunggu'\n        && request.resource.data.jenis in ['izin', 'sakit', 'cuti', 'dinas']\n        && request.resource.data.mulai.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')\n        && request.resource.data.selesai.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')\n        && request.resource.data.selesai >= request.resource.data.mulai\n        && request.resource.data.bln == request.resource.data.mulai.split('-')[0] + '-' + request.resource.data.mulai.split('-')[1]\n        && request.resource.data.alasan is string\n        && request.resource.data.alasan.size() >= 1\n        && request.resource.data.alasan.size() <= 300\n        && waktuWajar(request.resource.data.ts);\n      // Keputusan: HRD untuk izin tanpa atasan; atasan penyetuju untuk izin anggotanya (hanya status/catatan, hanya yang masih menunggu)\n      allow update: if (isHRD() && resource.data.get('approver', '') == '')\n        || (isPegawai()\n            && resource.data.get('approver', '') == myId()\n            && resource.data.uid != myId()\n            && resource.data.status == 'menunggu'\n            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'catatanHrd', 'putusTs', 'putusOleh'])\n            && request.resource.data.status in ['disetujui', 'ditolak']\n            && request.resource.data.get('catatanHrd', '') is string\n            && request.resource.data.get('catatanHrd', '').size() <= 200);\n      // Karyawan boleh membatalkan pengajuannya yang masih menunggu; HRD boleh menghapus\n      allow delete: if isHRD() || (milikku(id) && resource.data.status == 'menunggu');\n    }\n\n    // ----- Target KPI (ditentukan HRD; karyawan hanya membaca miliknya) -----\n    // Id: bulan__idKaryawan\n    match /kpitarget/{id} {\n      allow list: if isHRD();\n      allow get: if isHRD() || (isPegawai() && id.split('__')[1] == myId());\n      allow write: if isHRD();\n    }\n    // ----- Realisasi KPI (diisi karyawan, HRD boleh koreksi) -----\n    match /kpireal/{id} {\n      allow list: if isHRD();\n      allow get: if isHRD() || (isPegawai() && id.split('__')[1] == myId());\n      allow delete: if isHRD();\n      allow create, update: if isHRD()\n        || (isPegawai()\n            && id.split('__')[1] == myId()\n            && request.resource.data.keys().hasOnly(['uid', 'bln', 'real', 'ts'])\n            && request.resource.data.uid == myId()\n            && id == request.resource.data.bln + '__' + request.resource.data.uid\n            && request.resource.data.real is map\n            && request.resource.data.real.size() <= 12);\n    }\n\n    // ----- Reimbursement: diajukan karyawan, alurnya sama dengan izin (atasan penyetuju / HRD) -----\n    match /reimb/{id} {\n      allow get: if isHRD() || milikku(id) || (isPegawai() && resource.data.approver == myId());\n      allow list: if isHRD() || (isPegawai() && (resource.data.uid == myId() || resource.data.approver == myId()));\n      allow create: if milikku(id)\n        && request.resource.data.keys().hasOnly(['uid', 'bln', 'tgl', 'jenis', 'nominal', 'ket', 'foto', 'status', 'approver', 'ts'])\n        && request.resource.data.uid == myId()\n        && request.resource.data.get('approver', '') == get(/databases/$(database)/documents/pegawai/$(myId())).data.get('atasan', '')\n        && request.resource.data.status == 'menunggu'\n        && request.resource.data.jenis in ['transport', 'makan', 'operasional', 'perlengkapan', 'lain']\n        && request.resource.data.tgl.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')\n        && request.resource.data.bln == request.resource.data.tgl.split('-')[0] + '-' + request.resource.data.tgl.split('-')[1]\n        && request.resource.data.nominal is number && request.resource.data.nominal >= 1 && request.resource.data.nominal <= 100000000\n        && request.resource.data.ket is string && request.resource.data.ket.size() >= 1 && request.resource.data.ket.size() <= 300\n        && request.resource.data.foto is string && request.resource.data.foto.size() <= 250000\n        && waktuWajar(request.resource.data.ts);\n      allow update: if (isHRD() && resource.data.get('approver', '') == '')\n        || (isPegawai()\n            && resource.data.get('approver', '') == myId()\n            && resource.data.uid != myId()\n            && resource.data.status == 'menunggu'\n            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'catatanHrd', 'putusTs', 'putusOleh'])\n            && request.resource.data.status in ['disetujui', 'ditolak']\n            && request.resource.data.get('catatanHrd', '') is string\n            && request.resource.data.get('catatanHrd', '').size() <= 200);\n      allow delete: if isHRD() || (milikku(id) && resource.data.status == 'menunggu');\n    }\n\n    // ----- Data SDM (kontrak, status kerja, dokumen): HRD menulis; karyawan hanya membaca miliknya -----\n    match /sdm/{id} {\n      allow get: if isHRD() || (isPegawai() && id == myId());\n      allow list: if isHRD();\n      allow write: if isHRD();\n    }\n    // ----- Surat peringatan & kandidat rekrutmen: khusus HRD -----\n    match /sp/{id} { allow read, write: if isHRD(); }\n    match /kandidat/{id} { allow read, write: if isHRD(); }\n\n    // ----- Jadwal shift: HRD menulis; karyawan hanya membaca jadwalnya sendiri (id: bulan__idKaryawan) -----\n    match /jadwal/{id} {\n      allow get: if isHRD() || (isPegawai() && id.split('__')[1] == myId());\n      allow list: if isHRD();\n      allow write: if isHRD();\n    }\n    // ----- Pelatihan: HRD mengelola; karyawan membaca -----\n    match /latihan/{id} {\n      allow read: if isHRD() || isPegawai();\n      allow write: if isHRD();\n    }\n  }\n}\n";
 const BAGIAN_KEYS = Object.keys(FORMS);
 /* bagian tanpa form penilaian 360° (pimpinan, HRD, keuangan, GA, dll): tidak dinilai, tetapi tetap punya akun */
 const BAGIAN_LAIN = {mgmt:"Manajemen / Staf (tanpa form)"};
@@ -475,7 +513,20 @@ function download(name, text, mime="text/csv;charset=utf-8"){
 const csvCell = v => { const s = (v==null?"":String(v)); return /[";\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; };
 const csvNum = n => n==null ? "" : Number(n).toFixed(2).replace(".", ",");
 const toCSV = rows => rows.map(r=>r.map(csvCell).join(";")).join("\r\n");
-const defCfg = () => ({periodeAktif:"", periodeNama:"", buka:false, bobotS1:50, bobotS2:50, hrdFoto:"", jamMasuk:"08:00", jamPulang:"17:00", kantorLat:null, kantorLng:null, kantorR:150});
+const defCfg = () => ({periodeAktif:"", periodeNama:"", buka:false, bobotS1:50, bobotS2:50, hrdFoto:"", jamMasuk:"08:00", jamPulang:"17:00", kantorLat:null, kantorLng:null, kantorR:150, shifts:[{k:"reguler",nama:"Reguler",masuk:"08:00",pulang:"17:00"}], jatahCuti:12, lemburMin:30});
+/* pustaka ekspor (Excel/PDF/PowerPoint) dimuat hanya saat dibutuhkan, supaya aplikasi tetap ringan */
+const _lib = {};
+const muatLib = (url, cek) => _lib[url] ||= new Promise((res,rej)=>{
+  if(cek()) return res();
+  const s=document.createElement("script"); s.src=url; s.onload=()=>res();
+  s.onerror=()=>{ delete _lib[url]; rej(new Error("Pustaka ekspor gagal dimuat. Periksa koneksi internet lalu coba lagi.")); };
+  document.head.appendChild(s);
+});
+const LIB = {
+  xlsx:()=>muatLib("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js",()=>window.XLSX),
+  pdf:()=>muatLib("https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js",()=>window.jspdf?.jsPDF).then(()=>muatLib("https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js",()=>window.jspdf?.jsPDF?.API?.autoTable)),
+  pptx:()=>muatLib("https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js",()=>window.PptxGenJS)
+};
 const sortPegawai = a => a.sort((x,y)=> (BAGIAN_KEYS.indexOf(x.bagian)-BAGIAN_KEYS.indexOf(y.bagian)) || x.nama.localeCompare(y.nama,"id"));
 
 /* ---------- foto: kecilkan & kompres di browser (tetap gratis, tanpa Storage) ---------- */
@@ -780,7 +831,7 @@ const DemoAPI = (() => {
 /* data contoh Tahap 2 (hanya mode demo) */
 function seedKinerja(d, ids, now){
   let seed=11; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
-  const x={absen:{},tugas:{},jurnal:{},kpitarget:{},kpireal:{},izin:{},acara:{},info:{}};
+  const x={absen:{},tugas:{},jurnal:{},kpitarget:{},kpireal:{},izin:{},acara:{},info:{},sdm:{},sp:{},reimb:{},kandidat:{},jadwal:{},latihan:{}};
   const hari=todayStr(); const bln=now; const dim=hariDalamBulan(bln);
   const lat0=-7.7279, lng0=109.0105;
   d.cfg.kantorLat=lat0; d.cfg.kantorLng=lng0; d.cfg.kantorR=150; d.cfg.jamMasuk="08:00"; d.cfg.jamPulang="17:00";
@@ -813,6 +864,17 @@ function seedKinerja(d, ids, now){
   mk(ids[3],"izin",geser(hari,5),geser(hari,5),"Mengurus administrasi di kantor desa","menunggu","");
   mk(ids[5],"cuti",geser(hari,8),geser(hari,10),"Cuti tahunan","menunggu","");
   mk(ids[4],"izin",geser(hari,-3),geser(hari,-3),"Keperluan pribadi","ditolak","Sedang ada stock opname");
+  const H0=todayStr(), t0=Date.now();
+  ids.forEach((u,n)=>{ x.sdm[u]={status:n%4===3?"kontrak":"tetap",tglMasuk:geser(H0,-(200+n*97)),kontrakSelesai:n%4===3?geser(H0,12+n):"",hp:"0812"+String(30000000+n*1117),darurat:"",alamat:"Cilacap",dokUrl:"",riwayat:[{tgl:geser(H0,-(200+n*97)),jabatan:"Staf",ket:"Mulai bekerja"}],keluar:null,ts:t0}; });
+  x.sp[ids[4]+"__a"]={uid:ids[4],jenis:"sp1",tgl:geser(H0,-20),sampai:geser(H0,70),alasan:"Terlambat berulang tanpa pemberitahuan",ts:t0};
+  const rb=(u,jn,nom,ket,st,k)=>{ x.reimb[u+"__r"+k]={uid:u,bln:geser(H0,-k).slice(0,7),tgl:geser(H0,-k),jenis:jn,nominal:nom,ket,foto:"",status:st,approver:"",ts:t0-k*864e5}; };
+  rb(ids[1],"transport",45000,"Ongkos antar barang ke cabang","disetujui",3); rb(ids[2],"perlengkapan",120000,"Beli lakban dan label harga","menunggu",1); rb(ids[3],"makan",85000,"Konsumsi rapat mingguan","disetujui",6); rb(ids[5],"operasional",250000,"Servis dolly gudang","menunggu",2);
+  x.kandidat={k1:{nama:"Putri Ayu",posisi:"Kasir",hp:"081200001",tahap:"Interview",tglInterview:geser(H0,2),sumber:"Instagram",catatan:"",ts:t0},k2:{nama:"Dimas Aji",posisi:"Staf Gudang",hp:"081200002",tahap:"Seleksi berkas",tglInterview:"",sumber:"Referral",catatan:"",ts:t0-1e6},k3:{nama:"Laila Nur",posisi:"Konten Kreator",hp:"081200003",tahap:"Lamaran",tglInterview:"",sumber:"Walk-in",catatan:"",ts:t0-2e6}};
+  { const bl=H0.slice(0,7), dimS=hariDalamBulan(bl), yy=+bl.slice(0,4), mm=+bl.slice(5);
+    ids.forEach((u,n)=>{ const h={}; for(let dd=1; dd<=dimS; dd++){ const wd=new Date(yy,mm-1,dd).getDay(); if(wd===(n%6)+1) h[pad2(dd)]="libur"; else if(n%5===2&&wd===3) h[pad2(dd)]="10:00-18:00"; } x.jadwal[bl+"__"+u]={uid:u,bln:bl,h,ts:t0}; });
+    x.latihan={l1:{judul:"Pelayanan pelanggan prima",tgl:geser(H0,-9),jam:"13:00–15:00",tempat:"Aula DM Cilacap",pemateri:"Tim HRD",ket:"",materi:"",peserta:ids.slice(0,8),hadir:ids.slice(0,6),hadirOk:true,ts:t0},
+      l2:{judul:"Product knowledge koleksi Natal",tgl:geser(H0,3),jam:"09:00–11:00",tempat:"Ruang meeting lantai 2",pemateri:"Tim Marketing",ket:"Bawa buku catatan.",materi:"",peserta:ids,hadir:[],hadirOk:false,ts:t0},
+      l3:{judul:"Penanganan kas dan selisih",tgl:geser(H0,-1),jam:"14:00–15:30",tempat:"Kantor",pemateri:"Kepala Keuangan",ket:"",materi:"",peserta:ids.slice(2,10),hadir:[],hadirOk:false,ts:t0}}; }
   const H=todayStr(), ts0=Date.now();
   x.acara={
     a1:{judul:"Rapat evaluasi mingguan",jenis:"rapat",mulai:geser(H,1),selesai:geser(H,1),jam:"09:00",lokasi:"Ruang meeting lantai 2",catatan:"Semua kepala bagian wajib hadir.",ts:ts0},
@@ -929,7 +991,10 @@ async function boot(){
   try{ const w=$(".wm i"); }catch(e){}
   if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
   render();
-  try{ S.user = await API.init(); if(S.user) await enter(); }
+  try{ S.user = await API.init();
+    // "Ingat saya" dimatikan: sesi hanya berlaku selama tab/aplikasi belum ditutup
+    if(S.user && LIVE){ let mati=false; try{ mati = localStorage.getItem("dmp_ingat")==="0" && !sessionStorage.getItem("dmp_alive"); }catch(e){} if(mati){ await API.logout(); S.user=null; } }
+    if(S.user) await enter(); }
   catch(e){ console.error(e); toast("Gagal memulai: "+(e.message||e),"err"); }
   S.loading=false; render();
 }
@@ -979,9 +1044,10 @@ const demoBar = () => LIVE ? "" : `<div class="demo no-print"><b>MODE DEMO</b> �
 function shell(body, {nav=true, narrow=false}={}){
   const hrd = isHRD(), p = selfObj();
   const items = hrd
-    ? [["home","🏠","Beranda"],["pantau","📋","Penilaian"],["kinerja","📈","Kinerja"],["info","📢","Pengumuman"],["kal","📅","Kalender"],["tim","👥","Karyawan"],["atur","⚙️","Pengaturan"]]
-    : [["home","🏠","Beranda"],["info","📢","Info",(ambil("info",{},"info|all"),infoBaru())],["kal","📅","Kalender"],["absen","📍","Absen"],["tugas","✅","Tugas"],["jurnal","📓","Jurnal"],["kpi","🎯","KPI"],["nilai","📝","Nilai"]];
-  if(!hrd && jadiApprover()) items.splice(3,0,["setuju","🖊️","Persetujuan",(ambil("izin",{approver:uidMe()},"izin|ap|"+uidMe()),izinMenungguSaya())]);
+    ? [["home","🏠","Beranda"],["pantau","📋","Penilaian"],["kinerja","📈","Kinerja"],["insight","💡","Insight"],["laporan","📄","Laporan"],["info","📢","Pengumuman"],["kal","📅","Kalender"],["tim","👥","Karyawan"],["atur","⚙️","Pengaturan"]]
+    : [["home","🏠","Beranda"],["absen","📍","Absen"],["tugas","✅","Tugas"],["info","📢","Info",(ambil("info",{},"info|all"),infoBaru())],["nilai","📝","Nilai"]];
+  if(!hrd && !items.some(x=>x[0]===S.page) && S.page!=="home"){ const x={izin:["izin","🗓","Izin & Cuti"],reimb:["reimb","💳","Reimburs"],jurnal:["jurnal","📓","Jurnal"],kpi:["kpi","🎯","KPI"],kal:["kal","📅","Kalender"],setuju:["setuju","🖊️","Persetujuan"],jadwal:["jadwal","🗓","Jadwal"],latihan:["latihan","🎓","Pelatihan"]}[S.page]; if(x) items.splice(1,0,x); }
+  if(!hrd && jadiApprover() && S.page!=="setuju") items.splice(items.length-1,0,["setuju","🖊️","Persetujuan",(ambil("izin",{approver:uidMe()},"izin|ap|"+uidMe()),ambil("reimb",{approver:uidMe()},"reimb|ap|"+uidMe()),izinMenungguSaya()+reimbMenungguSaya())]);
   return `${demoBar()}<header class="top no-print"><div class="top-in">
     <img class="logo" src="${LOGO}" alt="DMP"><div class="brand"><b>${APP_TITLE}</b><span>${APP_SUB}</span></div>
     <div class="hd-r"><button class="ib" data-act="tema" title="Tampilan" aria-label="Tampilan">🎨</button>
@@ -991,16 +1057,20 @@ function shell(body, {nav=true, narrow=false}={}){
 }
 
 /* ----- login ----- */
+const ingatOn = () => { try{ return localStorage.getItem("dmp_ingat")!=="0"; }catch(e){ return true; } };
+const ingatUser = () => { try{ return ingatOn() ? (localStorage.getItem("dmp_user")||"") : ""; }catch(e){ return ""; } };
+function simpanIngat(on, user){ try{ localStorage.setItem("dmp_ingat", on?"1":"0"); if(on) localStorage.setItem("dmp_user", user); else localStorage.removeItem("dmp_user"); sessionStorage.setItem("dmp_alive","1"); }catch(e){} }
 function vLogin(){
   return `${demoBar()}<div class="login-tools"><button class="ib" data-act="tema" title="Tampilan">🎨</button></div><div class="login-wrap"><div class="login-card">
     <img class="logo" src="${LOGO}" alt="DMP">
     <h1>${APP_TITLE}</h1><div class="muted" style="margin-bottom:6px">${APP_SUB}</div>
     <form id="fLogin" data-form="login" autocomplete="off">
       <label class="f" for="lu">Username</label>
-      <input type="text" id="lu" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="contoh: budi" required>
+      <input type="text" id="lu" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="contoh: budi" value="${esc(ingatUser())}" required>
       <label class="f" for="lp">PIN</label>
-      <input type="password" id="lp" inputmode="numeric" placeholder="PIN 6 angka" required>
-      <div style="height:16px"></div>
+      <div class="pwbox"><input type="password" id="lp" inputmode="numeric" placeholder="PIN 6 angka" required><button type="button" class="eye" data-act="eye" aria-label="Tampilkan PIN" title="Tampilkan / sembunyikan"><svg class="eye-on" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19C5.6 19 2 12 2 12a19.6 19.6 0 0 1 5.1-5.9M9.9 4.2A10.4 10.4 0 0 1 12 4c6.4 0 10 8 10 8a19.5 19.5 0 0 1-3.2 4.4M14.1 14.1a3 3 0 1 1-4.2-4.2"/><path d="M2 2l20 20"/></svg></button></div>
+      <label class="sw" style="margin-top:12px"><input type="checkbox" id="lr" ${ingatOn()?"checked":""}> Ingat saya di perangkat ini</label>
+      <div style="height:10px"></div>
       <button class="btn primary block" id="lb">Masuk</button>
     </form>
     <p class="small muted center" style="margin:16px 0 0">🔒 Penilaian bersifat rahasia. Hanya HRD yang dapat melihat hasil.</p>
@@ -1011,35 +1081,12 @@ function vLogin(){
 /* ===================== PEGAWAI ===================== */
 function vPegawai(){
   if(!me()) return shell(`<div class="card empty">Akun Anda tidak ditemukan. Hubungi HRD.</div>`,{narrow:true});
-  const pg=S.page; return pg==="nilai" ? vNilai() : pg==="absen" ? vAbsen() : pg==="tugas" ? vTugas() : pg==="jurnal" ? vJurnal() : pg==="setuju" && jadiApprover() ? vSetuju() : pg==="info" ? vInfo() : pg==="kal" ? vKal() : pg==="kpi" ? vKpi() : vHomePegawai();
+  const pg=S.page; return pg==="jadwal" ? vJadwal() : pg==="latihan" ? vLatihan() : pg==="nilai" ? vNilai() : pg==="absen" ? vAbsen() : pg==="tugas" ? vTugas() : pg==="jurnal" ? vJurnal() : pg==="setuju" && jadiApprover() ? vSetuju() : pg==="izin" ? vIzin() : pg==="reimb" ? vReimb() : pg==="info" ? vInfo() : pg==="kal" ? vKal() : pg==="kpi" ? vKpi() : vHomePegawai();
 }
 function statPegawai(){
   const p=me(); const targets = S.pegawai.filter(x=>x.dinilai!==false && x.id!==p.id && FORMS[x.bagian]);
   const done = targets.filter(t=>docValid(S.my[t.id], p, t));
   return {p, targets, done, todo:targets.filter(t=>!done.includes(t)), open: !!(S.cfg.periodeAktif && S.cfg.buka)};
-}
-function vHomePegawai(){
-  const {p,targets,done,todo,open} = statPegawai();
-  const tgl = new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-  const frac = targets.length ? done.length/targets.length : 0;
-  const tiles = [
-    tileInfo(), tileAbsen(), tileKal(), tileTugas(), tileKpi(),
-    `<button class="tile lift click" data-act="go" data-v="nilai"><div class="tile-ic">📝</div><div class="tile-b"><b>Penilaian 360°</b><span>${open?`${done.length} dari ${targets.length} selesai`:"Belum dibuka"}</span></div>${ringSvg(frac, Math.round(frac*100)+"%")}</button>`,
-    `<button class="tile lift click" data-act="profil"><div class="tile-ic">${avatar(p)}</div><div class="tile-b"><b>Profil saya</b><span>Ganti foto & akun</span></div><span class="muted">›</span></button>`,
-    `<button class="tile lift click" data-act="tema"><div class="tile-ic">🎨</div><div class="tile-b"><b>Tampilan</b><span>${SKINS.find(s=>s.k===getSkin())?.n||""} · ${{light:"Terang",dark:"Gelap",auto:"Otomatis"}[getMode()]}</span></div><span class="muted">›</span></button>`,
-    isStandalone()?"":`<button class="tile lift click" data-act="install"><div class="tile-ic">📲</div><div class="tile-b"><b>Pasang di HP</b><span>Buka seperti aplikasi</span></div><span class="muted">›</span></button>`
-  ].filter(Boolean);
-  const body = `
-  <div class="card"><div class="hello">${avatar(p)}<div><div class="muted small">${tgl}</div><h2>Halo, ${esc(p.nama.split(" ")[0])}!</h2>
-    <div class="small muted">${esc(p.jabatan||bagianNama(p.bagian,""))} · ${p.kepala?"Kepala Bagian":"Rekan"}</div></div></div></div>
-  ${open?"":`<div class="warn">${S.cfg.periodeAktif?`Penilaian periode <b>${esc(S.cfg.periodeNama)}</b> sudah ditutup.`:"Belum ada periode penilaian yang dibuka."}</div>`}
-  ${jadiApprover() && izinMenungguSaya()?`<button class="warn click" data-act="go" data-v="setuju" style="width:100%;text-align:left;margin-top:12px">🖊️ <b>${izinMenungguSaya()} pengajuan izin/cuti</b> menunggu persetujuan Anda →</button>`:""}
-  <div class="stag sp14" style="margin-top:14px;margin-bottom:14px">${tiles.join("")}</div>
-  ${open?`<div class="card"><h2>Progres penilaian Anda</h2><div class="sub">Periode ${esc(S.cfg.periodeNama)} · ketuk irisan untuk melihat nama.</div>
-    ${pie([{label:"Sudah dinilai",value:done.length,color:"#1B8A3D",key:"done"},{label:"Belum dinilai",value:todo.length,color:"#F4B400",key:"todo"}],{chart:"mine",center:`<tspan class="cu" data-v="${done.length}">${done.length}</tspan>`,sub:`dari ${targets.length}`})}
-    ${todo.length?`<div class="center" style="margin-top:12px"><button class="btn primary" data-act="go" data-v="nilai">Lanjut menilai →</button></div>`:`<div class="hint center" style="margin-top:12px">🎉 Semua sudah Anda nilai. Terima kasih!</div>`}</div>`:""}
-  <p class="small muted center">🔒 Penilaian Anda bersifat rahasia dan hanya dapat dilihat HRD.</p>`;
-  return shell(body,{narrow:true});
 }
 function vNilai(){
   const {p,targets,done,open} = statPegawai();
@@ -1091,7 +1138,7 @@ function updateProg(){
 
 /* ===================== HRD ===================== */
 function vHRD(){
-  const body = {home:vHomeHRD, pantau:vPantau, hasil:vHasil, kinerja:vKinerja, info:vInfo, kal:vKal, tim:vTim, atur:vAtur}[S.page]();
+  const body = {home:vHomeHRD, pantau:vPantau, hasil:vHasil, kinerja:vKinerja, info:vInfo, kal:vKal, tim:vTim, atur:vAtur, insight:vInsight, laporan:vLaporan}[S.page]();
   return shell(body);
 }
 function periodBar(){
@@ -1198,7 +1245,7 @@ function vHasil(){
     <td class="small muted">S1 ${x.nS1}/${x.needS1} · S2 ${x.nS2}/${x.needS2}</td></tr>`; }).join("")||`<tr><td colspan="9" class="empty">Belum ada karyawan yang dinilai.</td></tr>`}
   </tbody></table></div><p class="small muted no-print" style="margin-top:10px">Klik baris untuk rincian per indikator, per penilai, dan catatan. “Sementara” = masih ada penilai yang belum mengisi. Simpan rekap di akhir periode agar masuk grafik tren.</p></div>`;
 }
-function vTim(){
+function vTimDaftar(){
   const rows = S.pegawai;
   return `<div class="card"><div class="row sp"><div><h2>Daftar karyawan (${rows.length})</h2><div class="sub" style="margin:0">Atur bagian, peran, dan PIN login masing-masing.</div></div>
     <div class="row"><label class="sw" style="margin:0"><input type="checkbox" data-change="showpin" ${S.showPin?"checked":""}> Tampilkan PIN</label>
@@ -1240,7 +1287,7 @@ function vAtur(){
     </div>
   </div>
   <div class="sp14">
-    ${vAturAbsen()}${vAturTim()}<div class="card"><h2>Tautan untuk tim</h2><div class="sub">Bagikan tautan ini ke grup WhatsApp. Tiap orang masuk dengan username + PIN dari tab Karyawan.</div>
+    ${vAturAbsen()}${vAturSdm()}${vAturTim()}<div class="card"><h2>Tautan untuk tim</h2><div class="sub">Bagikan tautan ini ke grup WhatsApp. Tiap orang masuk dengan username + PIN dari tab Karyawan.</div>
       <div class="row" style="flex-wrap:nowrap"><input type="text" readonly value="${esc(link)}" style="flex:1"><button class="btn" data-act="copy-link">Salin</button></div>
       <div class="small muted" style="margin-top:8px">Setelah dibuka di HP, pilih <b>“Pasang di HP”</b> di Beranda agar muncul seperti aplikasi.</div></div>
     <div class="card"><h2>Cara penghitungan</h2>
@@ -1253,7 +1300,7 @@ function vAtur(){
     <details class="dt"><summary>Panduan sambung ke Firebase (sekali saja)</summary>
       <ol class="st small"><li>Buka <b>console.firebase.google.com</b> → <b>Add project</b> (mis. <code>kpi-dm-cilacap</code>), matikan Google Analytics.</li>
       <li><b>Build → Firestore Database → Create database</b>, mode <i>production</i>, lokasi <code>asia-southeast2</code> (Jakarta).</li>
-      <li><b>Build → Authentication → Get started</b>, aktifkan <b>Email/Password</b> dan <b>Anonymous</b>. Tab <b>Users → Add user</b>: email <code>${HRD_EMAIL}</code>, password pilihan Ibu Fia.</li>
+      <li><b>Build → Authentication → Get started</b>, aktifkan <b>Email/Password</b> dan <b>Anonymous</b>. Tab <b>Users → Add user</b>: email <code>${HRD_EMAIL}</code>, password pilihan Ibu Via.</li>
       <li><b>Firestore → Rules</b> → hapus isinya, tempel aturan di bawah → <b>Publish</b>. <i>Ulangi setiap ada versi baru aplikasi yang menyertakan aturan baru.</i></li>
       <li><b>Project settings (ikon gerigi) → Your apps → Web (&lt;/&gt;)</b> → daftarkan, salin blok <code>firebaseConfig</code> dan tempel menggantikan <code>FIREBASE_CONFIG</code> di bagian atas <code>index.html</code>.</li>
       <li>Unggah semua file (<code>index.html</code>, <code>sw.js</code>, <code>manifest.webmanifest</code>, semua <code>icon-*.png</code>, <code>apple-touch-icon.png</code>) ke hosting gratis (mis. GitHub Pages).</li></ol>
@@ -1304,6 +1351,7 @@ function modalPegawai(id){
     <label class="sw"><input type="checkbox" id="pm" ${p.menilai!==false?"checked":""}> Ikut menilai rekan</label>
     <label class="sw"><input type="checkbox" id="pd" ${p.dinilai!==false?"checked":""}> Ikut dinilai</label>
     <label class="f">Izin / cuti disetujui oleh</label><select id="pa"><option value="">HRD (bawaan)</option>${S.pegawai.filter(x=>x.id!==id).map(x=>`<option value="${esc(x.id)}" ${p.atasan===x.id?"selected":""}>${esc(x.nama)}</option>`).join("")}</select>
+    <label class="f">Shift kerja</label><select id="ps"><option value="">Bawaan (jam masuk umum)</option>${(S.cfg.shifts||[]).map(x=>`<option value="${esc(x.k)}" ${p.shift===x.k?"selected":""}>${esc(x.nama)} (${esc(x.masuk)}–${esc(x.pulang)})</option>`).join("")}</select>
     <div class="small muted" style="margin-top:4px">Bila memilih atasan, izin karyawan ini diputuskan atasan tersebut (bukan HRD), dan atasan mendapat menu “Persetujuan” di akunnya.</div>
     <label class="f">PIN (6 angka)</label><div class="row" style="flex-wrap:nowrap"><input type="text" id="pp" inputmode="numeric" maxlength="6" value="${esc(pin)}" required><button type="button" class="btn" data-act="rand-pin" style="white-space:nowrap">Acak</button></div>
     <div class="small muted" style="margin-top:4px">${id?"Ubah PIN untuk mengganti akses. Sesi lama karyawan ini otomatis keluar.":"Bagikan username dan PIN ini ke karyawan yang bersangkutan."}</div>
@@ -1352,7 +1400,7 @@ function modalTema(){
 function modalProfil(){
   const hrd=isHRD(), p=selfObj(); if(!p) return;
   openModal(`<div class="md-h"><h2>Profil</h2><button class="x" data-act="close">×</button></div>
-  <div class="center">${avatar(p,"xl")}<h2 style="margin-top:14px;font-size:20px">${esc(hrd?"HRD · Ibu Fia":p.nama)}</h2>
+  <div class="center">${avatar(p,"xl")}<h2 style="margin-top:14px;font-size:20px">${esc(hrd?"HRD · Ibu Via":p.nama)}</h2>
     <div class="muted small" style="margin-top:2px">${hrd?"Admin DMP Cilacap":`${esc(p.jabatan||bagianNama(p.bagian,""))} · ${p.kepala?"Kepala Bagian":"Rekan"} · @${esc(p.id)}`}</div>
     <div class="row" style="justify-content:center;margin-top:14px"><label class="btn primary" for="fotoIn">📷 Ganti foto</label><input type="file" id="fotoIn" accept="image/*" hidden>
     ${p.foto?`<button class="btn" data-act="foto-del">Hapus foto</button>`:""}</div>
@@ -1377,6 +1425,7 @@ async function simpanRekapPeriode(A){
 }
 const ACT = {
   async logout(){ closeModal(); S.unsub?.(); try{ await API.logout(); }catch(e){} S.user=null; S.form=null; S.nilai=[]; S.my={}; S.page="home"; render(); },
+  eye(el){ const i=$("#lp"); const show=i.type==="password"; i.type=show?"text":"password"; el.classList.toggle("on",show); el.setAttribute("aria-label",show?"Sembunyikan PIN":"Tampilkan PIN"); i.focus(); },
   go(el){ closeModal(); S.page=el.dataset.v; S.form=null; render(); window.scrollTo(0,0); },
   filter(el){ S.filter=el.dataset.v; render(false); },
   bd(el,e){ if(e.target===el) closeModal(); },
@@ -1518,7 +1567,8 @@ document.addEventListener("submit", async e=>{
   try{
     if(f==="login"){
       const u=$("#lu").value.trim().toLowerCase(), pw=$("#lp").value; const b=$("#lb"); b.disabled=true; b.textContent="Memeriksa…";
-      try{ S.user = u===HRD_USERNAME ? await API.loginHRD(pw) : await API.loginPegawai(u, pw.trim()); await enter(); render(); }
+      const ingat=$("#lr")?.checked!==false;
+      try{ S.user = u===HRD_USERNAME ? await API.loginHRD(pw) : await API.loginPegawai(u, pw.trim()); simpanIngat(ingat,u); await enter(); render(); }
       catch(err){ S.user=null; S.loading=false; render(); toast(err.message||"Gagal masuk","err"); }
     }
     if(f==="pegawai"){
@@ -1527,7 +1577,7 @@ document.addEventListener("submit", async e=>{
       if(!validUser(u)) return toast("Username 2–30 karakter: huruf kecil, angka, titik, strip (tidak boleh “"+HRD_USERNAME+"”)","err");
       if(!id && S.pegawai.some(p=>p.id===u)) return toast("Username sudah dipakai","err");
       if(!/^\d{6}$/.test(pin)) return toast("PIN harus 6 angka","err");
-      await API.savePegawai({id:u,nama,jabatan:$("#pj").value.trim().slice(0,60),bagian,kepala:$("#pk").checked,menilai:$("#pm").checked,dinilai:$("#pd").checked,atasan:$("#pa").value||""}, (!id || pin!==S.pins[id]) ? pin : null);
+      await API.savePegawai({id:u,nama,jabatan:$("#pj").value.trim().slice(0,60),bagian,kepala:$("#pk").checked,menilai:$("#pm").checked,dinilai:$("#pd").checked,atasan:$("#pa").value||"",shift:$("#ps").value||""}, (!id || pin!==S.pins[id]) ? pin : null);
       S.pegawai=await API.listPegawai(); S.pins=await API.getPins(); closeModal(); render(false); toast("Tersimpan ✓","ok");
     }
   }catch(err){ console.error(err); toast(err.message||"Terjadi kesalahan","err"); }
@@ -1573,7 +1623,7 @@ const tglNav = (tgl, act, inId) => `<div class="row sp no-print" style="margin-b
 /* ---------- logika absensi ---------- */
 function stAbsen(rec){
   if(!rec?.masuk) return null;
-  const sel = menitDari(rec.masuk.ts) - jamKeMenit(S.cfg.jamMasuk);
+  const sh = shiftOf(rec.uid, rec.tgl), sel = sh.libur ? 0 : menitDari(rec.masuk.ts) - jamKeMenit(sh.masuk);
   const jr = (S.cfg.kantorLat!=null && rec.masuk.lat!=null) ? jarakM(S.cfg.kantorLat,S.cfg.kantorLng,rec.masuk.lat,rec.masuk.lng) : null;
   return {telat: sel>0, menit: sel, jarak: jr, luar: jr!=null && jr>(+S.cfg.kantorR||150)};
 }
@@ -1584,7 +1634,7 @@ function hariKerja(bln){
   for(let d=1; d<=dim; d++){ const s=bln+"-"+pad2(d); if(s>t) break; if(new Date(y,m-1,d).getDay()!==0) out.push(s); }
   return out;
 }
-const JENIS_IZIN = {izin:"Izin",sakit:"Sakit",cuti:"Cuti",dinas:"Dinas luar"};
+const JENIS_IZIN = {izin:"Izin",sakit:"Sakit",cuti:"Cuti",dinas:"Dinas luar",libur:"Libur (jadwal)"};
 const izinChip = s => ({menunggu:'<span class="chip y">Menunggu</span>',disetujui:'<span class="chip g">Disetujui</span>',ditolak:'<span class="chip r">Ditolak</span>'}[s]||"");
 /* ---- penyetuju izin: default HRD; bila karyawan punya "atasan", izinnya diputuskan atasan itu ---- */
 const penyetujuNama = uid => { const a=prP(prP(uid)?.atasan); return a ? a.nama : "HRD"; };
@@ -1660,17 +1710,13 @@ function vAbsen(){
   const tombol = !rec ? `<button class="btn primary block big" data-act="cam-buka" data-v="masuk">📍 Absen Masuk</button>`
     : !rec.pulang ? `<button class="btn primary block big" data-act="cam-buka" data-v="pulang">🏁 Absen Pulang</button>`
     : `<div class="hint center">✅ Absensi hari ini selesai. Terima kasih!</div>`;
-  const mine=[...izL].sort((a,b)=>b.ts-a.ts).slice(0,8), pend=izL.filter(i=>i.status==="menunggu").length;
-  const body = `
+    const body = `
   <div class="card"><div class="muted small">${fmtTglPanjang(today)}</div>
     <h2 style="margin:4px 0 10px">${!rec?(IZ[today]?JENIS_IZIN[IZ[today].jenis]+" (disetujui)":"Belum absen masuk"):rec.pulang?"Sudah pulang":"Sedang bekerja"}</h2>
     ${rec?`<div class="row" style="margin-bottom:12px"><span class="chip n">Masuk ${fmtJam(rec.masuk.ts)}</span>${chipAbsen(st)}${chipArea(st)}${rec.pulang?`<span class="chip n">Pulang ${fmtJam(rec.pulang.ts)}</span>`:""}</div>`:""}
     ${tombol}
     <div class="small muted" style="margin-top:10px">Jam masuk ${esc(S.cfg.jamMasuk)} · absen memakai foto selfie dan lokasi GPS${S.cfg.kantorLat!=null?` · area kantor radius ${S.cfg.kantorR} m`:""}.</div></div>
-  <div class="card"><div class="row sp"><div><h2>Izin / Cuti</h2><div class="sub" style="margin:0">${pend?`${pend} pengajuan menunggu persetujuan ${esc(penyetujuNama(uid))}`:`Ajukan ke ${esc(penyetujuNama(uid))} untuk disetujui`}</div></div><button class="btn primary sm" data-act="izin-baru">＋ Ajukan</button></div>
-    ${mine.length?`<div class="sp14" style="margin-top:12px">${mine.map(i=>`<div class="izrow"><div class="row sp"><div><b>${JENIS_IZIN[i.jenis]||esc(i.jenis)}</b><div class="small muted">${rentang(i)}</div></div>${izinChip(i.status)}</div>
-      <div class="small" style="margin-top:6px">${esc(i.alasan)}</div>${i.catatanHrd?`<div class="small muted" style="margin-top:4px">Catatan ${esc(izinKe(i))}: ${esc(i.catatanHrd)}</div>`:""}
-      ${i.status==="menunggu"?`<button class="btn sm danger" data-act="izin-batal" data-id="${esc(i._id)}" style="margin-top:8px">Batalkan pengajuan</button>`:""}</div>`).join("")}</div>`:`<div class="muted small" style="margin-top:10px">Belum ada pengajuan.</div>`}</div>
+  <button class="btn block" data-act="go" data-v="izin" style="margin-top:14px">🗓 Ajukan izin / cuti & lihat sisa cuti</button>
   ${blnNav(bln,"bln-p")}
   <div class="grid g3" style="margin-bottom:14px">
     <div class="card kpi gr"><div class="lb">Hadir</div><div class="v"><span class="cu" data-v="${R.hadir}">${R.hadir}</span><span class="muted" style="font-size:15px;font-weight:600"> hari</span></div><div class="s">${R.tepat} tepat waktu</div></div>
@@ -1686,7 +1732,7 @@ function modalIzin(){
   const t=todayStr();
   openModal(`<div class="md-h"><div><h2>Ajukan izin / cuti</h2><div class="muted small">Akan diproses oleh ${esc(penyetujuNama(uidMe()))}</div></div><button class="x" data-act="close">×</button></div>
   <form data-form="izin-baru">
-    <label class="f" style="margin-top:0">Jenis</label><select id="izj">${Object.entries(JENIS_IZIN).map(([k,vv])=>`<option value="${k}">${vv}</option>`).join("")}</select>
+    <label class="f" style="margin-top:0">Jenis</label><select id="izj">${Object.entries(JENIS_IZIN).filter(([k])=>k!=="libur").map(([k,vv])=>`<option value="${k}">${vv}</option>`).join("")}</select>
     <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label class="f">Mulai</label><input type="date" id="izm" value="${t}" required></div><div style="flex:1"><label class="f">Sampai</label><input type="date" id="izs" value="${t}" required></div></div>
     <div class="small muted" id="izh" style="margin-top:6px">1 hari</div>
     <label class="f">Alasan</label><textarea id="iza" maxlength="300" required placeholder="Tulis alasan singkat…"></textarea>
@@ -1843,12 +1889,12 @@ function kpiBars(rows){
 }
 
 /* ===================== HRD: KINERJA ===================== */
-const segKinerja = () => { const pend=(K.c["izin|*|all"]||[]).filter(i=>i.status==="menunggu" && !i.approver).length;
-  return `<div class="seg no-print segw" style="margin-top:0">${[["absen","📍 Absensi"],["izin","🗓 Izin/Cuti"+(pend?` (${pend})`:"")],["kpi","🎯 KPI"],["tugas","✅ Tugas"],["jurnal","📓 Jurnal"]].map(([k,l])=>`<button class="${K.kt===k?"on":""}" data-act="kin-tab" data-v="${k}">${l}</button>`).join("")}</div>`; };
+const segKinerja = () => { const pendR=(K.c["reimb|*|all"]||[]).filter(i=>i.status==="menunggu" && !i.approver).length, pend=(K.c["izin|*|all"]||[]).filter(i=>i.status==="menunggu" && !i.approver).length;
+  return `<div class="seg no-print segw" style="margin-top:0">${[["absen","📍 Absensi"],["izin","🗓 Izin/Cuti"+(pend?` (${pend})`:"")],["reimb","💳 Reimburs"+(pendR?` (${pendR})`:"")],["kpi","🎯 KPI"],["tugas","✅ Tugas"],["jurnal","📓 Jurnal"]].map(([k,l])=>`<button class="${K.kt===k?"on":""}" data-act="kin-tab" data-v="${k}">${l}</button>`).join("")}</div>`; };
 const segNilai = () => `<div class="seg no-print" style="margin-top:0;max-width:340px">${[["pantau","📋 Pantauan"],["hasil","🏆 Hasil"]].map(([k,l])=>`<button class="${S.page===k?"on":""}" data-act="go" data-v="${k}">${l}</button>`).join("")}</div>`;
 const blnPick = () => `<div class="row sp no-print" style="margin-bottom:12px"><div class="row"><b>Bulan:</b><input type="month" id="kblnIn" value="${K.kbln}" style="width:auto;padding:8px 12px"></div><button class="btn sm" data-act="kin-reload">↻ Muat ulang</button></div>`;
 function vKinerja(){
-  const body = K.kt==="absen"?hAbsen(): K.kt==="izin"?hIzin(): K.kt==="kpi"?hKpi(): K.kt==="tugas"?hTugas(): hJurnal();
+  const body = K.kt==="absen"?hAbsen(): K.kt==="izin"?hIzin(): K.kt==="reimb"?hReimb(): K.kt==="kpi"?hKpi(): K.kt==="tugas"?hTugas(): hJurnal();
   return segKinerja()+body;
 }
 function hAbsen(){
@@ -1856,7 +1902,7 @@ function hAbsen(){
   const nav = tglNav(day,"kday-p","kdayIn");
   if(!L||!izL) return nav+loadingCard();
   const IZ=izinMap(izL);
-  const rows=S.pegawai.map(p=>({p,rec:L.find(r=>r.uid===p.id&&r.tgl===day),iz:IZ[p.id]?.[day]})); rows.forEach(r=>r.st=stAbsen(r.rec));
+  const rows=S.pegawai.map(p=>({p,rec:L.find(r=>r.uid===p.id&&r.tgl===day),iz:IZ[p.id]?.[day]||(jdCell(p.id,day)==="libur"?{jenis:"libur"}:undefined)})); rows.forEach(r=>r.st=stAbsen(r.rec));
   const hadir=rows.filter(r=>r.rec).length, telat=rows.filter(r=>r.st?.telat).length, izinN=rows.filter(r=>!r.rec&&r.iz).length, belum=rows.length-hadir-izinN, luar=rows.filter(r=>r.st?.luar).length;
   const kpi=(c,l,v,s)=>`<div class="card kpi ${c}"><div class="lb">${l}</div><div class="v"><span class="cu" data-v="${v}">${v}</span></div><div class="s">${s}</div></div>`;
   const dim=hariDalamBulan(bln), labels=[], vals=[], [yy,mm]=bln.split("-").map(Number);
@@ -2008,7 +2054,7 @@ ACT.slice = function(el){
   if(ch==="k-abs-day"){
     const day=K.kday, L=K.c[`absen|*|${blnKey(day)}`]||[];
     const IZ=izinMap(K.c["izin|*|all"]||[]);
-    const rows=S.pegawai.map(p=>({p,rec:L.find(r=>r.uid===p.id&&r.tgl===day),iz:IZ[p.id]?.[day]}))
+    const rows=S.pegawai.map(p=>({p,rec:L.find(r=>r.uid===p.id&&r.tgl===day),iz:IZ[p.id]?.[day]||(jdCell(p.id,day)==="libur"?{jenis:"libur"}:undefined)}))
       .filter(x=>k==="izin"?(!x.rec&&x.iz):k==="belum"?(!x.rec&&!x.iz):(x.rec && stAbsen(x.rec).telat===(k==="telat")))
       .map(x=>({id:x.rec?x.p.id+"__"+day:null,nama:x.p.nama,sub:x.rec?"Masuk "+fmtJam(x.rec.masuk.ts):x.iz?JENIS_IZIN[x.iz.jenis]:"Belum ada absen",p:x.p,right:x.rec?"›":""}));
     return modalList({tepat:"Tepat waktu",telat:"Telat",izin:"Izin / cuti",belum:"Belum absen"}[k], fmtTglPanjang(day)+" · "+rows.length+" orang", rows, "abs-detail");
@@ -2199,6 +2245,7 @@ document.addEventListener("submit", async e=>{
       if(!alasan) return toast("Alasan wajib diisi","err");
       if(Math.round((new Date(selesai)-new Date(mulai))/864e5)+1>31) return toast("Maksimal 31 hari per pengajuan","err");
       const L=K.c[key]||[]; if(L.some(i=>i.status!=="ditolak" && i.mulai<=selesai && i.selesai>=mulai)) return toast("Sudah ada pengajuan di tanggal tersebut","err");
+      if(jenis==="cuti"){ const hari=Math.round((new Date(selesai)-new Date(mulai))/864e5)+1, th=mulai.slice(0,4), pakai=sum(L.filter(i=>i.jenis==="cuti"&&i.status!=="ditolak"&&i.mulai.startsWith(th)).map(jmlHari)); if(pakai+hari>jatahCuti()) return toast(`Sisa cuti ${th} hanya ${Math.max(0,jatahCuti()-pakai)} hari`,"err"); }
       const id=uid+"__"+Date.now().toString(36)+Math.random().toString(36).slice(2,5), doc={uid,bln:blnKey(mulai),jenis,mulai,selesai,alasan,status:"menunggu",approver:prP(uid)?.atasan||"",ts:Date.now()};
       await API.put("izin",id,doc,false); L.push({_id:id,...doc}); K.c[key]=L; clearCache("izin|*"); closeModal(); render(false); toast("Pengajuan terkirim ✓","ok");
     }
@@ -2357,16 +2404,6 @@ function tileKal(){
 }
 
 /* ---- aksi ---- */
-/* ---- halaman Persetujuan izin (untuk karyawan yang menjadi atasan penyetuju) ---- */
-function vSetuju(){
-  const me=uidMe(), L=ambil("izin",{approver:me},"izin|ap|"+me);
-  if(!L) return shell(loadingCard(),{narrow:true});
-  const wait=L.filter(i=>i.status==="menunggu").sort((a,b)=>a.ts-b.ts), done=L.filter(i=>i.status!=="menunggu").sort((a,b)=>b.ts-a.ts).slice(0,15);
-  const row=(i,b)=>`<button class="listrow" data-act="izin-putus" data-id="${esc(i._id)}">${avatar(prP(i.uid),"sm")}<div class="pm"><b>${esc(nmP(i.uid))} · ${JENIS_IZIN[i.jenis]||esc(i.jenis)}</b><span class="small muted">${rentang(i)} — ${esc(i.alasan.slice(0,60))}</span></div>${b}</button>`;
-  return shell(`<div class="card"><h2>Persetujuan izin / cuti</h2><div class="sub">Pengajuan dari anggota yang izinnya Anda putuskan. Ketuk untuk meninjau.</div>
-    ${wait.length?`<div class="sp14">${wait.map(i=>row(i,'<span class="chip y">Tinjau</span>')).join("")}</div>`:`<div class="empty">🎉 Tidak ada pengajuan yang menunggu.</div>`}</div>
-  ${done.length?`<div class="card"><h2>Riwayat keputusan</h2><div class="sp14" style="margin-top:8px">${done.map(i=>row(i,izinChip(i.status))).join("")}</div></div>`:""}`,{narrow:true});
-}
 const _go = ACT.go;
 ACT.go = function(el){
   const v=el.dataset.v;
@@ -2426,6 +2463,864 @@ document.addEventListener("submit", async e=>{
   }catch(err){ console.error(err); toast(err.message||"Gagal menyimpan","err"); }
 });
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden && S.user && !isHRD()) segarkan("info","info|all"); });
+
+/* =====================================================================
+   Revisi 6: Dashboard 9 kotak, Izin & Cuti (saldo), Reimbursement,
+   Data SDM, Shift & lembur, Peringatan (SP), Offboarding, Rekrutmen
+   Koleksi baru: sdm/{id}  sp/{id}  reimb/{id}  kandidat/{id}
+   ===================================================================== */
+const fmtRp = n => "Rp " + Number(n||0).toLocaleString("id-ID");
+const STATUS_KERJA = {tetap:"Karyawan tetap",kontrak:"Kontrak (PKWT)",probation:"Masa percobaan",harian:"Harian / paruh waktu",magang:"Magang"};
+const JENIS_REIMB = {transport:"Transportasi",makan:"Konsumsi / makan",operasional:"Operasional toko",perlengkapan:"Pembelian perlengkapan",lain:"Lainnya"};
+const JENIS_SP = {teguran:"Teguran lisan",sp1:"Surat Peringatan 1",sp2:"Surat Peringatan 2",sp3:"Surat Peringatan 3"};
+const TAHAP_REK = ["Lamaran","Seleksi berkas","Interview","Offering","Diterima","Ditolak"];
+const CEK_OFF = ["Surat pengunduran diri / pemutusan hubungan kerja","Serah terima tugas dan pekerjaan","Pengembalian aset (seragam, kunci, kartu identitas kerja)","Akses aplikasi DMP dinonaktifkan (ganti PIN / hapus akun)","Wawancara keluar (exit interview)","Hak karyawan diselesaikan (dicatat di luar aplikasi)"];
+
+/* ---------- shift, lembur, saldo cuti ---------- */
+function shiftOf(uid, tgl){
+  const L=S.cfg.shifts||[], k=prP(uid)?.shift;
+  const dasar = L.find(x=>x.k===k) || {k:"",nama:"Bawaan",masuk:S.cfg.jamMasuk,pulang:S.cfg.jamPulang};
+  if(tgl){ // jadwal harian yang diisi HRD didahulukan
+    const v=jdCell(uid,tgl);
+    if(v==="libur") return {...dasar,libur:true,nama:"Libur"};
+    const m=RE_JAM.exec(v||""); if(m) return {k:v,nama:"Khusus",masuk:m[1],pulang:m[2]};
+    const s=v&&L.find(x=>x.k===v); if(s) return s;
+  }
+  return dasar;
+}
+const lemburMenit = rec => {
+  if(!rec?.pulang) return 0;
+  const sh = shiftOf(rec.uid, rec.tgl); if(sh.libur) return 0;
+  const m = menitDari(rec.pulang.ts) - jamKeMenit(sh.pulang);
+  return m >= (+S.cfg.lemburMin||30) ? m : 0;
+};
+const fmtDur = m => !m ? "–" : (m>=60 ? Math.floor(m/60)+"j " : "") + (m%60 ? (m%60)+"m" : "");
+const jatahCuti = () => +S.cfg.jatahCuti || 12;
+const cutiTerpakai = (L, uid, th, termasukMenunggu=false) => sum(L.filter(i=>i.uid===uid && i.jenis==="cuti" && i.mulai.startsWith(th) && (i.status==="disetujui" || (termasukMenunggu && i.status==="menunggu"))).map(jmlHari));
+const sisaCuti = (L, uid, th=todayStr().slice(0,4)) => Math.max(0, jatahCuti() - cutiTerpakai(L, uid, th, true));
+function masaKerja(tgl){
+  if(!tgl) return "–";
+  const a=new Date(tgl), b=new Date(); let m=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth(); if(b.getDate()<a.getDate()) m--;
+  if(m<0) return "belum mulai"; const y=Math.floor(m/12), r=m%12;
+  return (y?y+" th ":"")+(r||!y?r+" bln":"").trim();
+}
+const hariKe = tgl => Math.ceil((new Date(tgl+"T00:00:00") - new Date(todayStr()+"T00:00:00"))/864e5);
+function chipKontrak(d){
+  if(!d || d.status!=="kontrak" || !d.kontrakSelesai) return `<span class="muted small">–</span>`;
+  const n=hariKe(d.kontrakSelesai);
+  return n<0 ? `<span class="chip r">Berakhir ${-n} hr lalu</span>` : n<=30 ? `<span class="chip y">${n} hari lagi</span>` : `<span class="chip n">${fmtTgl(d.kontrakSelesai)}</span>`;
+}
+
+/* ---------- foto nota (kompres di browser) ---------- */
+async function fotoNota(file, maxW=900, q=0.6){
+  let bmp; try{ bmp = await createImageBitmap(file); }
+  catch(e){ bmp = await new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=URL.createObjectURL(file); }); }
+  const w=bmp.width||bmp.naturalWidth, h=bmp.height||bmp.naturalHeight, s=Math.min(1,maxW/Math.max(w,h));
+  const c=document.createElement("canvas"); c.width=Math.round(w*s); c.height=Math.round(h*s);
+  c.getContext("2d").drawImage(bmp,0,0,c.width,c.height); return c.toDataURL("image/jpeg",q);
+}
+
+/* =====================================================================
+   DASHBOARD KARYAWAN: 9 kotak (3 kolom x 3 baris)
+   ===================================================================== */
+const t9 = (ic,label,sub,v,cls,badge) => `<button class="t9 ${cls}" data-act="go" data-v="${v}" aria-label="${esc(label)}"><span class="t9-ic">${ic}</span><b>${esc(label)}</b><span class="t9-s">${sub}</span>${badge?`<i class="bdg">${badge}</i>`:""}</button>`;
+function vHomePegawai(){
+  const {p,targets,done,open} = statPegawai(), uid=p.id, t=todayStr(), bln=thisMonth();
+  const tgl = new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long"});
+  const cur=ambil("absen",{uid,bln},`absen|${uid}|${bln}`), rec=cur?.find(r=>r.tgl===t), st=stAbsen(rec);
+  const tgL=ambil("tugas",{uid,bln},`tugas|${uid}|${bln}`), hari=(tgL||[]).filter(x=>x.tgl===t), sel=hari.filter(x=>x.selesai).length;
+  const tg=ambilDoc("kpitarget",bln+"__"+uid,`kpitarget|${uid}|${bln}`), rl=ambilDoc("kpireal",bln+"__"+uid,`kpireal|${uid}|${bln}`);
+  const kpiT = tg && rl!==undefined ? kpiTotal(tg.items, rl?.real) : null;
+  const izL=ambil("izin",{uid},"izin|"+uid), rbL=ambil("reimb",{uid},"reimb|"+uid), kal=ambil("acara",{},"acara|all"), inf=ambil("info",{},"info|all");
+  const lt=ambil("latihan",{},"latihan|all"), ltN=lt?lt.filter(x=>x.tgl>=t&&(x.peserta||[]).includes(uid)).sort((a,b)=>a.tgl.localeCompare(b.tgl)):[], ltD=ltN[0];
+  const shHari=shiftOf(uid,t), shLb=shHari.libur?"Libur hari ini":(shHari.nama==="Bawaan"?"Masuk":shHari.nama)+" "+shHari.masuk;
+  const sd=ambilDoc("sdm",uid,"sdm|"+uid), nx=kal&&kal.filter(a=>a.selesai>=t).sort((a,b)=>a.mulai.localeCompare(b.mulai))[0], nInfo=infoBaru();
+  const absSub = !cur?"Memuat…" : !rec?"Belum absen" : rec.pulang?"Selesai hari ini" : "Masuk "+fmtJam(rec.masuk.ts);
+  const cta = !cur ? "" : !rec ? `<button class="btn primary" data-act="cam-buka" data-v="masuk">📍 Absen masuk</button>` : !rec.pulang ? `<button class="btn primary" data-act="cam-buka" data-v="pulang">🏁 Absen pulang</button>` : `<span class="chip g">✅ Absensi selesai</span>`;
+  const pend=izL?izL.filter(i=>i.status==="menunggu").length:0, pendR=rbL?rbL.filter(i=>i.status==="menunggu").length:0;
+  const note=[];
+  if(sd?.status==="kontrak" && sd.kontrakSelesai && hariKe(sd.kontrakSelesai)<=30 && hariKe(sd.kontrakSelesai)>=0) note.push(`📄 Kontrak kerja Anda berakhir ${hariKe(sd.kontrakSelesai)} hari lagi. Hubungi HRD.`);
+  if(ltD && hariKe(ltD.tgl)<=7) note.push(`🎓 Pelatihan <b>${esc(ltD.judul)}</b> · ${hariKe(ltD.tgl)===0?"hari ini":fmtTgl(ltD.tgl)}${ltD.jam?" · "+esc(ltD.jam):""}${ltD.tempat?" · "+esc(ltD.tempat):""}`);
+  if(open && done.length<targets.length) note.push(`📝 Penilaian 360° periode ${esc(S.cfg.periodeNama)} belum selesai (${done.length}/${targets.length}).`);
+  const tiles = [
+    t9("📍","Absen",absSub,"absen","c1"),
+    t9("🗓","Izin & Cuti",izL?`Sisa cuti ${sisaCuti(izL,uid)} hari`:"Memuat…","izin","c2",pend||""),
+    t9("✅","Tugas",!tgL?"Memuat…":hari.length?`${sel}/${hari.length} selesai`:"Belum ada","tugas","c3"),
+    t9("📓","Jurnal","Catatan harian","jurnal","c4"),
+    t9("🎯","KPI",tg===undefined?"Memuat…":kpiT!=null?Math.round(kpiT)+"% tercapai":tg?"Isi realisasi":"Belum ada target","kpi","c5"),
+    t9("📅","Kalender",!kal?"Memuat…":nx?esc(nx.judul):"Belum ada agenda","kal","c6"),
+    t9("📢","Pengumuman",!inf?"Memuat…":nInfo?nInfo+" belum dibaca":"Sudah dibaca","info","c7",nInfo||""),
+    t9("💳","Reimburs",!rbL?"Memuat…":pendR?pendR+" menunggu":"Ajukan klaim","reimb","c8",pendR||""),
+    t9("📝","Penilaian 360°",open?`${done.length} dari ${targets.length}`:"Belum dibuka","nilai","c9")
+  ].join("");
+  const appr = jadiApprover() && izinMenungguSaya()+reimbMenungguSaya() ? `<button class="warn click" data-act="go" data-v="setuju" style="width:100%;text-align:left;margin-top:12px">🖊️ <b>${izinMenungguSaya()+reimbMenungguSaya()} pengajuan</b> menunggu persetujuan Anda →</button>` : "";
+  return shell(`
+  <div class="card hero"><div class="hello">${avatar(p)}<div style="flex:1;min-width:0"><div class="muted small">${tgl}</div><h2>Halo, ${esc(p.nama.split(" ")[0])}!</h2>
+    <div class="small muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.jabatan||bagianNama(p.bagian,""))}</div></div></div>
+    <div class="row sp hero-b"><div class="row" style="gap:6px">${cur?(rec?chipAbsen(st)+chipArea(st):`<span class="chip n">Belum absen</span>`):""}${rec?`<span class="chip n">Jam ${fmtJam(rec.masuk.ts)}</span>`:""}</div>${cta}</div></div>
+  ${appr}${note.map(n=>`<div class="warn" style="margin-top:12px">${n}</div>`).join("")}
+  <div class="row" style="gap:10px;margin-top:12px;flex-wrap:nowrap"><button class="btn" style="flex:1" data-act="go" data-v="jadwal">🗓 ${esc(shLb)}</button><button class="btn" style="flex:1" data-act="go" data-v="latihan">🎓 Pelatihan${ltN.length?` (${ltN.length})`:""}</button></div>
+  <div class="d9 stag">${tiles}</div>
+  ${isStandalone()?"":`<button class="btn block" data-act="install" style="margin-top:14px">📲 Pasang di HP agar seperti aplikasi</button>`}`,{narrow:true});
+}
+
+/* =====================================================================
+   IZIN & CUTI (halaman sendiri) + saldo cuti
+   ===================================================================== */
+function vIzin(){
+  const uid=uidMe(), izL=ambil("izin",{uid},"izin|"+uid); if(!izL) return shell(loadingCard(),{narrow:true});
+  const th=todayStr().slice(0,4), pakai=cutiTerpakai(izL,uid,th), tunggu=cutiTerpakai(izL,uid,th,true)-pakai, jt=jatahCuti(), sisa=Math.max(0,jt-pakai-tunggu);
+  const mine=[...izL].sort((a,b)=>b.ts-a.ts).slice(0,12), pend=izL.filter(i=>i.status==="menunggu").length;
+  return shell(`
+  <div class="card"><div class="row sp"><div><h2>Sisa cuti ${th}</h2><div class="sub" style="margin:0">Jatah ${jt} hari per tahun</div></div><div class="big-n"><span class="cu" data-v="${sisa}">${sisa}</span><small> hari</small></div></div>
+    <div class="bar" style="margin-top:12px"><i style="width:${Math.min(100,(pakai+tunggu)/jt*100)}%"></i></div>
+    <div class="small muted" style="margin-top:6px">Terpakai ${pakai} hari${tunggu?` · ${tunggu} hari menunggu persetujuan`:""}. Izin, sakit, dan dinas luar tidak mengurangi cuti.</div></div>
+  <div class="card"><div class="row sp"><div><h2>Pengajuan saya</h2><div class="sub" style="margin:0">${pend?`${pend} menunggu persetujuan ${esc(penyetujuNama(uid))}`:`Diajukan ke ${esc(penyetujuNama(uid))}`}</div></div><button class="btn primary sm" data-act="izin-baru">＋ Ajukan</button></div>
+    ${mine.length?`<div class="sp14" style="margin-top:12px">${mine.map(i=>`<div class="izrow"><div class="row sp"><div><b>${JENIS_IZIN[i.jenis]||esc(i.jenis)}</b><div class="small muted">${rentang(i)}</div></div>${izinChip(i.status)}</div>
+      <div class="small" style="margin-top:6px">${esc(i.alasan)}</div>${i.catatanHrd?`<div class="small muted" style="margin-top:4px">Catatan ${esc(izinKe(i))}: ${esc(i.catatanHrd)}</div>`:""}
+      ${i.status==="menunggu"?`<button class="btn sm danger" data-act="izin-batal" data-id="${esc(i._id)}" style="margin-top:8px">Batalkan pengajuan</button>`:""}</div>`).join("")}</div>`:`<div class="muted small" style="margin-top:10px">Belum ada pengajuan.</div>`}</div>`,{narrow:true});
+}
+
+/* =====================================================================
+   REIMBURSEMENT
+   ===================================================================== */
+const reimbChip = izinChip;
+const reimbMenungguSaya = () => (K.c["reimb|ap|"+uidMe()]||[]).filter(i=>i.status==="menunggu").length;
+const cariReimb = id => (K.c["reimb|*|all"]||[]).find(x=>x._id===id) || (K.c["reimb|ap|"+(S.user?.id||"")]||[]).find(x=>x._id===id) || (K.c["reimb|"+(S.user?.id||"")]||[]).find(x=>x._id===id);
+const bisaPutusR = i => isHRD() ? !i.approver : (i.approver===uidMe() && i.status==="menunggu");
+function vReimb(){
+  const uid=uidMe(), L=ambil("reimb",{uid},"reimb|"+uid); if(!L) return shell(loadingCard(),{narrow:true});
+  const bln=thisMonth(), blnL=L.filter(i=>i.bln===bln), ok=sum(blnL.filter(i=>i.status==="disetujui").map(i=>i.nominal)), tunggu=sum(blnL.filter(i=>i.status==="menunggu").map(i=>i.nominal));
+  const mine=[...L].sort((a,b)=>b.ts-a.ts).slice(0,15);
+  return shell(`
+  <div class="card"><div class="row sp"><div><h2>Reimbursement</h2><div class="sub" style="margin:0">Klaim biaya perjalanan / operasional · diajukan ke ${esc(penyetujuNama(uid))}</div></div><button class="btn primary sm" data-act="reimb-baru">＋ Ajukan</button></div>
+    <div class="grid g2" style="margin-top:12px"><div class="card kpi gr"><div class="lb">Disetujui ${bulanNama(bln).split(" ")[0]}</div><div class="v" style="font-size:20px">${fmtRp(ok)}</div></div><div class="card kpi ye"><div class="lb">Menunggu</div><div class="v" style="font-size:20px">${fmtRp(tunggu)}</div></div></div></div>
+  <div class="card"><h2>Riwayat klaim</h2>
+    ${mine.length?`<div class="sp14" style="margin-top:8px">${mine.map(i=>`<button class="listrow" data-act="reimb-lihat" data-id="${esc(i._id)}"><div class="pm"><b>${JENIS_REIMB[i.jenis]||esc(i.jenis)} · ${fmtRp(i.nominal)}</b><span class="small muted">${fmtTgl(i.tgl)} — ${esc((i.ket||"").slice(0,50))}</span></div>${reimbChip(i.status)}</button>`).join("")}</div>`:`<div class="empty">Belum ada klaim. Ketuk “＋ Ajukan” dan lampirkan foto nota.</div>`}</div>`,{narrow:true});
+}
+function modalReimb(){
+  K.rb={foto:""};
+  openModal(`<div class="md-h"><div><h2>Ajukan reimbursement</h2><div class="muted small">Akan diproses oleh ${esc(penyetujuNama(uidMe()))}</div></div><button class="x" data-act="close">×</button></div>
+  <form data-form="reimb-baru">
+    <label class="f" style="margin-top:0">Jenis biaya</label><select id="rbj">${Object.entries(JENIS_REIMB).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select>
+    <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label class="f">Tanggal</label><input type="date" id="rbt" value="${todayStr()}" max="${todayStr()}" required></div><div style="flex:1"><label class="f">Nominal (Rp)</label><input type="number" id="rbn" min="1000" max="100000000" step="500" inputmode="numeric" required placeholder="mis. 50000"></div></div>
+    <label class="f">Keterangan</label><textarea id="rbk" maxlength="300" required placeholder="Untuk apa biaya ini?"></textarea>
+    <label class="f">Foto nota / bukti (disarankan)</label>
+    <label class="btn block" for="rbf">📷 Ambil / pilih foto</label><input type="file" id="rbf" accept="image/*" hidden>
+    <div id="rbp" style="margin-top:8px"></div>
+    <div class="row sp" style="margin-top:16px"><button type="button" class="btn" data-act="close">Batal</button><button class="btn primary">Kirim klaim</button></div>
+  </form>`,"sm");
+}
+function modalPutusR(id){
+  const i=cariReimb(id); if(!i) return; const bisa=bisaPutusR(i), oleh=i.approver?nmP(i.approver):"HRD";
+  openModal(`<div class="md-h"><div class="row" style="flex-wrap:nowrap">${avatar(prP(i.uid))}<div><h2>${esc(nmP(i.uid))}</h2><div class="muted small">${JENIS_REIMB[i.jenis]||esc(i.jenis)} · ${reimbChip(i.status)}</div></div></div><button class="x" data-act="close">×</button></div>
+  <div class="stepcam"><b style="font-size:20px">${fmtRp(i.nominal)}</b><div class="small muted">${fmtTglPanjang(i.tgl)}</div><div style="margin-top:8px;white-space:pre-wrap">${esc(i.ket)}</div>${i.foto?`<img class="cam-prev" src="${esc(i.foto)}" alt="Foto nota" style="margin-top:10px">`:`<div class="small muted" style="margin-top:8px">Tanpa foto nota.</div>`}<div class="small muted" style="margin-top:8px">Diajukan ${fmtTs(i.ts)}</div></div>
+  ${bisa?`<label class="f">Catatan (opsional)</label><textarea id="izc" maxlength="200" placeholder="Mis. Disetujui, dibayar bersama gaji.">${esc(i.catatanHrd||"")}</textarea>
+  <div class="row sp" style="margin-top:16px"><button class="btn danger" data-act="reimb-putus-simpan" data-id="${esc(i._id)}" data-v="ditolak">✕ Tolak</button><button class="btn primary" data-act="reimb-putus-simpan" data-id="${esc(i._id)}" data-v="disetujui">✓ Setujui</button></div>`
+  :`<div class="hint" style="margin-top:12px">${i.status==="menunggu"?`Menunggu keputusan <b>${esc(oleh)}</b>.`:`Diputuskan oleh <b>${esc(oleh)}</b>.`}${i.catatanHrd?`<div style="margin-top:6px">Catatan: ${esc(i.catatanHrd)}</div>`:""}</div><div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn" data-act="close">Tutup</button></div>`}`,"sm");
+}
+function hReimb(){
+  const L=ambil("reimb",{},"reimb|*|all"); if(!L) return blnPick()+loadingCard();
+  const bln=K.kbln, bulan=L.filter(i=>i.bln===bln), wait=L.filter(i=>i.status==="menunggu"&&!i.approver).sort((a,b)=>a.ts-b.ts), tunggu2=L.filter(i=>i.status==="menunggu"&&i.approver);
+  const ok=sum(bulan.filter(i=>i.status==="disetujui").map(i=>i.nominal)), kpi=(c,l,v,s)=>`<div class="card kpi ${c}"><div class="lb">${l}</div><div class="v" style="font-size:22px">${v}</div><div class="s">${s}</div></div>`;
+  const row=(i,b)=>`<button class="listrow" data-act="reimb-putus" data-id="${esc(i._id)}">${avatar(prP(i.uid),"sm")}<div class="pm"><b>${esc(nmP(i.uid))} · ${JENIS_REIMB[i.jenis]||esc(i.jenis)} · ${fmtRp(i.nominal)}</b><span class="small muted">${fmtTgl(i.tgl)} — ${esc((i.ket||"").slice(0,60))}</span></div>${b}</button>`;
+  return blnPick()+`<div class="grid g3 stag">${kpi("ye","Menunggu",wait.length+tunggu2.length,"semua periode")}${kpi("gr","Disetujui "+bulanNama(bln).split(" ")[0],fmtRp(ok),bulan.filter(i=>i.status==="disetujui").length+" klaim")}${kpi("re","Ditolak",bulan.filter(i=>i.status==="ditolak").length,bulanNama(bln))}</div>
+  <div class="card" style="margin-top:14px"><h2>Menunggu persetujuan</h2><div class="sub">Ketuk untuk melihat nota, lalu setujui atau tolak.</div>${wait.length?`<div class="sp14">${wait.map(i=>row(i,'<span class="chip y">Tinjau</span>')).join("")}</div>`:`<div class="empty">🎉 Tidak ada klaim yang menunggu.</div>`}</div>
+  ${tunggu2.length?`<div class="card"><h2>Menunggu persetujuan atasan</h2><div class="sub">HRD hanya memantau.</div><div class="sp14">${tunggu2.map(i=>row(i,`<span class="chip n">${esc(nmP(i.approver))}</span>`)).join("")}</div></div>`:""}
+  <div class="card"><div class="row sp"><div><h2>Riwayat ${bulanNama(bln)}</h2><div class="sub" style="margin:0">Klik judul kolom untuk mengurutkan.</div></div><button class="btn sm no-print" data-act="export-reimb">⬇ Excel (CSV)</button></div>
+  <div class="tw" style="margin-top:12px"><table class="t"><thead><tr><th>Karyawan</th><th>Tanggal</th><th>Jenis</th><th class="num">Nominal</th><th>Status</th><th>Keterangan</th><th></th></tr></thead><tbody>
+  ${[...bulan].sort((a,b)=>b.ts-a.ts).map(i=>`<tr><td><b>${esc(nmP(i.uid))}</b></td><td data-sort="${i.tgl}">${fmtTgl(i.tgl)}</td><td>${JENIS_REIMB[i.jenis]||esc(i.jenis)}</td><td class="num" data-sort="${i.nominal}">${fmtRp(i.nominal)}</td><td>${reimbChip(i.status)}${i.approver?`<div class="small muted">oleh ${esc(nmP(i.approver))}</div>`:""}</td><td class="small muted">${esc((i.ket||"").slice(0,50))}</td><td class="right"><button class="btn sm" data-act="reimb-putus" data-id="${esc(i._id)}">${i.status==="menunggu"&&!i.approver?"Tinjau":"Detail"}</button></td></tr>`).join("")||`<tr><td colspan="7" class="empty">Tidak ada klaim di bulan ini.</td></tr>`}</tbody></table></div></div>`;
+}
+
+/* ---- halaman Persetujuan (atasan penyetuju): izin + reimbursement ---- */
+function vSetuju(){
+  const me=uidMe(), L=ambil("izin",{approver:me},"izin|ap|"+me), R=ambil("reimb",{approver:me},"reimb|ap|"+me);
+  if(!L||!R) return shell(loadingCard(),{narrow:true});
+  const waitI=L.filter(i=>i.status==="menunggu").sort((a,b)=>a.ts-b.ts), waitR=R.filter(i=>i.status==="menunggu").sort((a,b)=>a.ts-b.ts);
+  const doneI=L.filter(i=>i.status!=="menunggu").sort((a,b)=>b.ts-a.ts).slice(0,10), doneR=R.filter(i=>i.status!=="menunggu").sort((a,b)=>b.ts-a.ts).slice(0,10);
+  const ri=(i,b)=>`<button class="listrow" data-act="izin-putus" data-id="${esc(i._id)}">${avatar(prP(i.uid),"sm")}<div class="pm"><b>${esc(nmP(i.uid))} · ${JENIS_IZIN[i.jenis]||esc(i.jenis)}</b><span class="small muted">${rentang(i)} — ${esc(i.alasan.slice(0,60))}</span></div>${b}</button>`;
+  const rr=(i,b)=>`<button class="listrow" data-act="reimb-putus" data-id="${esc(i._id)}">${avatar(prP(i.uid),"sm")}<div class="pm"><b>${esc(nmP(i.uid))} · ${JENIS_REIMB[i.jenis]||esc(i.jenis)} · ${fmtRp(i.nominal)}</b><span class="small muted">${fmtTgl(i.tgl)} — ${esc((i.ket||"").slice(0,60))}</span></div>${b}</button>`;
+  return shell(`<div class="card"><h2>Persetujuan</h2><div class="sub">Pengajuan anggota yang keputusannya ada di Anda. Ketuk untuk meninjau.</div>
+    <b class="small">Izin / cuti</b>${waitI.length?`<div class="sp14" style="margin:8px 0 14px">${waitI.map(i=>ri(i,'<span class="chip y">Tinjau</span>')).join("")}</div>`:`<div class="empty" style="margin:8px 0 14px">🎉 Tidak ada izin yang menunggu.</div>`}
+    <b class="small">Reimbursement</b>${waitR.length?`<div class="sp14" style="margin-top:8px">${waitR.map(i=>rr(i,'<span class="chip y">Tinjau</span>')).join("")}</div>`:`<div class="empty" style="margin-top:8px">🎉 Tidak ada klaim yang menunggu.</div>`}</div>
+  ${doneI.length||doneR.length?`<div class="card"><h2>Riwayat keputusan</h2><div class="sp14" style="margin-top:8px">${doneI.map(i=>ri(i,izinChip(i.status))).join("")}${doneR.map(i=>rr(i,reimbChip(i.status))).join("")}</div></div>`:""}`,{narrow:true});
+}
+
+/* =====================================================================
+   HRD: KARYAWAN (tab Daftar | Data SDM | Peringatan | Rekrutmen)
+   ===================================================================== */
+const segTim = () => `<div class="seg no-print segw" style="margin-top:0">${[["daftar","👥 Daftar & akses"],["jadwal","🗓 Jadwal shift"],["latihan","🎓 Pelatihan"],["sdm","🗂 Data SDM"],["sp","⚠️ Peringatan"],["rek","🧲 Rekrutmen"]].map(([k,l])=>`<button class="${(S.timTab||"daftar")===k?"on":""}" data-act="tim-tab" data-v="${k}">${l}</button>`).join("")}</div>`;
+function vTim(){
+  const k=S.timTab||"daftar";
+  return segTim()+(k==="daftar"?vTimDaftar():k==="sdm"?hSdm():k==="sp"?hSp():k==="jadwal"?hJadwal():k==="latihan"?hLatihan():hRek());
+}
+function hSdm(){
+  const D=ambil("sdm",{},"sdm|*"), izL=ambil("izin",{},"izin|*|all"); ambil("sp",{},"sp|*"); if(!D||!izL) return loadingCard();
+  const dm={}; D.forEach(d=>dm[d._id]=d);
+  const habis=D.filter(d=>d.status==="kontrak"&&d.kontrakSelesai&&hariKe(d.kontrakSelesai)<=30&&!d.keluar).length;
+  return `${habis?`<div class="warn no-print" style="margin-bottom:12px">📄 <b>${habis} kontrak</b> berakhir dalam 30 hari atau sudah lewat. Cek kolom “Kontrak”.</div>`:""}
+  <div class="card"><div class="row sp"><div><h2>Data SDM</h2><div class="sub" style="margin:0">Status kerja, kontrak, riwayat jabatan, dan dokumen. Data ini hanya terlihat oleh HRD dan yang bersangkutan.</div></div><button class="btn sm no-print" data-act="export-sdm">⬇ Excel (CSV)</button></div>
+  <div class="tw" style="margin-top:12px"><table class="t"><thead><tr><th>Karyawan</th><th>Status kerja</th><th>Tgl masuk</th><th>Masa kerja</th><th>Kontrak</th><th>Shift</th><th class="num">Sisa cuti</th><th>SP</th><th></th></tr></thead><tbody>
+  ${S.pegawai.map(p=>{ const d=dm[p.id]; return `<tr><td><div class="row" style="flex-wrap:nowrap;gap:8px">${avatar(p,"sm")}<div><b>${esc(p.nama)}</b>${d?.keluar?' <span class="chip r">Keluar</span>':""}<div class="small muted">${esc(p.jabatan||bagianNama(p.bagian))}</div></div></div></td>
+  <td class="small">${d?.status?esc(STATUS_KERJA[d.status]||d.status):'<span class="muted">belum diisi</span>'}</td><td class="small" data-sort="${d?.tglMasuk||""}">${d?.tglMasuk?fmtTgl(d.tglMasuk):"–"}</td><td class="small">${d?.tglMasuk?masaKerja(d.tglMasuk):"–"}</td><td>${chipKontrak(d)}</td><td class="small">${esc(shiftOf(p.id).nama)}</td><td class="num" data-sort="${sisaCuti(izL,p.id)}">${sisaCuti(izL,p.id)}</td><td class="num">${(K.c["sp|*"]||[]).filter(x=>x.uid===p.id).length||"–"}</td>
+  <td class="right"><button class="btn sm" data-act="sdm-edit" data-id="${esc(p.id)}" title="Edit data SDM" aria-label="Edit data SDM ${esc(p.nama)}">✏️</button></td></tr>`; }).join("")||`<tr><td colspan="9" class="empty">Belum ada karyawan.</td></tr>`}</tbody></table></div></div>`;
+}
+function modalSdm(id){
+  const p=prP(id), d=(K.c["sdm|*"]||[]).find(x=>x._id===id)||{}, k=d.keluar;
+  openModal(`<div class="md-h"><div class="row" style="flex-wrap:nowrap">${avatar(p)}<div><h2>${esc(p.nama)}</h2><div class="muted small">${esc(p.jabatan||bagianNama(p.bagian))} · @${esc(id)}</div></div></div><button class="x" data-act="close">×</button></div>
+  <form data-form="sdm" data-id="${esc(id)}">
+    <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label class="f" style="margin-top:0">Status kerja</label><select id="sdst"><option value="">— pilih —</option>${Object.entries(STATUS_KERJA).map(([a,b])=>`<option value="${a}" ${d.status===a?"selected":""}>${b}</option>`).join("")}</select></div>
+    <div style="flex:1"><label class="f" style="margin-top:0">Tanggal masuk</label><input type="date" id="sdtm" value="${esc(d.tglMasuk||"")}"></div></div>
+    <label class="f">Kontrak berakhir (bila status kontrak)</label><input type="date" id="sdks" value="${esc(d.kontrakSelesai||"")}">
+    <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label class="f">No. HP</label><input type="tel" id="sdhp" value="${esc(d.hp||"")}" maxlength="20" inputmode="tel"></div><div style="flex:1"><label class="f">Kontak darurat</label><input type="text" id="sddr" value="${esc(d.darurat||"")}" maxlength="80" placeholder="Nama – no. HP"></div></div>
+    <label class="f">Alamat</label><input type="text" id="sdal" value="${esc(d.alamat||"")}" maxlength="200">
+    <label class="f">Tautan dokumen (Google Drive: kontrak, KTP, ijazah, dll)</label><input type="url" id="sddok" value="${esc(d.dokUrl||"")}" maxlength="300" placeholder="https://drive.google.com/…">
+    <div class="small muted" style="margin-top:4px">Simpan berkas di Google Drive HRD, lalu tempel tautannya di sini. Atur berbagi Drive supaya hanya HRD yang bisa membuka.</div>
+    <label class="f">Riwayat jabatan (satu per baris: tanggal; jabatan; keterangan)</label><textarea id="sdrw" maxlength="1500" placeholder="2024-03-01; Staf Kasir; Mulai bekerja&#10;2025-07-01; Kepala Konter Anak; Promosi">${esc((d.riwayat||[]).map(r=>[r.tgl,r.jabatan,r.ket||""].join("; ")).join("\n"))}</textarea>
+    <label class="sw" style="margin-top:14px"><input type="checkbox" id="sdkl" ${k?"checked":""}> Karyawan ini keluar (offboarding)</label>
+    <div id="sdoff" style="${k?"":"display:none"}"><div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label class="f">Tanggal keluar</label><input type="date" id="sdkt" value="${esc(k?.tgl||"")}"></div><div style="flex:2"><label class="f">Alasan</label><input type="text" id="sdka" value="${esc(k?.alasan||"")}" maxlength="150" placeholder="Resign / habis kontrak / PHK"></div></div>
+      ${CEK_OFF.map((c,i)=>`<label class="sw"><input type="checkbox" class="sdcek" data-i="${i}" ${k?.cek?.[i]?"checked":""}> ${esc(c)}</label>`).join("")}</div>
+    <div class="row sp" style="margin-top:18px"><button type="button" class="btn" data-act="close">Batal</button><button class="btn primary">Simpan</button></div>
+  </form>`);
+  $("#sdkl").addEventListener("change",e=>{ $("#sdoff").style.display=e.target.checked?"":"none"; });
+}
+function hSp(){
+  const L=ambil("sp",{},"sp|*"); if(!L) return loadingCard();
+  return `<div class="card"><div class="row sp"><div><h2>Surat peringatan & teguran</h2><div class="sub" style="margin:0">Catatan pembinaan karyawan. Hanya HRD yang dapat melihat.</div></div><button class="btn primary sm no-print" data-act="sp-baru">＋ Catat</button></div>
+  <div class="tw" style="margin-top:12px"><table class="t"><thead><tr><th>Karyawan</th><th>Jenis</th><th>Tanggal</th><th>Berlaku s/d</th><th>Alasan</th><th></th></tr></thead><tbody>
+  ${[...L].sort((a,b)=>b.tgl.localeCompare(a.tgl)).map(x=>`<tr><td><b>${esc(nmP(x.uid))}</b></td><td><span class="chip ${x.jenis==="sp3"||x.jenis==="sp2"?"r":x.jenis==="sp1"?"y":"n"}">${JENIS_SP[x.jenis]||esc(x.jenis)}</span></td><td data-sort="${x.tgl}">${fmtTgl(x.tgl)}</td><td class="small" data-sort="${x.sampai||""}">${x.sampai?fmtTgl(x.sampai):"–"}${x.sampai&&x.sampai<todayStr()?' <span class="chip n">berakhir</span>':""}</td><td class="small">${esc(x.alasan)}</td><td class="right"><button class="btn sm danger" data-act="sp-hapus" data-id="${esc(x._id)}" title="Hapus catatan" aria-label="Hapus">🗑</button></td></tr>`).join("")||`<tr><td colspan="6" class="empty">Belum ada catatan.</td></tr>`}</tbody></table></div></div>`;
+}
+function modalSp(){
+  openModal(`<div class="md-h"><h2>Catat surat peringatan</h2><button class="x" data-act="close">×</button></div>
+  <form data-form="sp">
+    <label class="f" style="margin-top:0">Karyawan</label><select id="spu" required><option value="">— pilih —</option>${S.pegawai.map(p=>`<option value="${esc(p.id)}">${esc(p.nama)}</option>`).join("")}</select>
+    <label class="f">Jenis</label><select id="spj">${Object.entries(JENIS_SP).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select>
+    <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label class="f">Tanggal</label><input type="date" id="spt" value="${todayStr()}" required></div><div style="flex:1"><label class="f">Berlaku sampai (opsional)</label><input type="date" id="sps"></div></div>
+    <label class="f">Alasan / uraian</label><textarea id="spa" maxlength="500" required placeholder="Pelanggaran yang dicatat dan tindak lanjut."></textarea>
+    <div class="row sp" style="margin-top:16px"><button type="button" class="btn" data-act="close">Batal</button><button class="btn primary">Simpan</button></div>
+  </form>`,"sm");
+}
+function hRek(){
+  const L=ambil("kandidat",{},"kandidat|*"); if(!L) return loadingCard();
+  return `<div class="row sp no-print" style="margin-bottom:12px"><div><h2 style="margin:0">Rekrutmen</h2><div class="muted small">${L.length} kandidat · ketuk nama untuk mengubah, panah untuk memajukan tahap.</div></div><button class="btn primary sm" data-act="rek-baru">＋ Kandidat</button></div>
+  <div class="grid g3 stag">${TAHAP_REK.map(t=>{ const xs=L.filter(k=>k.tahap===t).sort((a,b)=>b.ts-a.ts); return `<div class="card"><div class="row sp"><b>${t}</b><span class="chip ${t==="Diterima"?"g":t==="Ditolak"?"r":"n"}">${xs.length}</span></div>
+    ${xs.length?`<div class="sp14" style="margin-top:10px">${xs.map(k=>`<div class="izrow"><div class="row sp" style="flex-wrap:nowrap"><button style="text-align:left;background:none;border:0;padding:0;min-width:0" data-act="rek-edit" data-id="${esc(k._id)}"><b>${esc(k.nama)}</b><div class="small muted">${esc(k.posisi)}${k.tglInterview&&t==="Interview"?" · "+fmtTgl(k.tglInterview):""}</div></button>${TAHAP_REK.indexOf(t)<4?`<button class="btn sm" data-act="rek-maju" data-id="${esc(k._id)}" title="Maju ke tahap berikut" aria-label="Maju">→</button>`:""}</div></div>`).join("")}</div>`:`<div class="small muted" style="margin-top:8px">Kosong</div>`}</div>`; }).join("")}</div>`;
+}
+function modalRek(id){
+  const k=id?(K.c["kandidat|*"]||[]).find(x=>x._id===id):{nama:"",posisi:"",hp:"",sumber:"",tahap:"Lamaran",tglInterview:"",catatan:""};
+  openModal(`<div class="md-h"><h2>${id?"Edit kandidat":"Kandidat baru"}</h2><button class="x" data-act="close">×</button></div>
+  <form data-form="rek" data-id="${esc(id||"")}">
+    <label class="f" style="margin-top:0">Nama</label><input type="text" id="rkn" value="${esc(k.nama)}" maxlength="80" required>
+    <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label class="f">Posisi dilamar</label><input type="text" id="rkp" value="${esc(k.posisi)}" maxlength="80" required></div><div style="flex:1"><label class="f">No. HP</label><input type="tel" id="rkh" value="${esc(k.hp||"")}" maxlength="20"></div></div>
+    <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label class="f">Tahap</label><select id="rkt">${TAHAP_REK.map(t=>`<option ${k.tahap===t?"selected":""}>${t}</option>`).join("")}</select></div><div style="flex:1"><label class="f">Jadwal interview</label><input type="date" id="rki" value="${esc(k.tglInterview||"")}"></div></div>
+    <label class="f">Sumber</label><input type="text" id="rks" value="${esc(k.sumber||"")}" maxlength="60" placeholder="Instagram / referral / walk-in">
+    <label class="f">Catatan</label><textarea id="rkc" maxlength="500">${esc(k.catatan||"")}</textarea>
+    <div class="row sp" style="margin-top:16px">${id?`<button type="button" class="btn danger" data-act="rek-hapus" data-id="${esc(id)}">Hapus</button>`:"<span></span>"}<div class="row"><button type="button" class="btn" data-act="close">Batal</button><button class="btn primary">Simpan</button></div></div>
+  </form>`,"sm");
+}
+
+/* =====================================================================
+   PENGATURAN: shift, lembur, jatah cuti
+   ===================================================================== */
+function vAturSdm(){
+  const sh=S.cfg.shifts||[];
+  return `<div class="card"><h2>Shift, lembur & cuti</h2><div class="sub">Jam masuk tiap karyawan mengikuti shift yang dipilih di data karyawannya. Telat dan lembur dihitung otomatis.</div>
+    <div id="shl" class="sp14">${sh.map((x,i)=>`<div class="row" style="flex-wrap:nowrap;gap:8px"><input type="text" data-sh="nama" value="${esc(x.nama)}" placeholder="Nama shift" style="flex:2" aria-label="Nama shift"><input type="time" data-sh="masuk" value="${esc(x.masuk)}" style="flex:1" aria-label="Jam masuk"><input type="time" data-sh="pulang" value="${esc(x.pulang)}" style="flex:1" aria-label="Jam pulang"><button type="button" class="btn sm danger" data-act="shift-del" data-i="${i}" ${sh.length<2?"disabled":""} aria-label="Hapus shift">✕</button></div>`).join("")}</div>
+    <div class="row" style="margin-top:10px"><button class="btn sm" data-act="shift-add">＋ Tambah shift</button></div>
+    <div class="row" style="flex-wrap:nowrap;margin-top:6px"><div style="flex:1"><label class="f">Jatah cuti per tahun (hari)</label><input type="number" id="jtc" min="0" max="60" value="${jatahCuti()}"></div><div style="flex:1"><label class="f">Lembur dihitung mulai (menit)</label><input type="number" id="lmb" min="0" max="240" value="${+S.cfg.lemburMin||30}"></div></div>
+    <div style="margin-top:12px"><button class="btn primary" data-act="shift-simpan">Simpan</button></div></div>`;
+}
+function bacaShift(){
+  const rows=$$("#shl > .row"), out=[], used=new Set();
+  rows.forEach(r=>{ const nama=r.querySelector('[data-sh=nama]').value.trim(), masuk=r.querySelector('[data-sh=masuk]').value, pulang=r.querySelector('[data-sh=pulang]').value; if(!nama||!masuk||!pulang) return;
+    let k=slugUser(nama)||"shift", b=k, i=2; while(used.has(k)) k=b+(i++); used.add(k); out.push({k,nama,masuk,pulang}); });
+  return out;
+}
+
+/* =====================================================================
+   AKSI
+   ===================================================================== */
+const _go2 = ACT.go;
+ACT.go = function(el){
+  const v=el.dataset.v;
+  if(v==="izin"||v==="reimb"||v==="setuju") clearCache(v==="setuju"?"izin|ap|":v+"|");
+  if(v==="setuju") clearCache("reimb|ap|");
+  if(v==="home"&&!isHRD()){ ["izin|","reimb|","sdm|","jadwal|","latihan|"].forEach(clearCache); }
+  if((v==="jadwal"||v==="latihan")&&!isHRD()) clearCache(v+"|");
+  return _go2(el);
+};
+Object.assign(ACT, {
+  "tim-tab"(el){ S.timTab=el.dataset.v; if(S.timTab==="sp"&&!isHRD()) return; render(false); },
+  "reimb-baru"(){ modalReimb(); },
+  "reimb-lihat"(el){ modalPutusR(el.dataset.id); },
+  "reimb-putus"(el){ modalPutusR(el.dataset.id); },
+  async "reimb-putus-simpan"(el){
+    const id=el.dataset.id, status=el.dataset.v, cat=($("#izc")?.value||"").trim().slice(0,200), i=cariReimb(id); if(!i||!bisaPutusR(i)) return;
+    const oleh=isHRD()?"hrd":uidMe();
+    await API.put("reimb",id,{status,catatanHrd:cat,putusTs:Date.now(),putusOleh:oleh},true); Object.assign(i,{status,catatanHrd:cat,putusOleh:oleh}); closeModal(); render(false); toast(status==="disetujui"?"Klaim disetujui ✓":"Klaim ditolak","ok");
+  },
+  "export-reimb"(){
+    const bln=K.kbln, L=(K.c["reimb|*|all"]||[]).filter(i=>i.bln===bln);
+    download(`reimbursement-${bln}.csv`, toCSV([["Karyawan","Tanggal","Jenis","Nominal","Status","Penyetuju","Keterangan","Catatan"],...L.map(i=>[nmP(i.uid),i.tgl,JENIS_REIMB[i.jenis]||i.jenis,i.nominal,i.status,izinKe(i),i.ket,i.catatanHrd||""])]));
+  },
+  "sdm-edit"(el){ modalSdm(el.dataset.id); },
+  "export-sdm"(){
+    const D=K.c["sdm|*"]||[], izL=K.c["izin|*|all"]||[], dm={}; D.forEach(d=>dm[d._id]=d);
+    download("data-sdm.csv", toCSV([["Nama","Jabatan","Bagian","Status kerja","Tgl masuk","Masa kerja","Kontrak berakhir","Shift","Sisa cuti","No HP","Keluar"],...S.pegawai.map(p=>{ const d=dm[p.id]||{}; return [p.nama,p.jabatan||"",bagianNama(p.bagian,""),STATUS_KERJA[d.status]||"",d.tglMasuk||"",d.tglMasuk?masaKerja(d.tglMasuk):"",d.kontrakSelesai||"",shiftOf(p.id).nama,sisaCuti(izL,p.id),d.hp||"",d.keluar?d.keluar.tgl:""]; })]));
+  },
+  "sp-baru"(){ modalSp(); },
+  async "sp-hapus"(el){ if(!confirm("Hapus catatan ini?")) return; await API.del("sp",el.dataset.id); K.c["sp|*"]=(K.c["sp|*"]||[]).filter(x=>x._id!==el.dataset.id); render(false); toast("Catatan dihapus","ok"); },
+  "rek-baru"(){ modalRek(""); }, "rek-edit"(el){ modalRek(el.dataset.id); },
+  async "rek-maju"(el){ const k=(K.c["kandidat|*"]||[]).find(x=>x._id===el.dataset.id); if(!k) return; const t=TAHAP_REK[Math.min(4,TAHAP_REK.indexOf(k.tahap)+1)]; await API.put("kandidat",k._id,{tahap:t},true); k.tahap=t; render(false); toast("Dipindah ke "+t,"ok"); },
+  async "rek-hapus"(el){ if(!confirm("Hapus kandidat ini?")) return; await API.del("kandidat",el.dataset.id); K.c["kandidat|*"]=(K.c["kandidat|*"]||[]).filter(x=>x._id!==el.dataset.id); closeModal(); render(false); toast("Kandidat dihapus","ok"); },
+  "shift-add"(){ const sh=bacaShift(); sh.push({k:"shift"+(sh.length+1),nama:"Shift "+(sh.length+1),masuk:"08:00",pulang:"17:00"}); S.cfg.shifts=sh; render(false); },
+  "shift-del"(el){ const sh=bacaShift(); sh.splice(+el.dataset.i,1); S.cfg.shifts=sh; render(false); },
+  async "shift-simpan"(){
+    const sh=bacaShift(); if(!sh.length) return toast("Minimal satu shift lengkap (nama, jam masuk, jam pulang)","err");
+    const jt=Math.max(0,Math.min(60,+$("#jtc").value||0)), lm=Math.max(0,Math.min(240,+$("#lmb").value||0));
+    await API.saveConfig({shifts:sh,jatahCuti:jt,lemburMin:lm}); Object.assign(S.cfg,{shifts:sh,jatahCuti:jt,lemburMin:lm}); render(false); toast("Pengaturan shift disimpan ✓","ok");
+  }
+});
+document.addEventListener("change", async e=>{
+  if(e.target.id==="rbf"){
+    const f=e.target.files?.[0]; if(!f) return;
+    try{ const d=await fotoNota(f); if(d.length>230000) throw new Error("Foto terlalu besar, coba foto ulang lebih dekat"); K.rb.foto=d; $("#rbp").innerHTML=`<img class="cam-prev" src="${d}" alt="Pratinjau nota">`; }
+    catch(err){ toast(err.message||"Gagal membaca foto","err"); }
+  }
+});
+document.addEventListener("submit", async e=>{
+  const f=e.target.dataset.form; if(!["reimb-baru","sdm","sp","rek"].includes(f)) return; e.preventDefault();
+  try{
+    if(f==="reimb-baru"){
+      const uid=uidMe(), tgl=$("#rbt").value, nominal=Math.round(+$("#rbn").value), ket=$("#rbk").value.trim(), jenis=$("#rbj").value;
+      if(!tgl||!(nominal>=1000)) return toast("Periksa tanggal dan nominal","err"); if(!ket) return toast("Keterangan wajib diisi","err");
+      const id=uid+"__"+Date.now().toString(36)+Math.random().toString(36).slice(2,5), doc={uid,bln:tgl.slice(0,7),tgl,jenis,nominal,ket,foto:K.rb?.foto||"",status:"menunggu",approver:prP(uid)?.atasan||"",ts:Date.now()};
+      await API.put("reimb",id,doc,false); const key="reimb|"+uid; (K.c[key]||(K.c[key]=[])).push({_id:id,...doc}); clearCache("reimb|*"); closeModal(); render(false); toast("Klaim terkirim ✓","ok");
+    }
+    if(f==="sdm"){
+      const id=e.target.dataset.id, riwayat=$("#sdrw").value.split(/\r?\n/).map(l=>l.split(";").map(s=>s.trim())).filter(a=>a[0]&&a[1]).map(a=>({tgl:a[0].slice(0,10),jabatan:a[1].slice(0,80),ket:(a[2]||"").slice(0,120)})).slice(0,30);
+      const doc={status:$("#sdst").value,tglMasuk:$("#sdtm").value,kontrakSelesai:$("#sdks").value,hp:$("#sdhp").value.trim(),darurat:$("#sddr").value.trim(),alamat:$("#sdal").value.trim(),dokUrl:$("#sddok").value.trim(),riwayat,keluar:null,ts:Date.now()};
+      if(doc.dokUrl && !/^https?:\/\//i.test(doc.dokUrl)) return toast("Tautan dokumen harus diawali https://","err");
+      if($("#sdkl").checked) doc.keluar={tgl:$("#sdkt").value,alasan:$("#sdka").value.trim(),cek:CEK_OFF.map((_,i)=>!!$(`.sdcek[data-i="${i}"]`).checked)};
+      await API.put("sdm",id,doc,false); const L=K.c["sdm|*"]||(K.c["sdm|*"]=[]), ix=L.findIndex(x=>x._id===id); const row={_id:id,...doc}; if(ix>=0) L[ix]=row; else L.push(row); closeModal(); render(false); toast("Data SDM tersimpan ✓","ok");
+    }
+    if(f==="sp"){
+      const uid=$("#spu").value; if(!uid) return toast("Pilih karyawan","err");
+      const id=uid+"__"+Date.now().toString(36), doc={uid,jenis:$("#spj").value,tgl:$("#spt").value,sampai:$("#sps").value,alasan:$("#spa").value.trim(),ts:Date.now()};
+      await API.put("sp",id,doc,false); (K.c["sp|*"]||(K.c["sp|*"]=[])).push({_id:id,...doc}); closeModal(); render(false); toast("Catatan tersimpan ✓","ok");
+    }
+    if(f==="rek"){
+      const id=e.target.dataset.id||("k"+Date.now().toString(36)+Math.random().toString(36).slice(2,4));
+      const doc={nama:$("#rkn").value.trim(),posisi:$("#rkp").value.trim(),hp:$("#rkh").value.trim(),tahap:$("#rkt").value,tglInterview:$("#rki").value,sumber:$("#rks").value.trim(),catatan:$("#rkc").value.trim(),ts:Date.now()};
+      await API.put("kandidat",id,doc,false); const L=K.c["kandidat|*"]||(K.c["kandidat|*"]=[]), ix=L.findIndex(x=>x._id===id); if(ix>=0) L[ix]={_id:id,...doc}; else L.push({_id:id,...doc}); closeModal(); render(false); toast("Kandidat tersimpan ✓","ok");
+    }
+  }catch(err){ console.error(err); toast(err.message||"Gagal menyimpan","err"); }
+});
+
+/* =====================================================================
+   Revisi 6: Laporan mingguan/bulanan (PDF + Excel) dan Insight (PowerPoint)
+   Semua dihitung di browser dari data yang sudah ada. Pustaka ekspor
+   (SheetJS, jsPDF, PptxGenJS) dimuat hanya saat tombol ekspor ditekan.
+   ===================================================================== */
+const HARI_NAMA = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+const SENIN = d => { const [y,m,dd]=d.split("-").map(Number), k=(new Date(y,m-1,dd).getDay()+6)%7; return geser(d,-k); };
+const hariKe0 = d => new Date(d+"T00:00:00").getDay();
+const fmtJ = m => m ? (Math.floor(m/60)+"j "+(m%60)+"m") : "–";
+Object.assign(K,{lapJ:"mgg", lapW:todayStr(), insT:"dmp"});
+
+/* ---------- rentang & pemuat data laporan ---------- */
+function lapRentang(jenis=K.lapJ, bln=K.kbln, tgl=K.lapW){
+  if(jenis==="bln") return {jenis, awal:bln+"-01", akhir:bln+"-"+pad2(hariDalamBulan(bln)), bln:[bln], judul:"Laporan Bulanan", sub:bulanNama(bln), tag:bln};
+  const a=SENIN(tgl), z=geser(a,6), bs=[...new Set([a.slice(0,7),z.slice(0,7)])];
+  return {jenis, awal:a, akhir:z, bln:bs, judul:"Laporan Mingguan", sub:`${fmtTgl(a)} – ${fmtTgl(z)} ${z.slice(0,4)}`, tag:a};
+}
+function lapMuat(R){
+  const D={absen:[],tugas:[],jurnal:[],kt:[],kr:[]}; let ok=true;
+  R.bln.forEach(b=>{
+    if(!ambil("jadwal",{bln:b},"jadwal|*|"+b)){ ok=false; }
+    const a=ambil("absen",{bln:b},`absen|*|${b}`), t=ambil("tugas",{bln:b},`tugas|*|${b}`), j=ambil("jurnal",{bln:b},`jurnal|*|${b}`), kt=ambil("kpitarget",{bln:b},`kpitarget|*|${b}`), kr=ambil("kpireal",{bln:b},`kpireal|*|${b}`);
+    if(!a||!t||!j||!kt||!kr){ ok=false; return; } D.absen.push(...a); D.tugas.push(...t); D.jurnal.push(...j); D.kt.push(...kt); D.kr.push(...kr);
+  });
+  const iz=ambil("izin",{},"izin|*|all"), rb=ambil("reimb",{},"reimb|*|all"), sd=ambil("sdm",{},"sdm|*"), la=ambil("latihan",{},"latihan|all");
+  if(!iz||!rb||!sd||!la) ok=false;
+  return ok ? {...D, izin:iz, reimb:rb, sdm:sd, latihan:la} : null;
+}
+function lapHitung(R, D){
+  const t=todayStr(), hari=[], semua=[]; for(let d=R.awal; d<=R.akhir; d=geser(d,1)){ if(d>t) break; semua.push(d); if(hariKe0(d)!==0) hari.push(d); }
+  const kerja=(uid,d)=>{ const v=jdCell(uid,d); return v ? v!=="libur" : hariKe0(d)!==0; };
+  const inR = d => d>=R.awal && d<=R.akhir, bulan=R.awal.slice(0,7);
+  const rows=S.pegawai.filter(p=>!D.sdm.find(x=>x._id===p.id)?.keluar).map(p=>{
+    const A=D.absen.filter(r=>r.uid===p.id && inR(r.tgl)), by={}; A.forEach(r=>by[r.tgl]=r);
+    const telat=A.filter(r=>stAbsen(r)?.telat).length, tepat=A.length-telat;
+    const hk=semua.filter(d=>kerja(p.id,d));
+    const izd=new Set(); D.izin.filter(i=>i.uid===p.id && i.status==="disetujui").forEach(i=>{ for(let d=i.mulai; d<=i.selesai; d=geser(d,1)){ if(inR(d) && d<=t && kerja(p.id,d) && !by[d]) izd.add(d); } });
+    const tanpa=hk.filter(d=>d!==t && !by[d] && !izd.has(d)).length;
+    const T=D.tugas.filter(x=>x.uid===p.id && inR(x.tgl)), ts=T.filter(x=>x.selesai).length;
+    const kt=D.kt.find(x=>x.uid===p.id && x.bln===bulan), kr=D.kr.find(x=>x.uid===p.id && x.bln===bulan);
+    return {p, hk:hk.length, hadir:A.length, tepat, telat, izin:izd.size, tanpa, lembur:sum(A.map(lemburMenit)), tugasN:T.length, tugasS:ts,
+      jurnal:D.jurnal.filter(x=>x.uid===p.id && inR(x.tgl)).length, reimb:sum(D.reimb.filter(x=>x.uid===p.id && x.status==="disetujui" && inR(x.tgl)).map(x=>x.nominal)),
+      kpi: R.jenis==="bln" && kt ? kpiTotal(kt.items, kr?.real) : null, sisaCuti:sisaCuti(D.izin,p.id), A};
+  });
+  const tot={hadir:sum(rows.map(r=>r.hadir)), tepat:sum(rows.map(r=>r.tepat)), telat:sum(rows.map(r=>r.telat)), izin:sum(rows.map(r=>r.izin)), tanpa:sum(rows.map(r=>r.tanpa)), lembur:sum(rows.map(r=>r.lembur)),
+    tugasN:sum(rows.map(r=>r.tugasN)), tugasS:sum(rows.map(r=>r.tugasS)), jurnal:sum(rows.map(r=>r.jurnal)), reimb:sum(rows.map(r=>r.reimb)), kpi:avg(rows.filter(r=>r.kpi!=null).map(r=>r.kpi))};
+  const sumHk=sum(rows.map(r=>r.hk)); tot.hadirPct = sumHk ? Math.min(100,tot.hadir/sumHk*100) : null;
+  tot.tepatPct = tot.hadir ? tot.tepat/tot.hadir*100 : null;
+  tot.tugasPct = tot.tugasN ? tot.tugasS/tot.tugasN*100 : null;
+  const izinList=D.izin.filter(i=>i.mulai<=R.akhir && i.selesai>=R.awal).sort((a,b)=>a.mulai.localeCompare(b.mulai));
+  const reimbList=D.reimb.filter(x=>inR(x.tgl)).sort((a,b)=>a.tgl.localeCompare(b.tgl));
+  const perHari=hari.map(d=>({d, n:rows.filter(r=>r.A.some(a=>a.tgl===d)).length}));
+  const latihanList=(D.latihan||[]).filter(x=>inR(x.tgl)).sort((a,b)=>a.tgl.localeCompare(b.tgl));
+  return {R, rows, tot, hari, izinList, reimbList, perHari, latihanList};
+}
+function lapKolom(M){
+  const bln=M.R.jenis==="bln";
+  return [
+    {h:"Karyawan", v:r=>r.p.nama, f:r=>`<b>${esc(r.p.nama)}</b><div class="small muted">${esc(r.p.jabatan||bagianNama(r.p.bagian))}</div>`},
+    {h:"Hadir", v:r=>r.hadir, num:1}, {h:"Tepat", v:r=>r.tepat, num:1}, {h:"Telat", v:r=>r.telat, num:1},
+    {h:"Izin/Cuti", v:r=>r.izin, num:1}, {h:"Tanpa catatan", v:r=>r.tanpa, num:1},
+    {h:"Lembur", v:r=>r.lembur, f:r=>fmtJ(r.lembur), num:1, xl:"Lembur (menit)"},
+    {h:"Tugas selesai", v:r=>r.tugasN?`${r.tugasS}/${r.tugasN}`:"–", num:1},
+    {h:"Jurnal", v:r=>r.jurnal, num:1},
+    ...(bln?[{h:"KPI", v:r=>r.kpi==null?"":Math.round(r.kpi), f:r=>fmtPct(r.kpi), num:1, xl:"KPI (%)"},{h:"Sisa cuti", v:r=>r.sisaCuti, num:1}]:[]),
+    {h:"Reimburs disetujui", v:r=>r.reimb, f:r=>r.reimb?fmtRp(r.reimb):"–", num:1, xl:"Reimburs disetujui (Rp)"}
+  ];
+}
+function lapRingkas(M){
+  const t=M.tot; return [
+    ["Karyawan dilaporkan", M.rows.length], ["Hari kerja dalam periode", M.hari.length], ["Tingkat kehadiran", t.hadirPct==null?"–":Math.round(t.hadirPct)+"%"], ["Ketepatan waktu", t.tepatPct==null?"–":Math.round(t.tepatPct)+"%"],
+    ["Total hadir", t.hadir], ["Total telat", t.telat], ["Izin / cuti (hari)", t.izin], ["Tanpa catatan (hari)", t.tanpa], ["Total lembur", fmtJ(t.lembur)],
+    ["Tugas selesai", t.tugasN?`${t.tugasS}/${t.tugasN} (${Math.round(t.tugasPct)}%)`:"–"], ["Catatan jurnal", t.jurnal], ...(M.R.jenis==="bln"?[["Rata-rata KPI", fmtPct(t.kpi)]]:[]), ["Reimbursement disetujui", fmtRp(t.reimb)]
+  ];
+}
+
+/* ---------- halaman Laporan ---------- */
+function vLaporan(){
+  const R=lapRentang(), D=lapMuat(R);
+  const nav = K.lapJ==="bln" ? blnPick() : `<div class="row sp no-print" style="margin-bottom:12px;flex-wrap:nowrap"><button class="btn sm" data-act="lap-w" data-v="-7">‹ Minggu lalu</button><div class="center"><b>${R.sub}</b></div><button class="btn sm" data-act="lap-w" data-v="7" ${R.akhir>=todayStr()?"disabled":""}>Minggu depan ›</button></div>`;
+  const seg=`<div class="seg no-print" style="margin-top:0;max-width:340px">${[["mgg","📅 Mingguan"],["bln","🗓 Bulanan"]].map(([k,l])=>`<button class="${K.lapJ===k?"on":""}" data-act="lap-j" data-v="${k}">${l}</button>`).join("")}</div>`;
+  if(!D) return seg+nav+loadingCard();
+  const M=lapHitung(R,D), col=lapKolom(M);
+  return seg+nav+`
+  <div class="card"><div class="row sp"><div><h2>${R.judul} DMP Cilacap</h2><div class="sub" style="margin:0">${R.sub} · ${M.rows.length} karyawan · ${M.hari.length} hari kerja berjalan</div></div>
+    <div class="row no-print"><button class="btn primary sm" data-act="lap-xlsx">⬇ Excel (.xlsx)</button><button class="btn primary sm" data-act="lap-pdf">⬇ PDF</button></div></div>
+    <div class="grid g4 stag" style="margin-top:14px">${lapRingkas(M).slice(0,8).map(([l,v],i)=>`<div class="card kpi ${["gr","gr","ye","re","bl","ye","bl","re"][i]}"><div class="lb">${l}</div><div class="v" style="font-size:22px">${v}</div></div>`).join("")}</div></div>
+  <div class="card"><h2>Rekap per karyawan</h2><div class="sub">Klik judul kolom untuk mengurutkan.</div><div class="tw"><table class="t rep-t"><thead><tr>${col.map(c=>`<th class="${c.num?"num":""}">${c.h}</th>`).join("")}</tr></thead><tbody>
+    ${M.rows.map(r=>`<tr>${col.map(c=>`<td class="${c.num?"num":""}" data-sort="${esc(typeof c.v(r)==="number"?c.v(r):String(c.v(r)))}">${c.f?c.f(r):esc(c.v(r))}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>
+  <div class="grid g2" style="align-items:start"><div class="card"><h2>Izin & cuti dalam periode</h2>${M.izinList.length?`<div class="sp14" style="margin-top:8px">${M.izinList.map(i=>`<div class="izrow"><div class="row sp"><b>${esc(nmP(i.uid))} · ${JENIS_IZIN[i.jenis]||esc(i.jenis)}</b>${izinChip(i.status)}</div><div class="small muted">${rentang(i)} — ${esc(i.alasan.slice(0,60))}</div></div>`).join("")}</div>`:`<div class="empty">Tidak ada.</div>`}</div>
+  <div class="card"><h2>Reimbursement dalam periode</h2>${M.reimbList.length?`<div class="sp14" style="margin-top:8px">${M.reimbList.map(i=>`<div class="izrow"><div class="row sp"><b>${esc(nmP(i.uid))} · ${fmtRp(i.nominal)}</b>${reimbChip(i.status)}</div><div class="small muted">${fmtTgl(i.tgl)} · ${JENIS_REIMB[i.jenis]||esc(i.jenis)} — ${esc((i.ket||"").slice(0,50))}</div></div>`).join("")}</div>`:`<div class="empty">Tidak ada.</div>`}</div></div>`;
+}
+
+/* ---------- ekspor laporan ---------- */
+const tglCetak = () => new Date().toLocaleString("id-ID",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"});
+function dataLaporan(){ const R=lapRentang(), D=lapMuat(R); if(!D){ toast("Data masih dimuat, coba lagi sebentar","err"); return null; } return lapHitung(R,D); }
+async function eksporLapXlsx(){
+  const M=dataLaporan(); if(!M) return; await LIB.xlsx(); const X=window.XLSX, wb=X.utils.book_new(), R=M.R, col=lapKolom(M);
+  const ws1=X.utils.aoa_to_sheet([[R.judul+" DMP Cilacap"],[R.sub],["Dibuat",tglCetak()],[],["Ringkasan","Nilai"],...lapRingkas(M)]); ws1["!cols"]=[{wch:30},{wch:28}]; X.utils.book_append_sheet(wb,ws1,"Ringkasan");
+  const ws2=X.utils.aoa_to_sheet([col.map(c=>c.xl||c.h),...M.rows.map(r=>col.map(c=>c.v(r)))]); ws2["!cols"]=col.map((c,i)=>({wch:i?15:26})); X.utils.book_append_sheet(wb,ws2,"Rekap karyawan");
+  const ws3=X.utils.aoa_to_sheet([["Karyawan","Jenis","Mulai","Sampai","Hari","Status","Penyetuju","Alasan"],...M.izinList.map(i=>[nmP(i.uid),JENIS_IZIN[i.jenis]||i.jenis,i.mulai,i.selesai,jmlHari(i),i.status,izinKe(i),i.alasan])]); ws3["!cols"]=[{wch:24},{wch:12},{wch:12},{wch:12},{wch:6},{wch:12},{wch:18},{wch:40}]; X.utils.book_append_sheet(wb,ws3,"Izin & Cuti");
+  const ws4=X.utils.aoa_to_sheet([["Karyawan","Tanggal","Jenis","Nominal (Rp)","Status","Penyetuju","Keterangan"],...M.reimbList.map(i=>[nmP(i.uid),i.tgl,JENIS_REIMB[i.jenis]||i.jenis,i.nominal,i.status,izinKe(i),i.ket])]); ws4["!cols"]=[{wch:24},{wch:12},{wch:22},{wch:14},{wch:12},{wch:18},{wch:40}]; X.utils.book_append_sheet(wb,ws4,"Reimbursement");
+  const ws5=X.utils.aoa_to_sheet([["Pelatihan","Tanggal","Jam","Tempat","Pemateri","Peserta","Hadir"],...M.latihanList.map(x=>[x.judul,x.tgl,x.jam||"",x.tempat||"",x.pemateri||"",(x.peserta||[]).length,x.hadirOk?(x.hadir||[]).length:"belum direkap"])]); ws5["!cols"]=[{wch:30},{wch:12},{wch:14},{wch:22},{wch:20},{wch:9},{wch:14}]; X.utils.book_append_sheet(wb,ws5,"Pelatihan");
+  X.writeFile(wb, `${R.jenis==="bln"?"Laporan-Bulanan":"Laporan-Mingguan"}-DMP-Cilacap-${R.tag}.xlsx`); toast("File Excel diunduh ✓","ok");
+}
+function pdfKop(doc, judul, sub){
+  const W=doc.internal.pageSize.getWidth(); doc.setFillColor(27,138,61); doc.rect(0,0,W,22,"F");
+  try{ doc.addImage(LOGO,"PNG",8,3,16,16); }catch(e){}
+  doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(15); doc.text(judul,28,11); doc.setFont("helvetica","normal"); doc.setFontSize(9.5); doc.text(sub,28,17);
+  doc.setTextColor(23,38,30);
+}
+function pdfFooter(doc, label){
+  const n=doc.getNumberOfPages(), W=doc.internal.pageSize.getWidth(), H=doc.internal.pageSize.getHeight();
+  for(let i=1;i<=n;i++){ doc.setPage(i); doc.setFontSize(8); doc.setTextColor(120); doc.text(`${label} · dicetak ${tglCetak()}`,10,H-6); doc.text(`Halaman ${i} dari ${n}`,W-10,H-6,{align:"right"}); }
+}
+async function eksporLapPdf(){
+  const M=dataLaporan(); if(!M) return; await LIB.pdf(); const {jsPDF}=window.jspdf, R=M.R, col=lapKolom(M);
+  const doc=new jsPDF({orientation:"landscape",unit:"mm",format:"a4"}); pdfKop(doc, R.judul+" DMP Cilacap", R.sub+" · "+M.rows.length+" karyawan");
+  const rs=lapRingkas(M); let y=30; doc.setFontSize(9.5);
+  rs.slice(0,8).forEach(([l,v],i)=>{ const x=10+(i%4)*70, yy=y+Math.floor(i/4)*13; doc.setDrawColor(220); doc.roundedRect(x,yy,66,11,2,2); doc.setFontSize(7.5); doc.setTextColor(110); doc.text(l,x+3,yy+4.5); doc.setFontSize(11); doc.setTextColor(23,38,30); doc.setFont("helvetica","bold"); doc.text(String(v),x+3,yy+9.3); doc.setFont("helvetica","normal"); });
+  const head=[col.map(c=>c.h)], body=M.rows.map(r=>col.map(c=>c.f?String(c.f(r)).replace(/<[^>]+>/g,""):String(c.v(r))));
+  doc.autoTable({head, body:body.map((b,i)=>{ b[0]=M.rows[i].p.nama; return b; }), startY:58, styles:{fontSize:8,cellPadding:1.8}, headStyles:{fillColor:[27,138,61],textColor:255}, alternateRowStyles:{fillColor:[244,247,244]}, margin:{left:10,right:10,bottom:12}});
+  if(M.izinList.length){ doc.autoTable({head:[["Karyawan","Jenis","Mulai","Sampai","Hari","Status","Penyetuju","Alasan"]], body:M.izinList.map(i=>[nmP(i.uid),JENIS_IZIN[i.jenis]||i.jenis,i.mulai,i.selesai,jmlHari(i),i.status,izinKe(i),i.alasan.slice(0,70)]), startY:doc.lastAutoTable.finalY+8, theme:"grid", styles:{fontSize:8}, headStyles:{fillColor:[244,180,0],textColor:23}, margin:{left:10,right:10,bottom:12}, didDrawPage:()=>{}}); }
+  if(M.reimbList.length){ doc.autoTable({head:[["Karyawan","Tanggal","Jenis","Nominal","Status","Penyetuju","Keterangan"]], body:M.reimbList.map(i=>[nmP(i.uid),i.tgl,JENIS_REIMB[i.jenis]||i.jenis,fmtRp(i.nominal),i.status,izinKe(i),(i.ket||"").slice(0,70)]), startY:doc.lastAutoTable.finalY+8, theme:"grid", styles:{fontSize:8}, headStyles:{fillColor:[27,138,61],textColor:255}, margin:{left:10,right:10,bottom:12}}); }
+  pdfFooter(doc, R.judul+" DMP Cilacap"); doc.save(`${R.jenis==="bln"?"Laporan-Bulanan":"Laporan-Mingguan"}-DMP-Cilacap-${R.tag}.pdf`); toast("File PDF diunduh ✓","ok");
+}
+
+/* =====================================================================
+   INSIGHT DMP CILACAP (operasional, per bulan)
+   ===================================================================== */
+function insightDMP(){
+  const R=lapRentang("bln",K.kbln), D=lapMuat(R), Rp=lapRentang("bln",geserBulan(K.kbln,-1)), Dp=lapMuat(Rp); if(!D||!Dp) return null;
+  const M=lapHitung(R,D), P=lapHitung(Rp,Dp), t=M.tot, pt=P.tot, out=[];
+  if(!M.rows.length) return {M,P,poin:[{i:"💡",t:"Belum ada karyawan yang dilaporkan."}]};
+  const dp=(a,b)=>a!=null&&b!=null&&pt.hadir>0 ? a-b : null;
+  if(t.tepatPct!=null){ const d=dp(t.tepatPct,pt.tepatPct); out.push({i:t.tepatPct>=90?"✅":t.tepatPct>=75?"💡":"⚠️", t:`Ketepatan waktu masuk ${Math.round(t.tepatPct)}% dari ${t.hadir} kali absen${d!=null?`, ${d>=0?"naik":"turun"} ${Math.abs(Math.round(d))} poin dibanding bulan lalu`:""}.`}); }
+  if(t.hadirPct!=null) out.push({i:t.hadirPct>=90?"✅":"💡", t:`Tingkat kehadiran ${Math.round(t.hadirPct)}% (${t.hadir} hadir, ${t.izin} hari izin/cuti, ${t.tanpa} hari tanpa catatan).`});
+  const wd={}; M.rows.forEach(r=>r.A.forEach(a=>{ if(stAbsen(a)?.telat){ const h=HARI_NAMA[hariKe0(a.tgl)]; wd[h]=(wd[h]||0)+1; } }));
+  const wdTop=Object.entries(wd).sort((a,b)=>b[1]-a[1])[0]; if(wdTop && t.telat>=3) out.push({i:"💡", t:`Keterlambatan paling sering terjadi pada hari ${wdTop[0]} (${wdTop[1]} dari ${t.telat} kejadian). Pertimbangkan pengingat khusus di hari itu.`});
+  const telTop=[...M.rows].filter(r=>r.telat>=2).sort((a,b)=>b.telat-a.telat).slice(0,3); if(telTop.length) out.push({i:"⚠️", t:`Telat terbanyak: ${telTop.map(r=>`${r.p.nama.split(" ")[0]} (${r.telat}x)`).join(", ")}. Perlu pembinaan atau cek kendala jam kerja.`});
+  const tanTop=[...M.rows].filter(r=>r.tanpa>=3).sort((a,b)=>b.tanpa-a.tanpa).slice(0,3); if(tanTop.length) out.push({i:"⚠️", t:`${tanTop.map(r=>`${r.p.nama.split(" ")[0]} (${r.tanpa} hari)`).join(", ")} punya hari kerja tanpa absen maupun izin. Mohon konfirmasi.`});
+  if(t.lembur>0){ const lm=[...M.rows].sort((a,b)=>b.lembur-a.lembur)[0]; out.push({i:"💡", t:`Total lembur ${fmtJ(t.lembur)}; terbanyak ${lm.p.nama.split(" ")[0]} (${fmtJ(lm.lembur)}).`}); }
+  if(t.kpi!=null){ const low=M.rows.filter(r=>r.kpi!=null&&r.kpi<75); out.push({i:t.kpi>=90?"✅":t.kpi>=75?"💡":"⚠️", t:`Rata-rata capaian KPI ${Math.round(t.kpi)}%${low.length?`; ${low.length} karyawan di bawah 75% (${low.slice(0,3).map(r=>r.p.nama.split(" ")[0]).join(", ")}${low.length>3?", …":""})`:""}.`}); }
+  if(t.tugasPct!=null) out.push({i:t.tugasPct>=80?"✅":"💡", t:`Tugas harian selesai ${Math.round(t.tugasPct)}% (${t.tugasS} dari ${t.tugasN}).`});
+  const kont=D.sdm.filter(d=>d.status==="kontrak"&&d.kontrakSelesai&&!d.keluar&&hariKe(d.kontrakSelesai)<=30).map(d=>nmP(d._id)); if(kont.length) out.push({i:"⚠️", t:`Kontrak berakhir dalam 30 hari: ${kont.join(", ")}. Siapkan keputusan perpanjangan atau penghentian.`});
+  const sc=M.rows.filter(r=>r.sisaCuti<=2).length; if(sc) out.push({i:"💡", t:`${sc} karyawan sisa cutinya tinggal 2 hari atau kurang.`});
+  const lt=M.latihanList; if(lt.length){ const rk=lt.filter(x=>x.hadirOk&&(x.peserta||[]).length), pr=rk.length?sum(rk.map(x=>(x.hadir||[]).length))/sum(rk.map(x=>x.peserta.length))*100:null; out.push({i:"💡", t:`Pelatihan bulan ini: ${lt.length} sesi${pr!=null?`, kehadiran peserta ${Math.round(pr)}%`:" (kehadiran belum direkap)"}.`}); }
+  const wr=D.reimb.filter(x=>x.status==="menunggu"); if(wr.length) out.push({i:"💡", t:`${wr.length} klaim reimbursement (${fmtRp(sum(wr.map(x=>x.nominal)))}) masih menunggu keputusan.`});
+  const wi=D.izin.filter(x=>x.status==="menunggu"); if(wi.length) out.push({i:"💡", t:`${wi.length} pengajuan izin/cuti masih menunggu keputusan.`});
+  if(!out.length) out.push({i:"💡",t:"Belum cukup data bulan ini untuk menyimpulkan."});
+  return {M,P,poin:out};
+}
+const insKpi = (c,l,v,s="") => `<div class="card kpi ${c}"><div class="lb">${l}</div><div class="v" style="font-size:24px">${v}</div><div class="s">${s}</div></div>`;
+const miniBars = (items,max) => `<div class="mb">${items.map((it,i)=>`<div class="mb-c" ${tip(it.label+": "+it.value)}><i style="height:${max?Math.max(3,it.value/max*100):3}%;background:${it.color||"var(--g)"};--i:${i}"></i><span>${esc(it.label)}</span></div>`).join("")}</div>`;
+function vInsight(){
+  const seg=`<div class="seg no-print" style="margin-top:0;max-width:380px">${[["dmp","💡 DMP Cilacap"],["nilai","🏆 Penilaian 360°"]].map(([k,l])=>`<button class="${K.insT===k?"on":""}" data-act="ins-t" data-v="${k}">${l}</button>`).join("")}</div>`;
+  return seg+(K.insT==="nilai"?vInsightNilai():vInsightDMP());
+}
+function vInsightDMP(){
+  const I=insightDMP(); if(!I) return blnPick()+loadingCard();
+  const {M,poin}=I, t=M.tot;
+  const top=[...M.rows].sort((a,b)=>b.telat-a.telat).slice(0,5).filter(r=>r.telat>0);
+  return blnPick()+`
+  <div class="card"><div class="row sp"><div><h2>Insight DMP Cilacap · ${bulanNama(K.kbln)}</h2><div class="sub" style="margin:0">Ringkasan otomatis dari absensi, izin, tugas, KPI, dan reimbursement.</div></div><button class="btn primary sm no-print" data-act="ins-pptx">⬇ PowerPoint (.pptx)</button></div>
+    <ul class="ins-l" style="margin-top:14px">${poin.map(p=>`<li><i>${p.i}</i><span>${esc(p.t)}</span></li>`).join("")}</ul></div>
+  <div class="grid g4 stag" style="margin-top:14px">${insKpi("gr","Kehadiran",t.hadirPct==null?"–":Math.round(t.hadirPct)+"%",t.hadir+" hadir")}${insKpi("gr","Tepat waktu",t.tepatPct==null?"–":Math.round(t.tepatPct)+"%",t.telat+" telat")}${insKpi("bl","Tugas selesai",t.tugasPct==null?"–":Math.round(t.tugasPct)+"%",t.tugasS+"/"+t.tugasN)}${insKpi("ye","Rata-rata KPI",fmtPct(t.kpi),"capaian target")}</div>
+  <div class="grid g2" style="margin-top:14px;align-items:start">
+    <div class="card"><h2>Komposisi kehadiran</h2>${pie([{label:"Tepat waktu",value:t.tepat,color:"#1B8A3D",key:"tepat"},{label:"Telat",value:t.telat,color:"#F4B400",key:"telat"},{label:"Izin / cuti",value:t.izin,color:"#3B82F6",key:"izin"},{label:"Tanpa catatan",value:t.tanpa,color:"#D7372B",key:"tanpa"}],{chart:"ins-abs",center:`<tspan>${t.hadir}</tspan>`,sub:"hadir"})}</div>
+    <div class="card"><h2>Kehadiran per hari</h2><div class="sub">Jumlah karyawan yang absen tiap hari kerja.</div>${M.perHari.length?miniBars(M.perHari.map(x=>({label:x.d.slice(8),value:x.n})),M.rows.length):`<div class="empty">Belum ada hari kerja.</div>`}</div>
+    <div class="card"><h2>Telat terbanyak</h2>${top.length?kpiBars(top.map(r=>({label:r.p.nama.split(" ")[0],p:r.hadir?r.telat/r.hadir*100:0}))):`<div class="empty">🎉 Tidak ada keterlambatan.</div>`}</div>
+    <div class="card"><h2>Capaian KPI per karyawan</h2>${M.rows.some(r=>r.kpi!=null)?kpiBars(M.rows.filter(r=>r.kpi!=null).sort((a,b)=>b.kpi-a.kpi).slice(0,8).map(r=>({label:r.p.nama.split(" ")[0],p:r.kpi}))):`<div class="empty">Target KPI belum ditetapkan.</div>`}</div>
+  </div>`;
+}
+
+/* =====================================================================
+   INSIGHT PENILAIAN 360° (rahasia, hanya HRD)
+   ===================================================================== */
+function insightNilai(){
+  const A=analisa(S.pegawai,S.nilai,S.cfg), Rr=ringkas(A), T=A.targets.filter(x=>x.akhir!=null).sort((a,b)=>b.akhir-a.akhir), poin=[];
+  if(!T.length) return {A,Rr,T,poin:[{i:"💡",t:"Belum ada penilaian masuk untuk periode ini."}]};
+  const rata=avg(T.map(x=>x.akhir)), pr=predikat(rata), isi=Rr.need?Math.round(Rr.done/Rr.need*100):0;
+  const dist={}; T.forEach(x=>{ const k=predikat(x.akhir).t; dist[k]=(dist[k]||0)+1; });
+  const bag={}; T.forEach(x=>{ (bag[x.t.bagian] ||= []).push(x.akhir); });
+  const bagian=Object.entries(bag).map(([k,v])=>({k,label:bagianNama(k),avg:avg(v),n:v.length})).sort((a,b)=>b.avg-a.avg);
+  const ind={}; T.forEach(x=>{ x.f.s1.forEach((q,i)=>{ if(x.it1[i]!=null) (ind[q.j] ||= []).push(x.it1[i]); }); x.f.s2.forEach((q,i)=>{ if(x.it2[i]!=null) (ind[q.j] ||= []).push(x.it2[i]); }); });
+  const indik=Object.entries(ind).filter(([,v])=>v.length>=2).map(([j,v])=>({j,avg:avg(v),n:v.length})).sort((a,b)=>b.avg-a.avg);
+  const prev=[...S.rekap].filter(r=>r.id!==S.pSel).slice(-1)[0];
+  poin.push({i:rata>=3.5?"✅":"💡", t:`Rata-rata nilai akhir tim ${fx(rata)} dari 5 (${pr.t}), dari ${T.length} karyawan yang sudah punya nilai.`});
+  if(prev?.avg!=null){ const d=rata-prev.avg; poin.push({i:d>=0?"✅":"⚠️", t:`Dibanding periode ${bulanNama(prev.id)}, rata-rata ${d>=0?"naik":"turun"} ${fx(Math.abs(d))} poin (${fx(prev.avg)} → ${fx(rata)}).`}); }
+  poin.push({i:isi>=90?"✅":"💡", t:`Pengisian penilaian ${isi}% (${Rr.done} dari ${Rr.need} penilaian); ${Rr.rDone} dari ${A.raters.length} penilai sudah menilai semua rekan.`});
+  poin.push({i:"✅", t:`Nilai tertinggi: ${T.slice(0,3).map(x=>`${x.t.nama.split(" ")[0]} (${fx(x.akhir)})`).join(", ")}.`});
+  if(T.length>3) poin.push({i:"⚠️", t:`Perlu perhatian dan pembinaan: ${T.slice(-3).reverse().map(x=>`${x.t.nama.split(" ")[0]} (${fx(x.akhir)})`).join(", ")}.`});
+  if(bagian.length>1) poin.push({i:"💡", t:`Bagian dengan rata-rata tertinggi: ${bagian[0].label} (${fx(bagian[0].avg)}); terendah: ${bagian[bagian.length-1].label} (${fx(bagian[bagian.length-1].avg)}).`});
+  if(indik.length>=2){ poin.push({i:"✅", t:`Indikator terkuat: ${indik[0].j} (${fx(indik[0].avg)}).`}); poin.push({i:"⚠️", t:`Indikator terlemah: ${indik[indik.length-1].j} (${fx(indik[indik.length-1].avg)}). Jadikan bahan training berikutnya.`}); }
+  const belum=A.raters.filter(r=>r.need>0&&r.done<r.need); if(belum.length) poin.push({i:"💡", t:`Belum selesai menilai: ${belum.slice(0,5).map(r=>`${r.r.nama.split(" ")[0]} (${r.done}/${r.need})`).join(", ")}${belum.length>5?", …":""}.`});
+  return {A,Rr,T,poin,rata,pr,isi,dist,bagian,indik,prev};
+}
+function vInsightNilai(){
+  const I=insightNilai(), {T,poin}=I;
+  const bar=(items)=>kpiBars(items.map(x=>({label:x.label,p:x.v/5*100})));
+  return periodBar()+`
+  <div class="card"><div class="row sp"><div><h2>Insight Penilaian 360° · ${esc(S.periode.find(p=>p.id===S.pSel)?.nama||S.pSel||"–")}</h2><div class="sub" style="margin:0">🔒 Rahasia: hanya terlihat oleh HRD.</div></div><button class="btn primary sm no-print" data-act="ins-pptx">⬇ PowerPoint (.pptx)</button></div>
+    <ul class="ins-l" style="margin-top:14px">${poin.map(p=>`<li><i>${p.i}</i><span>${esc(p.t)}</span></li>`).join("")}</ul></div>
+  ${T.length?`<div class="grid g4 stag" style="margin-top:14px">${insKpi("gr","Rata-rata tim",fx(I.rata),I.pr.t)}${insKpi("bl","Pengisian",I.isi+"%",I.Rr.done+" dari "+I.Rr.need)}${insKpi("ye","Karyawan dinilai",T.length,"punya nilai akhir")}${insKpi("re","Tertinggi",fx(T[0].akhir),esc(T[0].t.nama.split(" ")[0]))}</div>
+  <div class="grid g2" style="margin-top:14px;align-items:start">
+    <div class="card"><h2>Sebaran predikat</h2>${pie(Object.entries(I.dist).map(([k,v])=>({label:k,value:v,color:PRED.find(p=>p.t===k)?.col||"#98a2a0",key:k})),{chart:"ins-pred",center:`<tspan>${T.length}</tspan>`,sub:"karyawan"})}</div>
+    <div class="card"><h2>Rata-rata per bagian</h2>${bar(I.bagian.map(b=>({label:b.label,v:b.avg})))}</div>
+    <div class="card"><h2>Nilai tertinggi</h2>${bar(T.slice(0,5).map(x=>({label:x.t.nama.split(" ")[0],v:x.akhir})))}</div>
+    <div class="card"><h2>Perlu pembinaan</h2>${bar(T.slice(-5).reverse().map(x=>({label:x.t.nama.split(" ")[0],v:x.akhir})))}</div>
+    ${I.indik.length>=2?`<div class="card"><h2>Indikator terkuat</h2>${bar(I.indik.slice(0,4).map(x=>({label:x.j.slice(0,34),v:x.avg})))}</div><div class="card"><h2>Indikator terlemah</h2>${bar(I.indik.slice(-4).reverse().map(x=>({label:x.j.slice(0,34),v:x.avg})))}</div>`:""}
+  </div>`:""}`;
+}
+
+/* =====================================================================
+   EKSPOR POWERPOINT
+   ===================================================================== */
+const PC={g:"1B8A3D",y:"F4B400",r:"D7372B",b:"3B82F6",ink:"17261E",mut:"667085",soft:"F4F7F4",line:"E3E8E4"};
+function pptHead(pptx, judul, sub){
+  const s=pptx.addSlide(); s.background={color:"FFFFFF"};
+  s.addShape(pptx.ShapeType.rect,{x:0,y:0,w:13.33,h:0.95,fill:{color:PC.g},line:{color:PC.g}});
+  s.addText(judul,{x:0.5,y:0.12,w:10.5,h:0.5,fontSize:24,bold:true,color:"FFFFFF",fontFace:"Calibri"});
+  if(sub) s.addText(sub,{x:0.5,y:0.55,w:10.5,h:0.32,fontSize:12,color:"E8F5EC",fontFace:"Calibri"});
+  s.addShape(pptx.ShapeType.rect,{x:0,y:0.95,w:13.33,h:0.06,fill:{color:PC.y},line:{color:PC.y}});
+  s.addText("DMP Cilacap · Duta Mode People",{x:0.5,y:7.05,w:6,h:0.3,fontSize:9,color:PC.mut}); return s;
+}
+function pptJudul(pptx, judul, sub, catatan){
+  const s=pptx.addSlide(); s.background={color:PC.g};
+  s.addShape(pptx.ShapeType.rect,{x:0,y:5.4,w:13.33,h:2.1,fill:{color:"13602B"},line:{color:"13602B"}});
+  s.addShape(pptx.ShapeType.rect,{x:0.8,y:2.35,w:1.2,h:0.08,fill:{color:PC.y},line:{color:PC.y}});
+  try{ s.addImage({data:LOGO,x:0.8,y:0.7,w:1.0,h:1.0}); }catch(e){}
+  s.addText(judul,{x:0.8,y:2.55,w:11.5,h:1.2,fontSize:40,bold:true,color:"FFFFFF",fontFace:"Calibri"});
+  s.addText(sub,{x:0.8,y:3.75,w:11.5,h:0.6,fontSize:20,color:"E8F5EC",fontFace:"Calibri"});
+  s.addText(catatan,{x:0.8,y:5.9,w:11.5,h:0.9,fontSize:13,color:"DDEFE3",fontFace:"Calibri"});
+}
+function pptBullets(pptx, judul, sub, poin){
+  const s=pptHead(pptx,judul,sub), per=7; const ch=[]; for(let i=0;i<poin.length;i+=per) ch.push(poin.slice(i,i+per));
+  ch.forEach((c,ci)=>{ const sl=ci?pptHead(pptx,judul+" (lanjutan)",sub):s;
+    sl.addText(c.map(p=>({text:`${p.i}  ${p.t}`,options:{bullet:false,breakLine:true,paraSpaceAfter:9}})),{x:0.6,y:1.35,w:12.1,h:5.5,fontSize:16,color:PC.ink,valign:"top",fontFace:"Calibri"}); });
+}
+function pptKartu(pptx, judul, sub, items){
+  const s=pptHead(pptx,judul,sub); items.forEach(([l,v,c],i)=>{ const x=0.6+(i%3)*4.1, y=1.5+Math.floor(i/3)*2.6;
+    s.addShape(pptx.ShapeType.roundRect,{x,y,w:3.8,h:2.2,fill:{color:PC.soft},line:{color:PC.line},rectRadius:0.12});
+    s.addShape(pptx.ShapeType.rect,{x,y:y+0.12,w:0.09,h:1.96,fill:{color:PC[c]||PC.g},line:{color:PC[c]||PC.g}});
+    s.addText(l,{x:x+0.3,y:y+0.2,w:3.3,h:0.5,fontSize:14,color:PC.mut}); s.addText(String(v),{x:x+0.3,y:y+0.8,w:3.3,h:1.1,fontSize:36,bold:true,color:PC.ink,fit:"shrink"}); });
+}
+function pptTabel(pptx, judul, sub, head, rows, colW, per=11){
+  for(let i=0;i<Math.max(1,rows.length);i+=per){ const s=pptHead(pptx,judul+(i?" (lanjutan)":""),sub);
+    s.addTable([head.map(h=>({text:h,options:{bold:true,color:"FFFFFF",fill:{color:PC.g},fontSize:11}})),...rows.slice(i,i+per).map((r,ri)=>r.map(c=>({text:String(c),options:{fontSize:11,color:PC.ink,fill:{color:ri%2?"F4F7F4":"FFFFFF"}}})))],{x:0.5,y:1.35,w:12.3,colW,border:{type:"solid",color:PC.line,pt:0.5},rowH:0.42}); }
+}
+async function eksporInsightPptx(){
+  await LIB.pptx(); const pptx=new window.PptxGenJS(); pptx.layout="LAYOUT_WIDE"; pptx.author="DMP Cilacap"; pptx.company="Duta Mode Cilacap";
+  let nama;
+  if(K.insT==="nilai"){
+    const I=insightNilai(); if(!I.T.length) return toast("Belum ada penilaian untuk diekspor","err"); const per=S.periode.find(p=>p.id===S.pSel)?.nama||S.pSel; nama=`Insight-Penilaian-360-${S.pSel}`;
+    pptJudul(pptx,"Insight Penilaian 360°","Periode "+per,"RAHASIA · hanya untuk HRD dan pimpinan · dibuat "+tglCetak());
+    pptKartu(pptx,"Ringkasan penilaian","Periode "+per,[["Rata-rata nilai tim",fx(I.rata)+" / 5","g"],["Predikat",I.pr.t,"y"],["Karyawan dinilai",I.T.length,"b"],["Pengisian",I.isi+"%","g"],["Nilai tertinggi",fx(I.T[0].akhir),"g"],["Nilai terendah",fx(I.T[I.T.length-1].akhir),"r"]]);
+    pptBullets(pptx,"Insight utama","Periode "+per,I.poin);
+    const s4=pptHead(pptx,"Sebaran predikat & rata-rata per bagian","Periode "+per), dk=Object.entries(I.dist);
+    s4.addChart(pptx.charts.DOUGHNUT,[{name:"Predikat",labels:dk.map(x=>x[0]),values:dk.map(x=>x[1])}],{x:0.5,y:1.4,w:5.8,h:5.3,holeSize:55,chartColors:dk.map(x=>(PRED.find(p=>p.t===x[0])?.col||"98A2A0").replace("#","")),showLegend:true,legendPos:"b",showPercent:false,showValue:true,dataLabelColor:"FFFFFF",dataLabelFontSize:12});
+    s4.addChart(pptx.charts.BAR,[{name:"Rata-rata",labels:I.bagian.map(b=>b.label.slice(0,22)),values:I.bagian.map(b=>+b.avg.toFixed(2))}],{x:6.6,y:1.4,w:6.3,h:5.3,barDir:"bar",chartColors:[PC.g],valAxisMinVal:0,valAxisMaxVal:5,showValue:true,dataLabelFontSize:11,catAxisLabelFontSize:10,valGridLine:{color:PC.line,size:0.5}});
+    const s5=pptHead(pptx,"Nilai tertinggi dan perlu pembinaan","Periode "+per), hi=I.T.slice(0,5), lo=I.T.slice(-5).reverse();
+    s5.addText("Tertinggi",{x:0.6,y:1.3,w:5,h:0.4,fontSize:15,bold:true,color:PC.g}); s5.addChart(pptx.charts.BAR,[{name:"Nilai",labels:hi.map(x=>x.t.nama.split(" ")[0]),values:hi.map(x=>+x.akhir.toFixed(2))}],{x:0.5,y:1.7,w:6,h:5,barDir:"bar",chartColors:[PC.g],valAxisMinVal:0,valAxisMaxVal:5,showValue:true});
+    s5.addText("Perlu pembinaan",{x:6.9,y:1.3,w:5,h:0.4,fontSize:15,bold:true,color:PC.r}); s5.addChart(pptx.charts.BAR,[{name:"Nilai",labels:lo.map(x=>x.t.nama.split(" ")[0]),values:lo.map(x=>+x.akhir.toFixed(2))}],{x:6.8,y:1.7,w:6,h:5,barDir:"bar",chartColors:[PC.r],valAxisMinVal:0,valAxisMaxVal:5,showValue:true});
+    if(I.indik.length>=2) pptTabel(pptx,"Indikator terkuat dan terlemah","Rata-rata seluruh karyawan",["Peringkat","Indikator","Rata-rata"],[...I.indik.slice(0,4).map((x,i)=>["Kuat "+(i+1),x.j,fx(x.avg)]),...I.indik.slice(-4).reverse().map((x,i)=>["Lemah "+(i+1),x.j,fx(x.avg)])],[1.6,8.7,2],10);
+    pptTabel(pptx,"Nilai akhir per karyawan","Periode "+per,["#","Karyawan","Bagian","Section 1","Section 2","Nilai akhir","Predikat"],I.T.map((x,i)=>[i+1,x.t.nama,bagianNama(x.t.bagian),fx(x.S1),fx(x.S2),fx(x.akhir),predikat(x.akhir).t]),[0.6,3.2,3.2,1.3,1.3,1.4,1.3],11);
+    const tr=[...S.rekap]; if(tr.length>=2){ const s=pptHead(pptx,"Tren nilai rata-rata tim","Per periode"); s.addChart(pptx.charts.LINE,[{name:"Rata-rata",labels:tr.map(r=>bulanPendek(r.id)),values:tr.map(r=>r.avg==null?null:+(+r.avg).toFixed(2))}],{x:0.6,y:1.4,w:12,h:5.3,chartColors:[PC.g],lineSize:3,lineDataSymbolSize:9,valAxisMinVal:1,valAxisMaxVal:5,showValue:true,valGridLine:{color:PC.line,size:0.5}}); }
+  } else {
+    const I=insightDMP(); if(!I) return toast("Data masih dimuat, coba lagi sebentar","err"); const {M}=I, t=M.tot, b=bulanNama(K.kbln); nama=`Insight-DMP-Cilacap-${K.kbln}`;
+    pptJudul(pptx,"Insight DMP Cilacap","Bulan "+b,"Duta Mode Cilacap · dibuat "+tglCetak());
+    pptKartu(pptx,"Ringkasan operasional","Bulan "+b,[["Tingkat kehadiran",t.hadirPct==null?"–":Math.round(t.hadirPct)+"%","g"],["Ketepatan waktu",t.tepatPct==null?"–":Math.round(t.tepatPct)+"%","g"],["Total telat",t.telat,"y"],["Tugas selesai",t.tugasPct==null?"–":Math.round(t.tugasPct)+"%","b"],["Rata-rata KPI",fmtPct(t.kpi),"y"],["Reimburs disetujui",fmtRp(t.reimb),"g"]]);
+    pptBullets(pptx,"Insight utama","Bulan "+b,I.poin);
+    const s4=pptHead(pptx,"Kehadiran","Bulan "+b);
+    s4.addChart(pptx.charts.DOUGHNUT,[{name:"Kehadiran",labels:["Tepat waktu","Telat","Izin / cuti","Tanpa catatan"],values:[t.tepat,t.telat,t.izin,t.tanpa]}],{x:0.5,y:1.4,w:5.6,h:5.3,holeSize:55,chartColors:[PC.g,PC.y,PC.b,PC.r],showLegend:true,legendPos:"b",showValue:true,dataLabelColor:"FFFFFF",dataLabelFontSize:12});
+    s4.addChart(pptx.charts.BAR,[{name:"Hadir",labels:M.perHari.map(x=>x.d.slice(8)),values:M.perHari.map(x=>x.n)}],{x:6.3,y:1.4,w:6.6,h:5.3,barDir:"col",chartColors:[PC.g],showValue:false,valAxisMinVal:0,valGridLine:{color:PC.line,size:0.5},showTitle:true,title:"Karyawan hadir per hari kerja",titleFontSize:12});
+    const tl=[...M.rows].sort((a,b)=>b.telat-a.telat).slice(0,6), kp=M.rows.filter(r=>r.kpi!=null).sort((a,b)=>b.kpi-a.kpi).slice(0,8);
+    const s5=pptHead(pptx,"Telat terbanyak dan capaian KPI","Bulan "+b);
+    s5.addChart(pptx.charts.BAR,[{name:"Telat",labels:tl.map(r=>r.p.nama.split(" ")[0]),values:tl.map(r=>r.telat)}],{x:0.5,y:1.4,w:5.8,h:5.3,barDir:"bar",chartColors:[PC.y],showValue:true,showTitle:true,title:"Jumlah telat",titleFontSize:12});
+    if(kp.length) s5.addChart(pptx.charts.BAR,[{name:"KPI",labels:kp.map(r=>r.p.nama.split(" ")[0]),values:kp.map(r=>Math.round(r.kpi))}],{x:6.6,y:1.4,w:6.3,h:5.3,barDir:"bar",chartColors:[PC.g],showValue:true,showTitle:true,title:"Capaian KPI (%)",titleFontSize:12});
+    const col=lapKolom(M).filter(c=>["Karyawan","Hadir","Telat","Izin/Cuti","Tanpa catatan","Lembur","Tugas selesai","KPI"].includes(c.h));
+    pptTabel(pptx,"Rekap per karyawan","Bulan "+b,col.map(c=>c.h),M.rows.map(r=>col.map(c=>c.f?String(c.f(r)).replace(/<[^>]+>/g,"").replace(/\s{2,}.*/,""):c.v(r))),[3.3,1.1,1.1,1.3,1.6,1.3,1.6,1.0],11);
+    const act=I.poin.filter(p=>p.i==="⚠️"); if(act.length) pptBullets(pptx,"Tindak lanjut yang disarankan","Berdasarkan temuan bulan "+b,act);
+  }
+  await pptx.writeFile({fileName:nama+".pptx"}); toast("File PowerPoint diunduh ✓","ok");
+}
+
+Object.assign(ACT, {
+  "lap-j"(el){ K.lapJ=el.dataset.v; render(false); },
+  "lap-w"(el){ K.lapW=geser(K.lapW,+el.dataset.v); render(false); },
+  async "lap-xlsx"(el){ el.disabled=true; try{ await eksporLapXlsx(); } finally{ el.disabled=false; } },
+  async "lap-pdf"(el){ el.disabled=true; try{ await eksporLapPdf(); } finally{ el.disabled=false; } },
+  "ins-t"(el){ K.insT=el.dataset.v; render(false); },
+  async "ins-pptx"(el){ el.disabled=true; try{ await eksporInsightPptx(); } finally{ el.disabled=false; } }
+});
+
+/* =====================================================================
+   Revisi 7: Jadwal Shift (custom oleh HRD) dan Pelatihan
+   Koleksi baru: jadwal/{bulan__idKaryawan}  latihan/{id}
+   jadwal.h = { "01": "<kodeShift>" | "libur" | "HH:MM-HH:MM", ... }  (kosong = ikut shift bawaan karyawan)
+   ===================================================================== */
+const jdKey = (bln,uid) => bln+"__"+uid;
+const HARI2 = ["Mg","Sn","Sl","Rb","Km","Jm","Sb"];
+const RE_JAM = /^(\d\d:\d\d)-(\d\d:\d\d)$/;
+
+/* nilai sel jadwal sebuah karyawan pada tanggal; memicu pemuatan data bila belum ada */
+function jdCell(uid, tgl){
+  const bln=tgl.slice(0,7), dd=tgl.slice(8,10), Ls=K.c["jadwal|*|"+bln];
+  if(Ls){ const d=Ls.find(x=>x._id===jdKey(bln,uid)); return d?.h?.[dd]||""; }
+  const dc=K.c["jadwal|"+uid+"|"+bln]; if(dc) return dc.d?.h?.[dd]||"";
+  if(S.user){ if(isHRD()) ambil("jadwal",{bln},"jadwal|*|"+bln); else if(uid===uidMe()) ambilDoc("jadwal",jdKey(bln,uid),"jadwal|"+uid+"|"+bln); }
+  return "";
+}
+function jdInfo(v){
+  const L=S.cfg.shifts||[];
+  if(v==="libur") return {kode:"L",nama:"Libur",jam:"",cls:"jdL"};
+  const m=RE_JAM.exec(v||""); if(m) return {kode:"K",nama:"Khusus",jam:m[1]+"–"+m[2],cls:"jdC"};
+  const i=L.findIndex(x=>x.k===v);
+  if(i>=0){ const s=L[i]; return {kode:(s.nama.trim().split(/\s+/).map(w=>w[0]).join("").slice(0,2)||"S").toUpperCase(),nama:s.nama,jam:s.masuk+"–"+s.pulang,cls:"jd"+(i%5)}; }
+  return null;
+}
+const jdJamStr = (uid,tgl) => { const I=jdInfo(jdCell(uid,tgl)); if(I) return I.nama+(I.jam?" · "+I.jam:""); const s=shiftOf(uid); return s.nama+" · "+s.masuk+"–"+s.pulang; };
+async function jdSimpan(uid, bln, patch){
+  const key="jadwal|*|"+bln, L=K.c[key]||(K.c[key]=[]), id=jdKey(bln,uid), d=L.find(x=>x._id===id), h={...(d?.h||{})};
+  Object.entries(patch).forEach(([k,v])=>{ if(v) h[k]=v; else delete h[k]; });
+  const doc={uid,bln,h,ts:Date.now()}; await API.put("jadwal",id,doc,false);
+  if(d) Object.assign(d,doc); else L.push({_id:id,...doc});
+}
+const jdNavB = (bln) => blnNav(bln,"jd-b");
+
+/* ---------- HRD: grid jadwal bulanan ---------- */
+function hJadwal(){
+  const bln=K.jb||(K.jb=thisMonth()), D=ambil("jadwal",{bln},"jadwal|*|"+bln); if(!D) return jdNavB(bln)+loadingCard();
+  const dim=hariDalamBulan(bln), [y,m]=bln.split("-").map(Number), days=[...Array(dim)].map((_,i)=>i+1), dm={}; D.forEach(d=>dm[d._id]=d);
+  const L=S.cfg.shifts||[], t=todayStr();
+  const head=days.map(d=>{ const wd=new Date(y,m-1,d).getDay(); return `<th class="jd-h ${wd===0?"mg":""} ${bln+"-"+pad2(d)===t?"td":""}"><div>${d}</div><small>${HARI2[wd]}</small></th>`; }).join("");
+  const rows=S.pegawai.map(p=>{
+    const h=dm[jdKey(bln,p.id)]?.h||{};
+    return `<tr><th class="jd-n"><b>${esc(p.nama.split(" ").slice(0,2).join(" "))}</b><small>${esc(shiftOf(p.id).nama)}</small></th>${days.map(d=>{ const dd=pad2(d), v=h[dd]||"", I=jdInfo(v);
+      return `<td><button class="jd-c ${I?I.cls:"jdD"}" data-act="jd-sel" data-u="${esc(p.id)}" data-d="${bln}-${dd}" title="${esc(p.nama)} · ${d}: ${esc(I?I.nama+(I.jam?" "+I.jam:""):"ikut shift bawaan")}">${I?I.kode:"·"}</button></td>`; }).join("")}</tr>`; }).join("");
+  const kerja=days.map(d=>{ const dd=pad2(d); return S.pegawai.filter(p=>(dm[jdKey(bln,p.id)]?.h?.[dd]||"")!=="libur").length; });
+  const leg=[...L.map((s,i)=>({cls:"jd"+(i%5),kode:jdInfo(s.k).kode,t:`${s.nama} ${s.masuk}–${s.pulang}`})),{cls:"jdL",kode:"L",t:"Libur"},{cls:"jdC",kode:"K",t:"Jam khusus"},{cls:"jdD",kode:"·",t:"Ikut shift bawaan"}];
+  return `${jdNavB(bln)}
+  <div class="card"><div class="row sp"><div><h2>Jadwal shift · ${bulanNama(bln)}</h2><div class="sub" style="margin:0">Ketuk kotak untuk mengubah satu hari. Gunakan “Isi cepat” untuk banyak karyawan dan tanggal sekaligus.</div></div>
+    <div class="row no-print"><button class="btn primary sm" data-act="jd-cepat">⚡ Isi cepat</button><button class="btn sm" data-act="jd-csv">⬇ Excel (CSV)</button><button class="btn sm" data-act="cetak">🖨 Cetak</button><button class="btn sm danger" data-act="jd-kosong">Kosongkan bulan</button></div></div>
+    <div class="jd-leg">${leg.map(l=>`<span><i class="jd-c ${l.cls}" style="pointer-events:none">${l.kode}</i> ${esc(l.t)}</span>`).join("")}</div>
+    <div class="tw jd-w"><table class="jd"><thead><tr><th class="jd-n">Karyawan</th>${head}</tr></thead><tbody>${rows||`<tr><td class="empty">Belum ada karyawan.</td></tr>`}</tbody>
+    <tfoot><tr><th class="jd-n"><small>Bertugas</small></th>${kerja.map(n=>`<td class="jd-f">${n}</td>`).join("")}</tr></tfoot></table></div>
+    <div class="small muted" style="margin-top:8px">Hari tanpa isian mengikuti shift bawaan karyawan (Pengaturan → Shift) dan hari Minggu dianggap libur di laporan. Jadwal yang diisi di sini selalu didahulukan, termasuk untuk perhitungan telat dan lembur.</div></div>`;
+}
+function opsiShift(sel, kosongLabel){
+  const L=S.cfg.shifts||[];
+  return `<option value="" ${sel===""?"selected":""}>${kosongLabel}</option>${L.map(s=>`<option value="${esc(s.k)}" ${sel===s.k?"selected":""}>${esc(s.nama)} (${s.masuk}–${s.pulang})</option>`).join("")}<option value="libur" ${sel==="libur"?"selected":""}>Libur</option><option value="khusus" ${sel==="khusus"?"selected":""}>Jam khusus…</option>`;
+}
+function modalJd(uid, tgl){
+  const p=prP(uid), cur=jdCell(uid,tgl), kh=RE_JAM.exec(cur), pilih=kh?"khusus":cur;
+  openModal(`<div class="md-h"><div><h2>${esc(p.nama)}</h2><div class="muted small">${fmtTglPanjang(tgl)}</div></div><button class="x" data-act="close">×</button></div>
+    <label class="f" style="margin-top:0">Shift pada hari ini</label><select id="jds">${opsiShift(pilih,"Ikut shift bawaan ("+esc(shiftOf(uid).nama)+")")}</select>
+    <div id="jdk" class="row" style="flex-wrap:nowrap;margin-top:8px;${pilih==="khusus"?"":"display:none"}"><div style="flex:1"><label class="f" style="margin-top:0">Masuk</label><input type="time" id="jdk1" value="${kh?kh[1]:"08:00"}"></div><div style="flex:1"><label class="f" style="margin-top:0">Pulang</label><input type="time" id="jdk2" value="${kh?kh[2]:"17:00"}"></div></div>
+    <div class="row sp" style="margin-top:18px"><button class="btn" data-act="close">Batal</button><button class="btn primary" data-act="jd-simpan" data-u="${esc(uid)}" data-d="${tgl}">Simpan</button></div>`,"sm");
+  $("#jds").addEventListener("change",e=>{ $("#jdk").style.display=e.target.value==="khusus"?"":"none"; });
+}
+function bacaNilaiJd(selId, k1, k2){
+  let v=$(selId).value; if(v==="khusus"){ const a=$(k1).value, b=$(k2).value; if(!a||!b) throw new Error("Isi jam masuk dan pulang"); if(b<=a) throw new Error("Jam pulang harus setelah jam masuk"); v=a+"-"+b; } return v;
+}
+function modalJdCepat(){
+  const bln=K.jb||thisMonth(), dim=hariDalamBulan(bln);
+  openModal(`<div class="md-h"><h2>Isi jadwal cepat</h2><button class="x" data-act="close">×</button></div>
+    <div class="small muted">Berlaku pada bulan ${bulanNama(bln)}. Pilih karyawan, shift, rentang tanggal, dan hari yang ingin diisi.</div>
+    <label class="f">Karyawan <button type="button" class="btn sm" data-act="jd-semua" data-v="1" style="margin-left:6px">Semua</button><button type="button" class="btn sm" data-act="jd-semua" data-v="0">Kosongkan</button></label>
+    <div class="pick">${S.pegawai.map(p=>`<label class="sw"><input type="checkbox" class="jdp" value="${esc(p.id)}"> ${esc(p.nama)} <span class="muted small">· ${esc(p.jabatan||bagianNama(p.bagian,""))}</span></label>`).join("")}</div>
+    <label class="f">Shift</label><select id="jcs">${opsiShift("libur","Ikut shift bawaan (hapus isian)")}</select>
+    <div id="jck" class="row" style="flex-wrap:nowrap;margin-top:8px;display:none"><div style="flex:1"><input type="time" id="jck1" value="08:00"></div><div style="flex:1"><input type="time" id="jck2" value="17:00"></div></div>
+    <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label class="f">Dari tanggal</label><input type="number" id="jcd1" min="1" max="${dim}" value="1"></div><div style="flex:1"><label class="f">Sampai tanggal</label><input type="number" id="jcd2" min="1" max="${dim}" value="${dim}"></div></div>
+    <label class="f">Hanya pada hari</label><div class="row" style="gap:6px">${[1,2,3,4,5,6,0].map(w=>`<label class="chip n" style="cursor:pointer"><input type="checkbox" class="jdw" value="${w}" checked style="margin-right:4px">${HARI2[w]}</label>`).join("")}</div>
+    <div class="row sp" style="margin-top:18px"><button class="btn" data-act="close">Batal</button><button class="btn primary" data-act="jd-cepat-simpan">Terapkan</button></div>`);
+  $("#jcs").addEventListener("change",e=>{ $("#jck").style.display=e.target.value==="khusus"?"":"none"; });
+}
+
+/* ---------- Karyawan: halaman jadwal saya ---------- */
+function vJadwal(){
+  const uid=uidMe(), bln=K.jb||(K.jb=thisMonth()), d=ambilDoc("jadwal",jdKey(bln,uid),"jadwal|"+uid+"|"+bln);
+  if(d===undefined) return shell(jdNavB(bln)+loadingCard(),{narrow:true});
+  const [y,m]=bln.split("-").map(Number), dim=hariDalamBulan(bln), off=(new Date(y,m-1,1).getDay()+6)%7, t=todayStr(), dflt=shiftOf(uid), cnt={}, h=d?.h||{};
+  const cells=[...Array(off)].map(()=>`<div class="jcd x"></div>`);
+  for(let i=1;i<=dim;i++){ const dd=pad2(i), tg=bln+"-"+dd, v=h[dd]||"", I=jdInfo(v), wd=new Date(y,m-1,i).getDay(), sun=!v&&wd===0;
+    const nm=I?I.nama:(sun?"Libur":dflt.nama); cnt[nm]=(cnt[nm]||0)+1;
+    cells.push(`<div class="jcd ${I?I.cls:(sun?"jdL":"jdD")} ${tg===t?"now":""}"><b>${i}</b><span>${esc(nm)}</span></div>`); }
+  const info=(tg,lb)=>{ const v=jdCell(uid,tg), I=jdInfo(v), sun=!v&&new Date(tg+"T00:00:00").getDay()===0; return `<div class="card kpi ${I?.cls==="jdL"||sun?"re":"gr"}" style="flex:1;min-width:140px"><div class="lb">${lb}</div><div class="v" style="font-size:19px">${sun?"Libur":esc(I?I.nama:dflt.nama)}</div><div class="s">${sun?"Hari Minggu":esc(I?(I.jam||"Tidak masuk"):dflt.masuk+"–"+dflt.pulang)}</div></div>`; };
+  return shell(`${jdNavB(bln)}
+  <div class="row" style="gap:10px;margin-bottom:12px">${info(t,"Hari ini")}${info(geser(t,1),"Besok")}</div>
+  <div class="card"><h2>Jadwal shift saya · ${bulanNama(bln)}</h2><div class="sub">Diatur oleh HRD. Hubungi HRD bila ingin tukar shift.</div>
+    <div class="jcal">${["Sen","Sel","Rab","Kam","Jum","Sab","Min"].map(x=>`<div class="jh">${x}</div>`).join("")}${cells.join("")}</div>
+    <div class="row" style="gap:6px;margin-top:12px">${Object.entries(cnt).map(([k,n])=>`<span class="chip n">${esc(k)}: ${n} hari</span>`).join("")}</div>
+    ${d?"":`<div class="small muted" style="margin-top:10px">Belum ada jadwal khusus bulan ini, jadi mengikuti shift bawaan Anda.</div>`}</div>`,{narrow:true});
+}
+
+/* =====================================================================
+   PELATIHAN
+   ===================================================================== */
+const statLatihan = x => { const t=todayStr(); return x.tgl>t?["Akan datang","b"]:x.tgl===t?["Hari ini","y"]:["Selesai","g"]; };
+function hLatihan(){
+  const L=ambil("latihan",{},"latihan|all"); if(!L) return loadingCard();
+  const t=todayStr(), urut=[...L].sort((a,b)=>b.tgl.localeCompare(a.tgl)), rek=L.filter(x=>x.tgl<=t&&x.hadirOk), rata=rek.length?avg(rek.map(x=>(x.peserta||[]).length?(x.hadir||[]).length/x.peserta.length*100:0)):null;
+  const kk=(c,l,v,s)=>`<div class="card kpi ${c}"><div class="lb">${l}</div><div class="v" style="font-size:24px">${v}</div><div class="s">${s}</div></div>`;
+  const per=S.pegawai.map(p=>{ const ikut=L.filter(x=>(x.peserta||[]).includes(p.id)&&x.tgl<=t), hd=ikut.filter(x=>x.hadirOk&&(x.hadir||[]).includes(p.id)).length; return {p,n:ikut.length,hd}; }).filter(r=>r.n);
+  return `<div class="grid g3 stag">${kk("bl","Akan datang",L.filter(x=>x.tgl>=t).length,"sesi terjadwal")}${kk("gr","Sudah selesai",L.filter(x=>x.tgl<t).length,"sesi")}${kk("ye","Rata-rata kehadiran",rata==null?"–":Math.round(rata)+"%","dari sesi yang sudah direkap")}</div>
+  <div class="card" style="margin-top:14px"><div class="row sp"><div><h2>Pelatihan</h2><div class="sub" style="margin:0">Jadwalkan pelatihan, pilih peserta, lalu rekap kehadiran setelah acara.</div></div><div class="row no-print"><button class="btn sm" data-act="lt-csv">⬇ Excel (CSV)</button><button class="btn primary sm" data-act="lt-baru">＋ Pelatihan</button></div></div>
+  <div class="tw" style="margin-top:12px"><table class="t"><thead><tr><th>Pelatihan</th><th>Tanggal</th><th>Tempat</th><th class="num">Peserta</th><th>Kehadiran</th><th>Status</th><th></th></tr></thead><tbody>
+  ${urut.map(x=>{ const [sl,sc]=statLatihan(x), n=(x.peserta||[]).length, h=(x.hadir||[]).length; return `<tr><td><b>${esc(x.judul)}</b><div class="small muted">${esc(x.pemateri||"")}</div></td><td data-sort="${x.tgl}">${fmtTgl(x.tgl)}<div class="small muted">${esc(x.jam||"")}</div></td><td class="small">${esc(x.tempat||"–")}</td><td class="num">${n}</td>
+    <td>${x.hadirOk?`<span class="chip ${n&&h/n>=.8?"g":"y"}">${h}/${n}</span>`:x.tgl<=t?`<button class="btn sm" data-act="lt-hadir" data-id="${esc(x._id)}">Rekap hadir</button>`:`<span class="muted small">–</span>`}</td><td><span class="chip ${sc}">${sl}</span></td>
+    <td class="right no-print" style="white-space:nowrap">${x.hadirOk?`<button class="btn sm" data-act="lt-hadir" data-id="${esc(x._id)}" title="Ubah kehadiran">✅</button> `:""}<button class="btn sm" data-act="lt-edit" data-id="${esc(x._id)}" title="Edit">✏️</button> <button class="btn sm danger" data-act="lt-hapus" data-id="${esc(x._id)}" title="Hapus">🗑</button></td></tr>`; }).join("")||`<tr><td colspan="7" class="empty">Belum ada pelatihan. Ketuk “＋ Pelatihan”.</td></tr>`}</tbody></table></div></div>
+  ${per.length?`<div class="card"><h2>Riwayat per karyawan</h2><div class="sub">Pelatihan yang sudah berlangsung.</div>${kpiBars(per.sort((a,b)=>b.n-a.n).slice(0,10).map(r=>({label:r.p.nama.split(" ")[0]+` (${r.hd}/${r.n})`,p:r.n?r.hd/r.n*100:0})))}</div>`:""}`;
+}
+function modalLatihan(id){
+  const x=id?(K.c["latihan|all"]||[]).find(a=>a._id===id):null, ps=new Set(x?.peserta||[]), jm=(x?.jam||"").split("–");
+  openModal(`<div class="md-h"><h2>${x?"Ubah":"Tambah"} pelatihan</h2><button class="x" data-act="close">×</button></div>
+  <form data-form="latihan" data-id="${esc(id||"")}">
+    <label class="f" style="margin-top:0">Judul pelatihan</label><input type="text" id="ltj" maxlength="100" value="${esc(x?.judul||"")}" required placeholder="mis. Pelayanan pelanggan">
+    <div class="row" style="flex-wrap:nowrap"><div style="flex:2"><label class="f">Tanggal</label><input type="date" id="ltt" value="${esc(x?.tgl||todayStr())}" required></div><div style="flex:1"><label class="f">Mulai</label><input type="time" id="ltm1" value="${esc(jm[0]||"")}"></div><div style="flex:1"><label class="f">Selesai</label><input type="time" id="ltm2" value="${esc(jm[1]||"")}"></div></div>
+    <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label class="f">Tempat</label><input type="text" id="ltp" maxlength="80" value="${esc(x?.tempat||"")}" placeholder="Aula DM Cilacap"></div><div style="flex:1"><label class="f">Pemateri</label><input type="text" id="ltn" maxlength="80" value="${esc(x?.pemateri||"")}"></div></div>
+    <label class="f">Keterangan (opsional)</label><textarea id="ltk" maxlength="500" placeholder="Yang perlu dibawa atau disiapkan peserta">${esc(x?.ket||"")}</textarea>
+    <label class="f">Tautan materi (Google Drive, opsional)</label><input type="url" id="ltu" maxlength="300" value="${esc(x?.materi||"")}" placeholder="https://drive.google.com/…">
+    <label class="f">Peserta <button type="button" class="btn sm" data-act="lt-semua" data-v="1" style="margin-left:6px">Semua</button><button type="button" class="btn sm" data-act="lt-semua" data-v="0">Kosongkan</button></label>
+    <div class="pick">${S.pegawai.map(p=>`<label class="sw"><input type="checkbox" class="ltp" value="${esc(p.id)}" ${ps.has(p.id)?"checked":""}> ${esc(p.nama)} <span class="muted small">· ${esc(p.jabatan||bagianNama(p.bagian,""))}</span></label>`).join("")}</div>
+    <div class="row sp" style="margin-top:18px"><button type="button" class="btn" data-act="close">Batal</button><button class="btn primary">Simpan</button></div>
+  </form>`);
+}
+function modalHadirLt(id){
+  const x=(K.c["latihan|all"]||[]).find(a=>a._id===id); if(!x) return; const hd=new Set(x.hadir||[]);
+  openModal(`<div class="md-h"><div><h2>Kehadiran</h2><div class="muted small">${esc(x.judul)} · ${fmtTgl(x.tgl)}</div></div><button class="x" data-act="close">×</button></div>
+  ${(x.peserta||[]).length?`<div class="row" style="margin-bottom:6px"><button class="btn sm" data-act="lth-semua" data-v="1">Semua hadir</button><button class="btn sm" data-act="lth-semua" data-v="0">Kosongkan</button></div><div class="pick">${x.peserta.map(u=>`<label class="sw"><input type="checkbox" class="lth" value="${esc(u)}" ${hd.has(u)?"checked":""}> ${esc(nmP(u))}</label>`).join("")}</div>`:`<div class="empty">Belum ada peserta terdaftar.</div>`}
+  <div class="row sp" style="margin-top:18px"><button class="btn" data-act="close">Batal</button><button class="btn primary" data-act="lt-hadir-simpan" data-id="${esc(id)}">Simpan</button></div>`,"sm");
+}
+function vLatihan(){
+  const uid=uidMe(), L=ambil("latihan",{},"latihan|all"); if(!L) return shell(loadingCard(),{narrow:true});
+  const t=todayStr(), mine=L.filter(x=>(x.peserta||[]).includes(uid)), akan=mine.filter(x=>x.tgl>=t).sort((a,b)=>a.tgl.localeCompare(b.tgl)), lalu=mine.filter(x=>x.tgl<t).sort((a,b)=>b.tgl.localeCompare(a.tgl));
+  const hadir=lalu.filter(x=>x.hadirOk&&(x.hadir||[]).includes(uid)).length;
+  const kartu=x=>{ const [sl,sc]=statLatihan(x), dt=new Date(x.tgl+"T00:00:00"); return `<div class="izrow"><div class="row" style="flex-wrap:nowrap;gap:12px"><div class="dbx"><b>${dt.getDate()}</b><small>${dt.toLocaleDateString("id-ID",{month:"short"})}</small></div><div style="flex:1;min-width:0"><div class="row sp" style="flex-wrap:nowrap"><b>${esc(x.judul)}</b><span class="chip ${sc}">${sl}</span></div>
+    <div class="small muted">${esc([x.jam,x.tempat].filter(Boolean).join(" · "))}${x.pemateri?` · ${esc(x.pemateri)}`:""}</div>${x.ket?`<div class="small" style="margin-top:4px">${esc(x.ket)}</div>`:""}
+    ${x.materi&&/^https?:\/\//i.test(x.materi)?`<a class="btn sm" style="margin-top:8px" href="${esc(x.materi)}" target="_blank" rel="noopener">📎 Buka materi</a>`:""}
+    ${x.tgl<t?`<div style="margin-top:6px">${x.hadirOk?((x.hadir||[]).includes(uid)?`<span class="chip g">Hadir ✓</span>`:`<span class="chip r">Tidak hadir</span>`):`<span class="chip n">Menunggu rekap HRD</span>`}</div>`:""}</div></div></div>`; };
+  return shell(`<div class="card"><div class="row sp"><div><h2>Pelatihan saya</h2><div class="sub" style="margin:0">Pelatihan yang diikuti dan jadwal berikutnya.</div></div>${lalu.length?`<div class="big-n"><span>${hadir}</span><small> / ${lalu.length} hadir</small></div>`:""}</div></div>
+  <div class="card"><h2>Akan datang</h2>${akan.length?`<div class="sp14" style="margin-top:8px">${akan.map(kartu).join("")}</div>`:`<div class="empty">Belum ada jadwal pelatihan untuk Anda.</div>`}</div>
+  ${lalu.length?`<div class="card"><h2>Riwayat</h2><div class="sp14" style="margin-top:8px">${lalu.map(kartu).join("")}</div></div>`:""}`,{narrow:true});
+}
+
+/* =====================================================================
+   AKSI
+   ===================================================================== */
+Object.assign(ACT, {
+  "jd-b"(el){ K.jb=geserBulan(K.jb||thisMonth(),+el.dataset.v); render(false); },
+  "jd-sel"(el){ modalJd(el.dataset.u, el.dataset.d); },
+  async "jd-simpan"(el){
+    try{ const v=bacaNilaiJd("#jds","#jdk1","#jdk2"), tg=el.dataset.d; await jdSimpan(el.dataset.u, tg.slice(0,7), {[tg.slice(8,10)]:v}); closeModal(); render(false); toast("Jadwal tersimpan ✓","ok"); }
+    catch(e){ toast(e.message||"Gagal menyimpan","err"); }
+  },
+  "jd-cepat"(){ modalJdCepat(); },
+  "jd-semua"(el){ $$(".jdp").forEach(c=>c.checked=el.dataset.v==="1"); },
+  async "jd-cepat-simpan"(){
+    try{
+      const bln=K.jb||thisMonth(), dim=hariDalamBulan(bln), us=$$(".jdp").filter(c=>c.checked).map(c=>c.value); if(!us.length) return toast("Pilih minimal satu karyawan","err");
+      const v=bacaNilaiJd("#jcs","#jck1","#jck2"), a=Math.max(1,Math.min(dim,+$("#jcd1").value||1)), b=Math.max(a,Math.min(dim,+$("#jcd2").value||dim)), ws=$$(".jdw").filter(c=>c.checked).map(c=>+c.value), [y,m]=bln.split("-").map(Number);
+      if(!ws.length) return toast("Pilih minimal satu hari dalam seminggu","err");
+      const patch={}; for(let d=a; d<=b; d++){ if(ws.includes(new Date(y,m-1,d).getDay())) patch[pad2(d)]=v; }
+      if(!Object.keys(patch).length) return toast("Tidak ada tanggal yang cocok","err");
+      for(const u of us) await jdSimpan(u,bln,patch);
+      closeModal(); render(false); toast(`Jadwal diterapkan ke ${us.length} karyawan ✓`,"ok");
+    }catch(e){ toast(e.message||"Gagal menyimpan","err"); }
+  },
+  async "jd-kosong"(){
+    const bln=K.jb||thisMonth(); if(!confirm("Kosongkan seluruh jadwal "+bulanNama(bln)+"? Semua karyawan kembali ke shift bawaan.")) return;
+    for(const d of [...(K.c["jadwal|*|"+bln]||[])]) await API.del("jadwal",d._id); K.c["jadwal|*|"+bln]=[]; render(false); toast("Jadwal bulan ini dikosongkan","ok");
+  },
+  "jd-csv"(){
+    const bln=K.jb||thisMonth(), D=K.c["jadwal|*|"+bln]||[], dim=hariDalamBulan(bln), dm={}; D.forEach(d=>dm[d._id]=d);
+    const lb=v=>{ const I=jdInfo(v); return I?(v==="libur"?"Libur":RE_JAM.test(v)?v:I.nama):""; };
+    download(`jadwal-shift-${bln}.csv`, toCSV([["Karyawan",...[...Array(dim)].map((_,i)=>String(i+1))],...S.pegawai.map(p=>[p.nama,...[...Array(dim)].map((_,i)=>lb(dm[jdKey(bln,p.id)]?.h?.[pad2(i+1)]||""))])]));
+  },
+  "cetak"(){ window.print(); },
+  "lt-baru"(){ modalLatihan(""); }, "lt-edit"(el){ modalLatihan(el.dataset.id); }, "lt-hadir"(el){ modalHadirLt(el.dataset.id); },
+  "lt-semua"(el){ $$(".ltp").forEach(c=>c.checked=el.dataset.v==="1"); },
+  "lth-semua"(el){ $$(".lth").forEach(c=>c.checked=el.dataset.v==="1"); },
+  async "lt-hadir-simpan"(el){
+    const id=el.dataset.id, x=(K.c["latihan|all"]||[]).find(a=>a._id===id); if(!x) return;
+    const hadir=$$(".lth").filter(c=>c.checked).map(c=>c.value); await API.put("latihan",id,{hadir,hadirOk:true},true); Object.assign(x,{hadir,hadirOk:true}); closeModal(); render(false); toast("Kehadiran tersimpan ✓","ok");
+  },
+  async "lt-hapus"(el){ if(!confirm("Hapus pelatihan ini?")) return; await API.del("latihan",el.dataset.id); K.c["latihan|all"]=(K.c["latihan|all"]||[]).filter(x=>x._id!==el.dataset.id); render(false); toast("Pelatihan dihapus","ok"); },
+  "lt-csv"(){
+    const L=K.c["latihan|all"]||[];
+    download("pelatihan.csv", toCSV([["Judul","Tanggal","Jam","Tempat","Pemateri","Jumlah peserta","Hadir","Daftar peserta","Daftar hadir"],...[...L].sort((a,b)=>a.tgl.localeCompare(b.tgl)).map(x=>[x.judul,x.tgl,x.jam||"",x.tempat||"",x.pemateri||"",(x.peserta||[]).length,x.hadirOk?(x.hadir||[]).length:"",(x.peserta||[]).map(nmP).join(", "),x.hadirOk?(x.hadir||[]).map(nmP).join(", "):""])]));
+  }
+});
+document.addEventListener("submit", async e=>{
+  if(e.target.dataset.form!=="latihan") return; e.preventDefault();
+  try{
+    const id=e.target.dataset.id||("l"+Date.now().toString(36)+Math.random().toString(36).slice(2,4)), old=(K.c["latihan|all"]||[]).find(a=>a._id===id);
+    const m1=$("#ltm1").value, m2=$("#ltm2").value, materi=$("#ltu").value.trim(), peserta=$$(".ltp").filter(c=>c.checked).map(c=>c.value);
+    if(materi && !/^https?:\/\//i.test(materi)) return toast("Tautan materi harus diawali https://","err");
+    if(m1&&m2&&m2<=m1) return toast("Jam selesai harus setelah jam mulai","err");
+    const doc={judul:$("#ltj").value.trim(),tgl:$("#ltt").value,jam:m1?(m2?m1+"–"+m2:m1):"",tempat:$("#ltp").value.trim(),pemateri:$("#ltn").value.trim(),ket:$("#ltk").value.trim(),materi,peserta,hadir:(old?.hadir||[]).filter(u=>peserta.includes(u)),hadirOk:!!old?.hadirOk,ts:Date.now()};
+    if(!doc.judul||!doc.tgl) return toast("Judul dan tanggal wajib diisi","err");
+    await API.put("latihan",id,doc,false); const L=K.c["latihan|all"]||(K.c["latihan|all"]=[]), ix=L.findIndex(a=>a._id===id); if(ix>=0) L[ix]={_id:id,...doc}; else L.push({_id:id,...doc});
+    closeModal(); render(false); toast("Pelatihan tersimpan ✓","ok");
+  }catch(err){ console.error(err); toast(err.message||"Gagal menyimpan","err"); }
+});
 
 window.__app = {S, K, analisa, FORMS, predikat, stAbsen, kpiTotal, sanitizeHtml, flushJurnal, infoBaru};   // untuk pengujian
 boot();
