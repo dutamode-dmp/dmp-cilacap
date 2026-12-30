@@ -577,7 +577,7 @@ const FIREBASE_CONFIG = {
 };
 const HRD_EMAIL = "hrd@kpi-dm-cilacap.app";   // harus sama dengan yang ada di firestore.rules
 const HRD_USERNAME = "hrd";                    // yang diketik HRD di kolom Username
-const BUILD = {id:"v10-P3.2", ts:"2026-12-30 17:52 WIB"};
+const BUILD = {id:"v10-P3.3", ts:"2026-12-30 18:01 WIB"};
 const RULES_VER = "R10-P5";
 const APP_TITLE = "DMP Cilacap";
 const APP_SUB = "Duta Mode People Cilacap";
@@ -4638,11 +4638,12 @@ function kkRows(){
   });
 }
 function kkPeerCard(){
-  const L=S.pegawai.filter(x=>kkPeerIds(x).length);
-  return `<div class="card"><div class="row sp"><h2>Penilai Peer (penunjukan khusus)</h2><div class="row" style="gap:6px"><button class="btn sm" data-act="kk-peer-tgt">Pilih penilai untuk 1 orang</button><button class="btn primary sm" data-act="kk-peer-edit" data-id="">＋ Tunjuk penilai</button></div></div>
-    <div class="small muted" style="margin:4px 0 8px">Tunjuk satu staf untuk menilai beberapa rekannya (Section 1 + Section 2, bobot 70/30, dirata-rata bersama penilai lain). Hanya HRD yang melihat hasilnya.</div>
-    ${L.length?L.map(x=>`<div class="row sp" style="padding:8px 0;border-top:1px solid var(--line)"><div style="min-width:0"><b>${esc(x.nama)}</b> <span class="small muted">menilai ${kkPeerIds(x).length} orang</span><div class="small muted" style="white-space:normal">${kkPeerIds(x).map(i=>esc(nmP(i))).join(", ")}</div></div>
-      <div class="row" style="gap:6px"><button class="btn sm" data-act="kk-peer-edit" data-id="${esc(x.id)}">Ubah</button><button class="btn sm" data-act="kk-peer-hapus" data-id="${esc(x.id)}">Cabut</button></div></div>`).join(""):`<div class="small muted">Belum ada penilai peer yang ditunjuk.</div>`}</div>`;
+  const M=new Map(); S.pegawai.forEach(r=>kkPeerIds(r).forEach(t=>{ (M.get(t)||M.set(t,[]).get(t)).push(r); }));
+  const L=[...M.entries()].map(([t,rs])=>({t:S.pegawai.find(x=>x.id===t),rs})).filter(x=>x.t).sort((a,b)=>String(a.t.nama).localeCompare(String(b.t.nama)));
+  return `<div class="card"><div class="row sp"><h2>Penilai Peer (penunjukan khusus)</h2><button class="btn primary sm" data-act="kk-peer-tgt" data-id="">＋ Tunjuk penilai</button></div>
+    <div class="small muted" style="margin:4px 0 8px">Pilih orang yang dinilai, lalu pilih rekan yang menilainya (satu tim maupun luar tim). Penilaian: Section 1 + Section 2, bobot 70/30, dirata-rata bersama penilai lain. Hanya HRD yang melihat hasilnya.</div>
+    ${L.length?L.map(x=>`<div class="row sp" style="padding:8px 0;border-top:1px solid var(--line)"><div style="min-width:0"><b>${esc(x.t.nama)}</b> <span class="small muted">dinilai ${x.rs.length} rekan</span><div class="small muted" style="white-space:normal">${x.rs.map(r=>esc(r.nama)).join(", ")}</div></div>
+      <div class="row" style="gap:6px"><button class="btn sm" data-act="kk-peer-tgt" data-id="${esc(x.t.id)}">Ubah</button><button class="btn sm" data-act="kk-peer-hapus" data-id="${esc(x.t.id)}">Cabut</button></div></div>`).join(""):`<div class="small muted">Belum ada penunjukan penilai peer.</div>`}</div>`;
 }
 function kkPeerModal(id){
   const r=S.pegawai.find(x=>x.id===id), sel=new Set(kkPeerIds(r)); K.kkPeer={id:id||"",sel};
@@ -4655,13 +4656,14 @@ function kkPeerModal(id){
     <div class="row" style="margin-top:12px"><button class="btn" data-act="close">Batal</button><button class="btn primary" data-act="kk-peer-simpan">Simpan</button></div>`);
   kkPeerN();
 }
-function kkTgtModal(){
+function kkTgtModal(id){
   const L=S.pegawai.filter(x=>x.dinilai!==false&&FORMS[x.bagian]).sort((a,b)=>String(a.nama).localeCompare(String(b.nama)));
   K.kkTgt={t:"",sel:new Set()};
-  openModal(`<h2>Pilih penilai untuk satu orang</h2><div class="small muted">Pilih orang yang dinilai, lalu centang rekan yang menjadi penilainya (satu tim maupun luar tim).</div>
-    <label class="f">Orang yang dinilai</label><select id="ktT"><option value="">— pilih —</option>${L.map(x=>`<option value="${esc(x.id)}">${esc(x.nama)} · ${esc(pimKonter(x))}</option>`).join("")}</select>
-    <div id="ktB" class="small muted" style="margin-top:10px">Pilih orangnya dulu.</div>
+  openModal(`<h2>${id?"Ubah":"Tunjuk"} penilai peer</h2><div class="small muted">Pilih orang yang dinilai, lalu centang rekan yang menilainya (satu tim maupun luar tim).</div>
+    <label class="f">Yang dinilai</label><select id="ktT" ${id?"disabled":""}><option value="">— pilih —</option>${L.map(x=>`<option value="${esc(x.id)}" ${x.id===id?"selected":""}>${esc(x.nama)} · ${esc(pimKonter(x))}</option>`).join("")}</select>
+    <label class="f">Rekan yang menilai</label><div id="ktB" class="small muted">Pilih orangnya dulu.</div>
     <div class="row" style="margin-top:12px"><button class="btn" data-act="close">Batal</button><button class="btn primary" data-act="kk-tgt-simpan">Simpan</button></div>`);
+  if(id){ K.kkTgt.t=id; kkTgtIsi(); }
 }
 function kkTgtIsi(){
   const T=K.kkTgt, t=S.pegawai.find(x=>x.id===T.t), b=$("#ktB"); if(!b) return; if(!t){ b.innerHTML="Pilih orangnya dulu."; return; }
@@ -4696,7 +4698,7 @@ async function kkEkspor(){
 function vNilaiKK(){ return wrapV(isHRD()?kkHRD():kkLayar(), {narrow:!isHRD()}); }
 
 Object.assign(ACT,{
-  "kk-peer-tgt"(){ kkTgtModal(); },
+  "kk-peer-tgt"(el){ kkTgtModal(el.dataset.id||""); },
   async "kk-tgt-simpan"(el){ const T=K.kkTgt; if(!T?.t) return toast("Pilih orang yang dinilai dulu","err");
     const sel=new Set([...document.querySelectorAll("#ktL input:checked")].map(i=>i.dataset.kt)); if(!sel.size) return toast("Pilih minimal satu penilai","err");
     const ubah=S.pegawai.filter(x=>x.id!==T.t && (sel.has(x.id)!==kkPeerIds(x).includes(T.t)));
@@ -4707,8 +4709,8 @@ Object.assign(ACT,{
   async "kk-peer-simpan"(el){ const P=K.kkPeer; const id=P.id||$("#kpR").value; if(!id) return toast("Pilih penilainya dulu","err");
     const ids=[...P.sel].filter(x=>x!==id); if(!ids.length) return toast("Pilih minimal satu rekan","err"); if(ids.length>40) return toast("Maksimal 40 rekan per penilai","err");
     el.disabled=true; try{ await API.savePegawai({id,menilaiPeer:ids},null); S.pegawai=await API.listPegawai(); closeModal(); render(false); toast("Penunjukan tersimpan ✓","ok"); }catch(e){ console.error(e); toast("Gagal menyimpan: "+(e.code||e.message),"err"); el.disabled=false; } },
-  async "kk-peer-hapus"(el){ if(!confirm("Cabut penunjukan ini? Nilai yang sudah masuk tetap tersimpan.")) return;
-    try{ await API.savePegawai({id:el.dataset.id,menilaiPeer:[]},null); S.pegawai=await API.listPegawai(); render(false); toast("Penunjukan dicabut","ok"); }catch(e){ console.error(e); toast("Gagal: "+(e.code||e.message),"err"); } },
+  async "kk-peer-hapus"(el){ const t=el.dataset.id; if(!confirm("Cabut semua penilai peer untuk "+nmP(t)+"? Nilai yang sudah masuk tetap tersimpan.")) return;
+    try{ for(const x of S.pegawai.filter(x=>kkPeerIds(x).includes(t))) await API.savePegawai({id:x.id,menilaiPeer:kkPeerIds(x).filter(i=>i!==t)},null); S.pegawai=await API.listPegawai(); render(false); toast("Penunjukan dicabut","ok"); }catch(e){ console.error(e); toast("Gagal: "+(e.code||e.message),"err"); } },
   "kk-buka"(el){ K.kkSel=el.dataset.id; K.kk=null; render(false); window.scrollTo(0,0); },
   "kk-kembali"(){ if(K.kk?.dirty && !confirm("Ada perubahan yang belum disimpan. Tetap kembali?")) return; K.kkSel=null; K.kk=null; render(false); },
   "kk-pick"(el){ const P=K.kk; if(!P) return; const k=el.dataset.k, i=+el.dataset.i, v=+el.dataset.v; P[k][i]=v; P.dirty=true;
