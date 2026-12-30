@@ -577,7 +577,7 @@ const FIREBASE_CONFIG = {
 };
 const HRD_EMAIL = "hrd@kpi-dm-cilacap.app";   // harus sama dengan yang ada di firestore.rules
 const HRD_USERNAME = "hrd";                    // yang diketik HRD di kolom Username
-const BUILD = {id:"v10-P3.1", ts:"2026-12-30 17:46 WIB"};
+const BUILD = {id:"v10-P3.2", ts:"2026-12-30 17:52 WIB"};
 const RULES_VER = "R10-P5";
 const APP_TITLE = "DMP Cilacap";
 const APP_SUB = "Duta Mode People Cilacap";
@@ -4639,7 +4639,7 @@ function kkRows(){
 }
 function kkPeerCard(){
   const L=S.pegawai.filter(x=>kkPeerIds(x).length);
-  return `<div class="card"><div class="row sp"><h2>Penilai Peer (penunjukan khusus)</h2><button class="btn primary sm" data-act="kk-peer-edit" data-id="">＋ Tunjuk penilai</button></div>
+  return `<div class="card"><div class="row sp"><h2>Penilai Peer (penunjukan khusus)</h2><div class="row" style="gap:6px"><button class="btn sm" data-act="kk-peer-tgt">Pilih penilai untuk 1 orang</button><button class="btn primary sm" data-act="kk-peer-edit" data-id="">＋ Tunjuk penilai</button></div></div>
     <div class="small muted" style="margin:4px 0 8px">Tunjuk satu staf untuk menilai beberapa rekannya (Section 1 + Section 2, bobot 70/30, dirata-rata bersama penilai lain). Hanya HRD yang melihat hasilnya.</div>
     ${L.length?L.map(x=>`<div class="row sp" style="padding:8px 0;border-top:1px solid var(--line)"><div style="min-width:0"><b>${esc(x.nama)}</b> <span class="small muted">menilai ${kkPeerIds(x).length} orang</span><div class="small muted" style="white-space:normal">${kkPeerIds(x).map(i=>esc(nmP(i))).join(", ")}</div></div>
       <div class="row" style="gap:6px"><button class="btn sm" data-act="kk-peer-edit" data-id="${esc(x.id)}">Ubah</button><button class="btn sm" data-act="kk-peer-hapus" data-id="${esc(x.id)}">Cabut</button></div></div>`).join(""):`<div class="small muted">Belum ada penilai peer yang ditunjuk.</div>`}</div>`;
@@ -4655,6 +4655,22 @@ function kkPeerModal(id){
     <div class="row" style="margin-top:12px"><button class="btn" data-act="close">Batal</button><button class="btn primary" data-act="kk-peer-simpan">Simpan</button></div>`);
   kkPeerN();
 }
+function kkTgtModal(){
+  const L=S.pegawai.filter(x=>x.dinilai!==false&&FORMS[x.bagian]).sort((a,b)=>String(a.nama).localeCompare(String(b.nama)));
+  K.kkTgt={t:"",sel:new Set()};
+  openModal(`<h2>Pilih penilai untuk satu orang</h2><div class="small muted">Pilih orang yang dinilai, lalu centang rekan yang menjadi penilainya (satu tim maupun luar tim).</div>
+    <label class="f">Orang yang dinilai</label><select id="ktT"><option value="">— pilih —</option>${L.map(x=>`<option value="${esc(x.id)}">${esc(x.nama)} · ${esc(pimKonter(x))}</option>`).join("")}</select>
+    <div id="ktB" class="small muted" style="margin-top:10px">Pilih orangnya dulu.</div>
+    <div class="row" style="margin-top:12px"><button class="btn" data-act="close">Batal</button><button class="btn primary" data-act="kk-tgt-simpan">Simpan</button></div>`);
+}
+function kkTgtIsi(){
+  const T=K.kkTgt, t=S.pegawai.find(x=>x.id===T.t), b=$("#ktB"); if(!b) return; if(!t){ b.innerHTML="Pilih orangnya dulu."; return; }
+  const ops=S.pegawai.filter(x=>x.id!==t.id&&x.peran!=="pimpinan").sort((a,c)=>String(a.nama).localeCompare(String(c.nama)));
+  T.sel=new Set(ops.filter(x=>kkPeerIds(x).includes(t.id)).map(x=>x.id)); T.awal=new Set(T.sel);
+  b.innerHTML=`<input type="search" id="ktQ" placeholder="Cari nama…" autocomplete="off"><div id="ktL" class="no-cari" style="max-height:40vh;overflow:auto;margin-top:6px">${ops.map(x=>{ const tim=!!x.divisi&&kkSatuTim(x,t); return `<label class="row kt-i" data-n="${esc(cariNorm(x.nama))}" data-tim="${tim?1:0}" style="gap:8px;padding:6px 2px;flex-wrap:nowrap"><input type="checkbox" data-kt="${esc(x.id)}" ${T.sel.has(x.id)?"checked":""}><span>${esc(x.nama)} <span class="small muted">${esc(pimKonter(x))}</span> <span class="chip ${tim?"g":"n"}">${tim?"Satu tim":"Luar tim"}</span></span></label>`; }).join("")}</div><div id="ktN" class="small" style="margin-top:6px"></div>`;
+  kkTgtN();
+}
+function kkTgtN(){ const n=$("#ktN"); if(!n||!K.kkTgt) return; let a=0,c=0; document.querySelectorAll("#ktL .kt-i").forEach(r=>{ if(r.querySelector("input").checked){ r.dataset.tim==="1"?a++:c++; } }); n.textContent=`Terpilih: ${a} satu tim · ${c} luar tim`; }
 function kkPeerN(){ const n=$("#kpN"); if(n&&K.kkPeer) n.textContent=K.kkPeer.sel.size+" rekan dipilih"; }
 function kkHRD(){
   const head=periodBar();
@@ -4680,6 +4696,13 @@ async function kkEkspor(){
 function vNilaiKK(){ return wrapV(isHRD()?kkHRD():kkLayar(), {narrow:!isHRD()}); }
 
 Object.assign(ACT,{
+  "kk-peer-tgt"(){ kkTgtModal(); },
+  async "kk-tgt-simpan"(el){ const T=K.kkTgt; if(!T?.t) return toast("Pilih orang yang dinilai dulu","err");
+    const sel=new Set([...document.querySelectorAll("#ktL input:checked")].map(i=>i.dataset.kt)); if(!sel.size) return toast("Pilih minimal satu penilai","err");
+    const ubah=S.pegawai.filter(x=>x.id!==T.t && (sel.has(x.id)!==kkPeerIds(x).includes(T.t)));
+    for(const x of ubah){ const n=kkPeerIds(x).filter(i=>i!==T.t); if(sel.has(x.id)) n.push(T.t); if(n.length>40) return toast("Penilai "+x.nama+" sudah menilai 40 orang","err"); }
+    el.disabled=true; try{ for(const x of ubah){ const n=kkPeerIds(x).filter(i=>i!==T.t); if(sel.has(x.id)) n.push(T.t); await API.savePegawai({id:x.id,menilaiPeer:n},null); }
+      S.pegawai=await API.listPegawai(); closeModal(); render(false); toast(ubah.length?"Penunjukan tersimpan ✓":"Tidak ada perubahan","ok"); }catch(e){ console.error(e); toast("Gagal menyimpan: "+(e.code||e.message),"err"); el.disabled=false; } },
   "kk-peer-edit"(el){ kkPeerModal(el.dataset.id); },
   async "kk-peer-simpan"(el){ const P=K.kkPeer; const id=P.id||$("#kpR").value; if(!id) return toast("Pilih penilainya dulu","err");
     const ids=[...P.sel].filter(x=>x!==id); if(!ids.length) return toast("Pilih minimal satu rekan","err"); if(ids.length>40) return toast("Maksimal 40 rekan per penilai","err");
@@ -4730,6 +4753,9 @@ document.addEventListener("input",e=>{ const b=e.target.closest?.(".cari-box"); 
 
 document.addEventListener("change",e=>{ const c=e.target; if(c.dataset?.kp!==undefined && K.kkPeer){ c.checked?K.kkPeer.sel.add(c.dataset.kp):K.kkPeer.sel.delete(c.dataset.kp); kkPeerN(); } });
 document.addEventListener("input",e=>{ if(e.target.id==="kpQ"){ const q=cariNorm(e.target.value); document.querySelectorAll("#kpL .kp-i").forEach(r=>{ r.hidden=!!q && !q.split(" ").every(k=>r.dataset.n.includes(k)); }); } });
+
+document.addEventListener("change",e=>{ const t=e.target; if(t.id==="ktT"&&K.kkTgt){ K.kkTgt.t=t.value; kkTgtIsi(); } if(t.dataset?.kt!==undefined) kkTgtN(); });
+document.addEventListener("input",e=>{ if(e.target.id==="ktQ"){ const q=cariNorm(e.target.value); document.querySelectorAll("#ktL .kt-i").forEach(r=>{ r.hidden=!!q && !q.split(" ").every(k=>r.dataset.n.includes(k)); }); } });
 
 window.__app = {S, K, analisa, FORMS, predikat, stAbsen, kpiTotal, sanitizeHtml, flushJurnal, infoBaru};   // untuk pengujian
 boot();
