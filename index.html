@@ -577,7 +577,7 @@ const FIREBASE_CONFIG = {
 };
 const HRD_EMAIL = "hrd@kpi-dm-cilacap.app";   // harus sama dengan yang ada di firestore.rules
 const HRD_USERNAME = "hrd";                    // yang diketik HRD di kolom Username
-const BUILD = {id:"v10-P3.0", ts:"2026-12-30 17:26 WIB"};
+const BUILD = {id:"v10-P3.0", ts:"2026-12-30 17:33 WIB"};
 const RULES_VER = "R10-P4";
 const APP_TITLE = "DMP Cilacap";
 const APP_SUB = "Duta Mode People Cilacap";
@@ -4440,7 +4440,7 @@ function fsDariTeks(txt){
   return out;
 }
 async function fsDariFile(f){
-  if(/\.xlsx?$/i.test(f.name)){ const X=await LIB.xlsx(); const wb=X.read(await f.arrayBuffer(),{cellDates:false}); const ws=wb.Sheets[wb.SheetNames[0]]; return fsDariTeks(X.utils.sheet_to_csv(ws,{FS:";",blankrows:false})); }
+  if(/\.xlsx?$/i.test(f.name)){ await LIB.xlsx(); const X=window.XLSX; const wb=X.read(await f.arrayBuffer(),{cellDates:false}); const ws=wb.Sheets[wb.SheetNames[0]]; return fsDariTeks(X.utils.sheet_to_csv(ws,{FS:";",blankrows:false})); }
   return fsDariTeks(await f.text());
 }
 function fsPetaPin(){ const m=new Map(); S.pegawai.forEach(p=>{ if(p.pinMesin!=null&&String(p.pinMesin).trim()!=="") m.set(fsNrmPin(p.pinMesin),p); }); return m; }
