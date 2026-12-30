@@ -575,7 +575,7 @@ const FIREBASE_CONFIG = {
 };
 const HRD_EMAIL = "hrd@kpi-dm-cilacap.app";   // harus sama dengan yang ada di firestore.rules
 const HRD_USERNAME = "hrd";                    // yang diketik HRD di kolom Username
-const BUILD = {id:"v10-P1.2", ts:"2026-12-22 15:58 WIB"};
+const BUILD = {id:"v10-P1.3", ts:"2026-12-30 15:54 WIB"};
 const RULES_VER = "R10-P2";
 const APP_TITLE = "DMP Cilacap";
 const APP_SUB = "Duta Mode People Cilacap";
@@ -4184,8 +4184,8 @@ function pimHRD(){
       <td>${r.st==="final"?`<button class="btn sm" data-act="pim-reopen" data-id="${esc(r.t.id)}">Buka kembali</button>`:""}</td></tr>`).join("")}</tbody></table></div>`;
 }
 function pimFotoHtml(fm){
-  const T=S.pegawai.filter(x=>x.dinilai!==false && FORMS[x.bagian]), ada=T.filter(t=>fm[t.id]).length;
-  return `<div class="card"><h2>Foto karyawan untuk Pak Romi</h2><div class="sub">Foto dikecilkan otomatis dan disimpan terpisah, hanya terbaca HRD dan penilai pimpinan. Namai file dengan nama karyawan agar otomatis cocok (mis. “Layla Zaskya.jpg”).</div>
+  const T=[...S.pegawai].sort((x,y)=>String(x.nama).localeCompare(String(y.nama))), ada=T.filter(t=>fm[t.id]).length;
+  return `<div class="card"><h2>Foto karyawan</h2><div class="sub">Foto dikecilkan otomatis dan disimpan terpisah, hanya terbaca HRD dan penilai pimpinan. Semua karyawan bisa diberi foto, termasuk Kepala dan Wakil. Namai file dengan nama karyawan agar otomatis cocok (mis. “Layla Zaskya.jpg”).</div>
     <div class="row sp" style="margin:8px 0"><span class="chip ${ada===T.length?"g":"y"}">${ada} dari ${T.length} sudah ada foto</span></div>
     <input type="file" id="pimFotoFiles" accept="image/*" multiple>
     <div id="pimFotoPrev"></div></div>
@@ -4193,14 +4193,14 @@ function pimFotoHtml(fm){
 }
 const pimNrm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\.[a-z0-9]{2,5}$/,"").replace(/[^a-z]+/g," ").trim();
 function pimCocok(fname){
-  const f=pimNrm(fname); if(!f) return ""; const P=S.pegawai.filter(p=>p.dinilai!==false && FORMS[p.bagian]);
+  const f=pimNrm(fname); if(!f) return ""; const P=S.pegawai;
   let m=P.filter(p=>pimNrm(p.nama)===f); if(m.length===1) return m[0].id;
   m=P.filter(p=>{ const n=pimNrm(p.nama); return n.startsWith(f)||f.startsWith(n); }); if(m.length===1) return m[0].id;
   const w=f.split(" "); m=P.filter(p=>{ const n=pimNrm(p.nama).split(" "); return w.every(x=>n.includes(x)); }); return m.length===1 ? m[0].id : "";
 }
 function pimFotoPrev(){
   const box=$("#pimFotoPrev"); if(!box) return; const Q=K.pimFQ||[]; if(!Q.length){ box.innerHTML=""; return; }
-  const P=S.pegawai.filter(p=>p.dinilai!==false && FORMS[p.bagian]);
+  const P=S.pegawai;
   box.innerHTML=`<div style="margin-top:10px">${Q.map((q,i)=>`<div class="row" style="flex-wrap:nowrap;gap:10px;align-items:center;margin-bottom:8px"><img class="pimg" src="${q.url}" alt="">
       <div class="small" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(q.file.name)}</div>
       <select data-pimfs="${i}" style="width:46%"><option value="">— pilih karyawan —</option>${P.map(p=>`<option value="${esc(p.id)}" ${q.id===p.id?"selected":""}>${esc(p.nama)}</option>`).join("")}</select></div>`).join("")}
