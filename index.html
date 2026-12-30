@@ -577,7 +577,7 @@ const FIREBASE_CONFIG = {
 };
 const HRD_EMAIL = "hrd@kpi-dm-cilacap.app";   // harus sama dengan yang ada di firestore.rules
 const HRD_USERNAME = "hrd";                    // yang diketik HRD di kolom Username
-const BUILD = {id:"v10-P4.3", ts:"2026-12-30 19:50 WIB"};
+const BUILD = {id:"v10-P5.0", ts:"2026-12-30 20:56 WIB"};
 const RULES_VER = "R10-P6";
 const APP_TITLE = "DMP Cilacap";
 const APP_SUB = "Duta Mode People Cilacap";
@@ -1322,7 +1322,7 @@ function vHomeHRD(){
     {label:"Belum mulai",value:A.raters.filter(r=>r.done===0).length,color:"#D7372B",key:"bel"}];
   const td = trendData(A);
   const kp = (cls,lb,v,tot,s,go) => `<button class="card kpi ${cls} lift click" data-act="go" data-v="${go}"><span class="go">›</span><div class="lb">${lb}</div><div class="v"><span class="cu" data-v="${v}">${v}</span>${tot!=null?`<span class="muted" style="font-size:15px;font-weight:600"> / ${tot}</span>`:""}</div><div class="s">${s}</div></button>`;
-  return hariIniHRD()+periodBar()+`
+  return hariIniHRD()+periodBar()+ikBeranda()+`
   <div class="grid g4 stag">
     ${kp("gr","Penilaian masuk",R.done,R.need,`${R.need?Math.round(R.done/R.need*100):0}% terisi`,"pantau")}
     ${kp("bl","Penilai selesai",R.rDone,A.raters.length,"menilai semua rekan","pantau")}
@@ -2057,7 +2057,7 @@ function hAbsen(){
   const dim=hariDalamBulan(bln), labels=[], vals=[], [yy,mm]=bln.split("-").map(Number);
   for(let d=1; d<=dim; d++){ const s=bln+"-"+pad2(d); if(s>todayStr()) break; labels.push(String(d)); const n=L.filter(r=>r.tgl===s).length; vals.push(n===0 && new Date(yy,mm-1,d).getDay()===0 ? null : n); }
   const rek=S.pegawai.map(p=>({p,...rekapOrang(L,p.id,bln,IZ[p.id]||{})}));
-  return nav+`
+  return ikImporBar()+nav+`
   <div class="grid g4 stag">${kpi("gr","Sudah absen",hadir,`dari ${rows.length} karyawan`)}${kpi("ye","Telat",telat,"melewati jam "+esc(S.cfg.jamMasuk))}${kpi("re","Belum absen",belum,izinN?`+ ${izinN} izin/cuti`:"belum ada catatan")}${kpi("bl","Di luar area",luar,S.cfg.kantorLat!=null?"radius "+S.cfg.kantorR+" m":"lokasi kantor belum diatur")}</div>
   <div class="charts stag" style="margin-top:14px">
     <div class="card"><h2>Status hari ini</h2><div class="sub">Ketuk irisan untuk melihat nama.</div>
@@ -4808,6 +4808,83 @@ async function kkAcak(t){
   document.querySelectorAll("#ktL input").forEach(i=>{ i.checked=pilih.has(i.dataset.kt); }); kkTgtN();
   toast(pilih.size<6?"Hanya "+pilih.size+" kandidat tersedia":"Terpilih secara acak ✓","ok");
 }
+
+/* ---------- Insight beranda HRD (absensi + penilaian) dan tombol impor Fingerspot ---------- */
+const ikBtnImpor = () => `<button class="btn primary sm" data-act="fs-modal">⬆ Impor data Fingerspot</button>`;
+const ikImporBar = () => `<div class="card no-print" style="margin-bottom:14px"><div class="row sp"><div><b>Data absensi dari mesin Fingerspot</b><div class="small muted">Tarik laporan di aplikasi Fingerspot.io (Excel), lalu impor di sini. Aman diulang, data tidak digandakan.</div></div>${ikBtnImpor()}</div></div>`;
+function ikModalImpor(){
+  openModal(`<div class="md-h"><h2>Impor data absensi Fingerspot</h2><button class="x" data-act="close">×</button></div>
+    <ol class="small" style="margin:6px 0 12px 18px;padding:0;line-height:1.7"><li>Di aplikasi <b>Fingerspot.io</b>: buka <b>Laporan</b>, pilih rentang tanggal, lalu unduh <b>Excel</b>.</li><li>Pilih file itu di bawah ini.</li><li>Jika ada nama yang belum terhubung, periksa pilihannya lalu tekan <b>Hubungkan semua yang terpilih</b>.</li><li>Jika ada saran shift, tekan <b>Terapkan semua saran</b>.</li></ol>
+    <input type="file" id="fsFile" accept=".xlsx,.xls,.csv,.txt"><div id="fsHasil"></div>`,"wide");
+}
+function ikHitung(){
+  const bln=S.pSel; if(!bln) return {kosong:true};
+  const L=ambil("absen",{bln},`absen|*|${bln}`), izL=ambil("izin",{},"izin|*|all"), KKD=kkDocs(), PIM=pimDocs();
+  if(!L||!izL||!KKD||!PIM) return null;
+  const IZ=izinMap(izL), hari=[...new Set(L.map(r=>r.tgl))].sort(), terakhir=hari[hari.length-1], t0=todayStr();
+  const by=new Map(); L.forEach(r=>(by.get(r.uid)||by.set(r.uid,[]).get(r.uid)).push(r));
+  const kkR=new Map(kkRows().map(r=>[r.t.id,r])), pimR=new Map(pimRows().map(r=>[r.t.id,r]));
+  const rows=S.pegawai.map(p=>{
+    const rs=by.get(p.id)||[]; let telat=0, mnt=0, tp=0; const jam=[];
+    rs.forEach(r=>{ const st=stAbsen(r); if(st?.telat){ telat++; mnt+=st.menit; } if(!r.pulang) tp++; else jam.push((r.pulang.ts-r.masuk.ts)/36e5); });
+    const ada=new Set(rs.map(r=>r.tgl)), exp=hari.filter(d=>d!==terakhir&&d!==t0&&jdCell(p.id,d)!=="libur"&&!IZ[p.id]?.[d]);
+    const k=kkR.get(p.id), pm=pimR.get(p.id);
+    return {p,hadir:rs.length,telat,mnt,tp,tanpa:exp.filter(d=>!ada.has(d)).length,exp:exp.length,tepat:rs.length?(rs.length-telat)/rs.length*100:null,jam:jam.length?avg(jam):null,rekan:k?.rata??null,pim:pm&&pm.st==="final"?pm.sk:null};
+  });
+  const aktif=rows.filter(r=>r.hadir>0), tot=sum(rows.map(r=>r.hadir)), totT=sum(rows.map(r=>r.telat));
+  const perHari=hari.map(d=>L.filter(r=>r.tgl===d).length);
+  const kkAll=[...kkR.values()], kkAda=kkAll.filter(r=>r.penilaiAda), pimAll=[...pimR.values()];
+  return {rows,aktif,tot,totT,hari,terakhir,perHari,
+    tepat:tot?(tot-totT)/tot*100:null, avgTelat:totT?sum(rows.map(r=>r.mnt))/totT:null, tanpaPulang:sum(rows.map(r=>r.tp)),
+    tanpaShift:S.pegawai.filter(p=>!p.shift&&by.has(p.id)).length,
+    kk:{lengkap:kkAda.filter(r=>r.fin>=r.penilaiAda).length,ada:kkAda.filter(r=>r.fin>0).length,total:kkAda.length},
+    pim:{final:pimAll.filter(r=>r.st==="final").length,total:pimAll.length}};
+}
+function ikTemuan(D){
+  const o=[], nm=r=>r.p.nama.split(" ")[0];
+  if(D.hari.length) o.push(["🗓",`Data absensi mesin tersedia ${D.hari.length} hari (terakhir ${fmtTgl(D.terakhir)}), ${D.aktif.length} dari ${S.pegawai.length} karyawan terekam.`]);
+  if(D.tepat!=null) o.push([D.tepat>=85?"✅":"⚠️",`Ketepatan waktu ${Math.round(D.tepat)}%${D.avgTelat!=null?`, rata-rata terlambat ${Math.round(D.avgTelat)} menit`:""}.`]);
+  if(D.tanpaShift>0) o.push(["⚠️",`${D.tanpaShift} karyawan belum punya shift, jadi keterlambatan dihitung dari jam umum ${esc(S.cfg.jamMasuk)} dan bisa tidak akurat. Tetapkan di Impor Fingerspot → Saran shift.`]);
+  const sering=[...D.rows].filter(r=>r.telat>=5).sort((a,b)=>b.telat-a.telat).slice(0,4); if(sering.length) o.push(["⏰",`Sering terlambat: ${sering.map(r=>`${esc(nm(r))} (${r.telat}x)`).join(", ")}.`]);
+  const tan=[...D.rows].filter(r=>r.tanpa>=3).sort((a,b)=>b.tanpa-a.tanpa).slice(0,4); if(tan.length) o.push(["📭",`Banyak hari tanpa scan: ${tan.map(r=>`${esc(nm(r))} (${r.tanpa} hari)`).join(", ")}. Periksa jadwal libur dan izin.`]);
+  if(D.tanpaPulang>0) o.push(["🚪",`${D.tanpaPulang} catatan masuk tanpa scan pulang.`]);
+  if(D.kk.total) o.push([D.kk.lengkap===D.kk.total?"✅":"📝",`Nilai Rekan: ${D.kk.lengkap} dari ${D.kk.total} karyawan sudah dinilai lengkap oleh semua penilainya.`]);
+  if(D.pim.total) o.push([D.pim.final===D.pim.total?"✅":"📝",`Nilai Pimpinan: ${D.pim.final} dari ${D.pim.total} karyawan sudah final.`]);
+  const nr=D.rows.filter(r=>r.rekan!=null).sort((a,b)=>b.rekan-a.rekan); if(nr.length>=2) o.push(["🏆",`Nilai Rekan tertinggi: ${esc(nr[0].p.nama)} (${fz(nr[0].rekan)}). Terendah: ${esc(nr[nr.length-1].p.nama)} (${fz(nr[nr.length-1].rekan)}).`]);
+  return o;
+}
+function ikBeranda(){
+  if(!S.pSel) return "";
+  const D=ikHitung(); if(!D) return `<div class="card empty">Memuat insight absensi dan penilaian…</div>`;
+  const nama=S.periode.find(p=>p.id===S.pSel)?.nama||S.pSel, ket=(c,l,v,s)=>`<div class="card kpi ${c}"><div class="lb">${l}</div><div class="v" style="font-size:26px">${v}</div><div class="s">${s}</div></div>`;
+  const labels=D.hari.map(d=>String(+d.slice(8)));
+  const rata=D.hari.length?Math.round(D.tot/D.hari.length):0;
+  return `<div class="card" style="margin-bottom:14px"><div class="row sp"><div><h2>Insight Kinerja · ${esc(nama)}</h2><div class="sub" style="margin:0">Gabungan absensi mesin dan penilaian (Nilai Rekan, Nilai Pimpinan).</div></div><div class="row no-print" style="gap:6px">${ikBtnImpor()}<button class="btn sm" data-act="ik-ekspor">⬇ Excel</button></div></div>
+    <div class="grid g4" style="margin-top:12px">
+      ${ket("gr","Rata-rata hadir / hari",rata,`${D.hari.length} hari data`)}
+      ${ket(D.tepat==null||D.tepat>=85?"gr":D.tepat>=70?"ye":"re","Ketepatan waktu",D.tepat==null?"–":Math.round(D.tepat)+"%",D.avgTelat!=null?`rata-rata telat ${Math.round(D.avgTelat)} mnt`:"belum ada data")}
+      ${ket("bl","Nilai Rekan lengkap",D.kk.total?`${D.kk.lengkap} / ${D.kk.total}`:"–",D.kk.total?`${D.kk.ada} sudah mulai dinilai`:"belum ada penilai")}
+      ${ket("ye","Nilai Pimpinan final",D.pim.total?`${D.pim.final} / ${D.pim.total}`:"–","Section 2 dari Pak Romi")}
+    </div>
+    <div style="margin-top:14px"><h3 style="margin:0 0 6px">Temuan utama</h3>${ikTemuan(D).map(([i,t])=>`<div class="small" style="padding:5px 0;border-top:1px solid var(--line)">${i} ${t}</div>`).join("")||`<div class="small muted">Belum ada data. Impor data Fingerspot dulu.</div>`}</div></div>
+  ${D.hari.length?`<div class="card" style="margin-bottom:14px"><h2>Kehadiran harian</h2><div class="sub">Jumlah karyawan yang ada scan tiap tanggal.</div>${lineChart([{name:"Hadir",color:"var(--g)",vals:D.perHari,fmt:v=>v+" orang"}],labels,0,Math.max(S.pegawai.length,1),"Belum ada data.")}</div>`:""}
+  <div class="card" style="margin-bottom:14px"><h2>Ringkasan per karyawan</h2><div class="sub">Klik judul kolom untuk mengurutkan. “Tanpa scan” tidak menghitung hari libur jadwal, izin disetujui, dan hari terakhir data.</div>
+    <div class="tw"><table class="t"><thead><tr><th>Nama</th><th>Konter</th><th class="num">Hadir</th><th class="num">Telat</th><th class="num">% tepat</th><th class="num">Tanpa pulang</th><th class="num">Tanpa scan</th><th class="num">Nilai Rekan</th><th class="num">Nilai Pimpinan</th></tr></thead><tbody>
+    ${[...D.rows].sort((a,b)=>String(a.p.nama).localeCompare(b.p.nama)).map(r=>`<tr><td>${esc(r.p.nama)}</td><td>${esc(pimKonter(r.p))}</td><td class="num" data-sort="${r.hadir}">${r.hadir}</td><td class="num" data-sort="${r.telat}">${r.telat}</td><td class="num" data-sort="${r.tepat??-1}">${r.tepat==null?"–":Math.round(r.tepat)+"%"}</td><td class="num" data-sort="${r.tp}">${r.tp}</td><td class="num" data-sort="${r.tanpa}">${r.tanpa}</td><td class="num" data-sort="${r.rekan??-1}">${fz(r.rekan)}</td><td class="num" data-sort="${r.pim??-1}">${fz(r.pim)}</td></tr>`).join("")}</tbody></table></div></div>`;
+}
+async function ikEkspor(){
+  const D=ikHitung(); if(!D||D.kosong) return toast("Data belum siap","err"); const per=S.periode.find(p=>p.id===S.pSel)?.nama||S.pSel;
+  await LIB.excel(); const wb=new window.ExcelJS.Workbook(); wb.creator="DMP Cilacap"; const r2=v=>v==null?"":Math.round(v*100)/100;
+  const head=["Nama","Konter","Hadir (hari)","Telat (kali)","% Tepat waktu","Rata-rata jam kerja","Masuk tanpa pulang","Hari tanpa scan","Nilai Rekan (1–5)","Nilai Pimpinan S2 (1–5)"];
+  const rows=[...D.rows].sort((a,b)=>String(a.p.nama).localeCompare(b.p.nama)).map(r=>[r.p.nama,pimKonter(r.p),r.hadir,r.telat,r2(r.tepat),r2(r.jam),r.tp,r.tanpa,r2(r.rekan),r2(r.pim)]);
+  await exlTabel(wb,"Insight Kinerja",{judul:"Insight Kinerja · Absensi dan Penilaian",sub:"Periode "+per+" · dibuat "+tglCetak(),head,rows,widths:[26,24,12,12,14,16,16,14,16,18],center:[2,3,4,5,6,7,8,9]});
+  simpanBlob("Insight-Kinerja-DMP-"+S.pSel+".xlsx",new Blob([await wb.xlsx.writeBuffer()],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));
+  toast("Excel diunduh ✓","ok");
+}
+Object.assign(ACT,{
+  "fs-modal"(){ K.fsRes=null; ikModalImpor(); },
+  async "ik-ekspor"(el){ el.disabled=true; try{ await ikEkspor(); }catch(e){ console.error(e); toast("Gagal mengekspor: "+(e.message||e),"err"); } finally{ el.disabled=false; } }
+});
 
 window.__app = {S, K, analisa, FORMS, predikat, stAbsen, kpiTotal, sanitizeHtml, flushJurnal, infoBaru};   // untuk pengujian
 boot();
