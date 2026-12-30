@@ -548,6 +548,8 @@ ol.st{padding-left:20px;margin:10px 0} ol.st li{margin:6px 0}
 .sc9{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}
 .sc9 button{min-height:46px;border:1px solid var(--line,#d7dfd9);border-radius:10px;background:#fff;font-weight:700;font-size:13px;padding:0;cursor:pointer;color:#17261E}
 .sc9 button.on{background:#1B8A3D;color:#fff;border-color:#1B8A3D}.sc9 button:disabled{opacity:.6;cursor:default}
+.cari-box{display:flex;align-items:center;gap:10px;margin:0 0 8px}.cari-box input{flex:1;min-width:0;padding:9px 12px;font-size:14px}.cari-n{white-space:nowrap}
+[hidden]{display:none!important}
 
 </style>
 </head>
@@ -575,7 +577,7 @@ const FIREBASE_CONFIG = {
 };
 const HRD_EMAIL = "hrd@kpi-dm-cilacap.app";   // harus sama dengan yang ada di firestore.rules
 const HRD_USERNAME = "hrd";                    // yang diketik HRD di kolom Username
-const BUILD = {id:"v10-P3.0", ts:"2026-12-30 17:08 WIB"};
+const BUILD = {id:"v10-P3.0", ts:"2026-12-30 17:26 WIB"};
 const RULES_VER = "R10-P4";
 const APP_TITLE = "DMP Cilacap";
 const APP_SUB = "Duta Mode People Cilacap";
@@ -1193,6 +1195,7 @@ function afterRender(anim){
   $$(".stag").forEach(el=>[...el.children].forEach((c,i)=>c.style.setProperty("--i",i)));
   if(anim) countUp($("#app"));
   if(S.form) updateProg();
+  pasangCari(app_());
   applyLang(app_());
 }
 const app_ = () => $("#app");
@@ -1453,7 +1456,7 @@ function vAtur(){
 }
 
 /* ===================== MODAL ===================== */
-function openModal(html, cls=""){ $("#modal").innerHTML = `<div class="bd" data-act="bd"><div class="md ${cls}" role="dialog" aria-modal="true">${html}</div></div>`; applyLang($("#modal")); }
+function openModal(html, cls=""){ $("#modal").innerHTML = `<div class="bd" data-act="bd"><div class="md ${cls}" role="dialog" aria-modal="true">${html}</div></div>`; pasangCari($("#modal")); applyLang($("#modal")); }
 function closeModal(){ $("#modal").innerHTML=""; document.body.classList.remove("print-detail"); }
 function modalList(title, sub, rows, act="detail"){
   openModal(`<div class="md-h"><div><h2>${esc(title)}</h2><div class="muted small">${esc(sub||"")}</div></div><button class="x" data-act="close">×</button></div>
@@ -4668,6 +4671,36 @@ Object.assign(ACT,{
     catch(e){ console.error(e); toast("Gagal membuka kembali ("+(e.code||e.message)+")","err"); } }
 });
 document.addEventListener("input",e=>{ if(e.target.id==="kkC" && K.kk){ K.kk.cat=e.target.value; K.kk.dirty=true; } });
+
+/* ---------- kotak cari otomatis untuk semua tabel dan daftar panjang ---------- */
+const CARI_MIN = 5;
+function cariNorm(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim(); }
+function cariTerap(box){
+  const inp=box.querySelector("input"), q=cariNorm(inp.value), tgt=box._tgt, key=box.dataset.k; (K.cq=K.cq||{})[key]=inp.value;
+  const items=tgt.isTable ? [...tgt.el.querySelectorAll("tbody tr")] : [...tgt.el.children].filter(c=>!c.classList.contains("cari-kosong"));
+  const kata=q.split(" ").filter(Boolean); let n=0;
+  items.forEach(r=>{ const t=cariNorm(r.textContent), ok=kata.every(k=>t.includes(k)); r.hidden=!ok; if(ok) n++; });
+  const info=box.querySelector(".cari-n"); if(info) info.textContent=q?`${n} dari ${items.length}`:"";
+  let ko=box.parentNode.querySelector(":scope > .cari-kosong[data-k='"+key+"']");
+  if(q&&!n){ if(!ko){ ko=document.createElement("div"); ko.className="small muted cari-kosong"; ko.dataset.k=key; ko.style.padding="10px 4px"; ko.textContent="Tidak ada yang cocok."; box.after(ko); } } else if(ko) ko.remove();
+}
+function pasangCari(root){
+  if(!root) return; const hal=(root.id||"r")+":"+(S.page||"x"); let i=0;
+  const cand=[...root.querySelectorAll("table.t, table.tbl, .stag")].filter(el=>!el.closest(".no-cari") && !el.classList.contains("jd") && !el.querySelector("table"));
+  cand.forEach(el=>{
+    const isTable=el.tagName==="TABLE", n=isTable?el.querySelectorAll("tbody tr").length:[...el.children].filter(c=>c.classList.contains("person")||c.tagName==="BUTTON"||c.classList.contains("row")).length;
+    if(n<CARI_MIN) return;
+    if(!isTable && !el.querySelector(".person")) return;
+    const anchor=isTable ? (el.parentElement && el.parentElement!==root && getComputedStyle(el.parentElement).overflowX!=="visible" ? el.parentElement : el) : el;
+    if(anchor.previousElementSibling?.classList?.contains("cari-box")) return;
+    if(root.querySelector("#pimQ") && el.closest("#pimList")) return;   // daftar Pak Romi sudah punya kotak cari sendiri
+    const key=hal+"#"+(i++)+"#"+cariNorm(el.querySelector("th")?.textContent||el.querySelector(".person b")?.textContent?.slice(0,0)||"").slice(0,20), box=document.createElement("div"); box.className="cari-box no-print"; box.dataset.k=key;
+    box.innerHTML=`<input type="search" placeholder="Cari nama atau kata kunci…" autocomplete="off" aria-label="Cari di tabel"><span class="cari-n small muted"></span>`;
+    box._tgt={el,isTable}; anchor.parentNode.insertBefore(box,anchor);
+    const inp=box.querySelector("input"); inp.value=(K.cq&&K.cq[key])||""; if(inp.value) cariTerap(box);
+  });
+}
+document.addEventListener("input",e=>{ const b=e.target.closest?.(".cari-box"); if(b && b._tgt) cariTerap(b); });
 
 window.__app = {S, K, analisa, FORMS, predikat, stAbsen, kpiTotal, sanitizeHtml, flushJurnal, infoBaru};   // untuk pengujian
 boot();
