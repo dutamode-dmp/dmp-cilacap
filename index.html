@@ -577,7 +577,7 @@ const FIREBASE_CONFIG = {
 };
 const HRD_EMAIL = "hrd@kpi-dm-cilacap.app";   // harus sama dengan yang ada di firestore.rules
 const HRD_USERNAME = "hrd";                    // yang diketik HRD di kolom Username
-const BUILD = {id:"v10-P4.0", ts:"2026-12-30 18:13 WIB"};
+const BUILD = {id:"v10-P4.2", ts:"2026-12-30 19:41 WIB"};
 const RULES_VER = "R10-P6";
 const APP_TITLE = "DMP Cilacap";
 const APP_SUB = "Duta Mode People Cilacap";
@@ -4433,10 +4433,10 @@ function fsDariTeks(txt){
   const dl=[";","\t",","].map(d=>[d,(L[0].split(d).length)]).sort((a,b)=>b[1]-a[1])[0][0];
   const rows=L.map(l=>l.split(dl).map(c=>c.replace(/^"|"$/g,"").trim()));
   const h=rows[0].map(c=>c.toLowerCase());
-  let ip=h.findIndex(c=>/^(pin|id|no\.? ?id|user ?id|nip)/.test(c)), iw=h.findIndex(c=>/scan|waktu|tanggal|date|time|jam/.test(c)), iw2=-1, start=1;
+  let ip=h.findIndex(c=>/^(pin|id|no\.? ?id|user ?id|nip)/.test(c)), inm=h.findIndex(c=>/^(nama|name)/.test(c)), iw=h.findIndex(c=>/scan|waktu|tanggal|date|time|jam/.test(c)), iw2=-1, start=1;
   if(ip<0||iw<0){ ip=0; iw=1; start=/^\d/.test(rows[0][0]||"")?0:1; }
   else { const jm=h.findIndex((c,i)=>i!==iw&&/jam|time/.test(c)); if(jm>=0 && /tanggal|date/.test(h[iw]) && !/jam|time/.test(h[iw])) iw2=jm; }
-  const out=[]; for(let i=start;i<rows.length;i++){ const r=rows[i]; let t=fsParseWaktu(iw2>=0 ? (r[iw]+" "+r[iw2]) : r[iw]); if(!t && rows[0].length>iw+1) t=fsParseWaktu((r[iw]||"")+" "+(r[iw+1]||"")); if(t&&r[ip]) out.push({pin:fsNrmPin(r[ip]),tgl:t.tgl,jam:t.jam,verify:""}); }
+  const out=[]; for(let i=start;i<rows.length;i++){ const r=rows[i]; let t=fsParseWaktu(iw2>=0 ? (r[iw]+" "+r[iw2]) : r[iw]); if(!t && rows[0].length>iw+1) t=fsParseWaktu((r[iw]||"")+" "+(r[iw+1]||"")); if(t&&r[ip]) out.push({pin:fsNrmPin(r[ip]),tgl:t.tgl,jam:t.jam,verify:"",nama:inm>=0?(r[inm]||""):""}); }
   return out;
 }
 async function fsDariFile(f){
@@ -4449,20 +4449,23 @@ function fsPetaPin(){ const m=new Map(); S.pegawai.forEach(p=>{ if(p.pinMesin!=n
 async function fsProses(scans){
   const R={scan:scans.length,baru:0,ubah:0,lewat:0,gagal:0,tanpaPin:[],hari:0};
   const peta=fsPetaPin(), grup=new Map(), unk=new Map();
-  scans.forEach(s=>{ const p=peta.get(s.pin); if(!p){ const u=unk.get(s.pin)||{pin:s.pin,n:0}; u.n++; unk.set(s.pin,u); return; }
+  scans.forEach(s=>{ const p=peta.get(s.pin); if(!p){ const u=unk.get(s.pin)||{pin:s.pin,n:0,nama:s.nama||""}; u.n++; unk.set(s.pin,u); return; }
     const k=p.id+"__"+s.tgl, g=grup.get(k)||{uid:p.id,tgl:s.tgl,ts:[]}; g.ts.push(fsWib(s.tgl,s.jam)); grup.set(k,g); });
   R.tanpaPin=[...unk.values()].sort((a,b)=>b.n-a.n); R.hari=grup.size;
   const bulan=[...new Set([...grup.values()].map(g=>g.tgl.slice(0,7)))], ada=new Map();
   for(const b of bulan){ const L=await API.list("absen",{bln:b}); L.forEach(r=>ada.set(r._id,r)); }
+  const kerja=[];
   for(const [id,g] of grup){
     const ts=g.ts.sort((a,b)=>a-b), first=ts[0], last=ts[ts.length-1], punyaPulang=(last-first)>=60*60000, bln=g.tgl.slice(0,7), e=ada.get(id);
-    try{
-      if(!e){ const d={uid:g.uid,bln,tgl:g.tgl,masuk:{ts:first,sumber:"mesin"},ts:first,sumber:"mesin"}; if(punyaPulang) d.pulang={ts:last,sumber:"mesin"}; await API.put("absen",id,d,false); R.baru++; }
-      else if(e.sumber==="mesin"){ const d={uid:g.uid,bln,tgl:g.tgl,masuk:{ts:first,sumber:"mesin"},ts:first,sumber:"mesin"}; if(punyaPulang) d.pulang={ts:last,sumber:"mesin"};
-        if(e.masuk?.ts===d.masuk.ts && (e.pulang?.ts||0)===(d.pulang?.ts||0)) R.lewat++; else { await API.put("absen",id,d,false); R.ubah++; } }
-      else if(!e.pulang && punyaPulang){ await API.put("absen",id,{uid:e.uid,bln:e.bln,tgl:e.tgl,masuk:e.masuk,ts:e.ts,pulang:{ts:last,sumber:"mesin"}},false); R.ubah++; }
-      else R.lewat++;
-    }catch(err){ console.error(err); R.gagal++; }
+    if(!e){ const d={uid:g.uid,bln,tgl:g.tgl,masuk:{ts:first,sumber:"mesin"},ts:first,sumber:"mesin"}; if(punyaPulang) d.pulang={ts:last,sumber:"mesin"}; kerja.push([id,d,"baru"]); }
+    else if(e.sumber==="mesin"){ const d={uid:g.uid,bln,tgl:g.tgl,masuk:{ts:first,sumber:"mesin"},ts:first,sumber:"mesin"}; if(punyaPulang) d.pulang={ts:last,sumber:"mesin"};
+      if(e.masuk?.ts===d.masuk.ts && (e.pulang?.ts||0)===(d.pulang?.ts||0)) R.lewat++; else kerja.push([id,d,"ubah"]); }
+    else if(!e.pulang && punyaPulang) kerja.push([id,{uid:e.uid,bln:e.bln,tgl:e.tgl,masuk:e.masuk,ts:e.ts,pulang:{ts:last,sumber:"mesin"}},"ubah"]);
+    else R.lewat++;
+  }
+  for(let i=0;i<kerja.length;i+=15){
+    if(kerja.length>30) fsTampil({tes:`Menyimpan data absensi ${Math.min(i+15,kerja.length)} dari ${kerja.length}…`});
+    await Promise.all(kerja.slice(i,i+15).map(async([id,d,jenis])=>{ try{ await API.put("absen",id,d,false); R[jenis==="baru"?"baru":"ubah"]++; }catch(err){ console.error(err); R.gagal++; } }));
   }
   Object.keys(K.c).filter(k=>k.startsWith("absen")).forEach(k=>delete K.c[k]);
   return R;
@@ -4504,25 +4507,60 @@ function vAturFs(){
     <div class="row" style="margin-top:8px"><input type="file" id="fsFile" accept=".csv,.txt,.xlsx,.xls"></div>
     <div id="fsHasil">${fsHasilHtml(R)}</div></div>`;
 }
+/* ---- saran shift dari pola scan ---- */
+const fsMed = a => { const b=[...a].sort((x,y)=>x-y); return b.length ? b[Math.floor((b.length-1)/2)] : null; };
+const fsJam = m => pad2(Math.floor(m/60))+":"+pad2(Math.round(m%60));
+const fsBulatMasuk = m => Math.floor((m+20)/60)*60, fsBulatPulang = m => Math.round(m/60)*60;
+function fsSaranShift(scans){
+  const peta=fsPetaPin(), g=new Map();
+  scans.forEach(sc=>{ const p=peta.get(sc.pin); if(!p) return; const k=p.id+"|"+sc.tgl; (g.get(k)||g.set(k,{p,ts:[]}).get(k)).ts.push(fsWib(sc.tgl,sc.jam)); });
+  const per=new Map();
+  g.forEach(v=>{ const t=v.ts.sort((a,b)=>a-b), w=x=>Math.floor(((x+7*3600e3)%86400e3)/6e4), o=per.get(v.p.id)||per.set(v.p.id,{p:v.p,m:[],pl:[]}).get(v.p.id);
+    o.m.push(w(t[0])); if(t.length>1 && t[t.length-1]-t[0]>=3600e3) o.pl.push(w(t[t.length-1])); });
+  return [...per.values()].map(o=>({p:o.p,hari:o.m.length,masuk:fsMed(o.m),pulang:fsMed(o.pl)})).filter(o=>o.masuk!=null).sort((a,b)=>a.masuk-b.masuk||String(a.p.nama).localeCompare(b.p.nama));
+}
+function fsSaranHtml(sc){
+  if(!sc?.length) return "";
+  const SH=S.cfg.shifts||[], dekat=(m,pl)=>{ let b=null,d=1e9; const bm=fsBulatMasuk(m); SH.forEach(x=>{ const a=Math.abs(jamKeMenit(x.masuk)-bm), c=pl!=null?Math.abs(jamKeMenit(x.pulang)-fsBulatPulang(pl)):0; if(a<=30 && c<=60 && a+c/2<d){ d=a+c/2; b=x; } }); return b; };
+  const ada=sc.filter(o=>o.p.shift!==undefined&&o.p.shift!==""), baru=sc.filter(o=>!o.p.shift);
+  const tanpa=new Map(); baru.forEach(o=>{ if(dekat(o.masuk,o.pulang)) return; const k=fsJam(fsBulatMasuk(o.masuk))+"–"+(o.pulang!=null?fsJam(fsBulatPulang(o.pulang)):"17:00"); tanpa.set(k,(tanpa.get(k)||0)+1); });
+  return `<div class="card" style="margin-top:14px;background:var(--bg)"><h3 style="margin:0 0 4px">Saran shift dari pola scan</h3><div class="small muted">Jam masuk tengah (median) tiap karyawan dibandingkan dengan shift yang sudah ada, supaya keterlambatan tidak dihitung dari jam umum 08:00. Karyawan yang sudah punya shift tidak diubah.</div>
+    ${tanpa.size?`<div class="warn small" style="margin-top:8px">Belum ada shift untuk pola: ${[...tanpa.entries()].map(([k,n])=>`<b>${esc(k)}</b> (${n} orang) <button class="btn sm" data-act="fs-shift-buat" data-v="${esc(k)}">Buat shift ini</button>`).join(" · ")}</div>`:""}
+    <div class="row sp" style="margin:8px 0"><span class="small muted">${baru.length} karyawan belum punya shift${ada.length?` · ${ada.length} sudah punya`:""}</span><button class="btn primary sm" data-act="fs-shift-semua">Terapkan semua saran</button></div>
+    <div style="overflow:auto;max-height:50vh"><table class="tbl" style="width:100%"><thead><tr><th>Nama</th><th>Pola scan</th><th>Hari</th><th>Shift saat ini</th><th>Saran</th></tr></thead><tbody>
+    ${sc.map(o=>{ const d=dekat(o.masuk,o.pulang), cur=SH.find(x=>x.k===o.p.shift); return `<tr><td>${esc(o.p.nama)}</td><td>${fsJam(o.masuk)}–${o.pulang!=null?fsJam(o.pulang):"?"}</td><td>${o.hari}</td><td>${cur?esc(cur.nama)+" "+esc(cur.masuk)+"–"+esc(cur.pulang):"<span class=muted>Bawaan</span>"}</td>
+      <td>${o.p.shift?"<span class=muted>tidak diubah</span>":d?`<span class="chip g" data-sg="${esc(o.p.id)}" data-sk="${esc(d.k)}">${esc(d.nama)} ${esc(d.masuk)}–${esc(d.pulang)}</span>`:"<span class=muted>belum ada shift cocok</span>"}</td></tr>`; }).join("")}</tbody></table></div></div>`;
+}
+function fsLev(a,b){ const d=Array.from({length:a.length+1},(_,i)=>[i]); for(let j=1;j<=b.length;j++) d[0][j]=j; for(let i=1;i<=a.length;i++) for(let j=1;j<=b.length;j++) d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)); return d[a.length][b.length]; }
+function fsCocok(nama){
+  const a=pimCocok(nama); if(a) return a; const f=pimNrm(nama); if(!f) return "";
+  const sk=S.pegawai.map(p=>({id:p.id,d:fsLev(f,pimNrm(p.nama))})).sort((x,y)=>x.d-y.d);
+  return sk.length && sk[0].d<=2 && (sk.length===1 || sk[1].d>sk[0].d) ? sk[0].id : "";
+}
 function fsHasilHtml(R){
   if(!R) return "";
   if(R.err) return `<div class="warn" style="margin-top:12px">${esc(R.err)}</div>${R.raw?`<details style="margin-top:8px"><summary class="small">Respons mentah dari Fingerspot</summary><pre style="white-space:pre-wrap;word-break:break-all;font-size:11px;max-height:200px;overflow:auto">${esc(R.raw)}</pre></details>`:""}`;
   if(R.tes) return `<div class="hint" style="margin-top:12px">${esc(R.tes)}</div>${R.raw?`<details style="margin-top:8px"><summary class="small">Respons mentah dari Fingerspot</summary><pre style="white-space:pre-wrap;word-break:break-all;font-size:11px;max-height:200px;overflow:auto">${esc(R.raw)}</pre></details>`:""}`;
   const P=S.pegawai.filter(p=>p.pinMesin==null||String(p.pinMesin).trim()==="").sort((a,b)=>a.nama.localeCompare(b.nama));
-  return `<div style="margin-top:12px"><div class="row" style="gap:8px"><span class="chip n">${R.scan} scan dibaca</span><span class="chip g">${R.baru} hari baru</span><span class="chip y">${R.ubah} diperbarui</span><span class="chip n">${R.lewat} tidak berubah</span>${R.gagal?`<span class="chip r">${R.gagal} gagal</span>`:""}</div>
-    ${R.tanpaPin.length?`<div class="warn small" style="margin-top:10px"><b>${R.tanpaPin.length} ID mesin belum terhubung ke karyawan.</b> Pilih karyawannya lalu tekan Hubungkan.</div>
-      <table class="tbl" style="width:100%;margin-top:6px"><thead><tr><th>ID di mesin</th><th>Jumlah scan</th><th>Karyawan</th><th></th></tr></thead><tbody>${R.tanpaPin.map((u,i)=>`<tr><td><b>${esc(u.pin)}</b></td><td>${u.n}</td><td><select data-fsp="${esc(u.pin)}"><option value="">– pilih –</option>${P.map(p=>`<option value="${esc(p.id)}">${esc(p.nama)}</option>`).join("")}</select></td><td><button class="btn sm" data-act="fs-hubung" data-pin="${esc(u.pin)}">Hubungkan</button></td></tr>`).join("")}</tbody></table>`:""}</div>`;
+  return `<div style="margin-top:12px"><div class="row" style="gap:8px"><span class="chip n">${R.scan} scan dibaca</span><span class="chip g">${R.baru} hari baru</span><span class="chip y">${R.ubah} diperbarui</span><span class="chip n">${R.lewat} tidak berubah</span>${R.gagal?`<span class="chip r">${R.gagal} gagal</span>`:""}</div>${fsSaranHtml(K.fsSaran)}
+    ${R.tanpaPin.length?`<div class="warn small" style="margin-top:10px"><b>${R.tanpaPin.length} ID mesin belum terhubung ke karyawan.</b> Karyawan yang namanya cocok sudah terpilih otomatis; periksa dulu, lalu tekan Hubungkan atau <button class="btn sm" data-act="fs-hubung-semua">Hubungkan semua yang terpilih</button></div>
+      <table class="tbl" style="width:100%;margin-top:6px"><thead><tr><th>ID di mesin</th><th>Nama di mesin</th><th>Jumlah scan</th><th>Karyawan</th><th></th></tr></thead><tbody>${R.tanpaPin.map((u,i)=>`<tr><td><b>${esc(u.pin)}</b></td><td>${esc(u.nama||"–")}</td><td>${u.n}</td><td><select data-fsp="${esc(u.pin)}"><option value="">– pilih –</option>${P.map(p=>`<option value="${esc(p.id)}" ${p.id===(u.nama?fsCocok(u.nama):"")?"selected":""}>${esc(p.nama)}</option>`).join("")}</select></td><td><button class="btn sm" data-act="fs-hubung" data-pin="${esc(u.pin)}">Hubungkan</button></td></tr>`).join("")}</tbody></table>`:""}</div>`;
 }
 async function fsMuat(){ if(K.fsMuat) return; K.fsMuat=true; try{ K.fsCfg=(await API.get("rahasiasys","fingerspot"))||{}; }catch(e){ console.error(e); K.fsCfg={}; } render(false); }
 function fsBacaForm(){ const c=K.fsCfg||{}; return {cloudId:($("#fsCloud")?.value||"").trim(), token:($("#fsToken")?.value||"").trim()||c.token||""}; }
 function fsTampil(R){ K.fsRes=R; const b=$("#fsHasil"); if(b) b.innerHTML=fsHasilHtml(R); }
 async function fsJalankan(scans,label){
   fsTampil({tes:"Memproses "+scans.length+" scan…"});
-  const R=await fsProses(scans); K.fsLast=scans; fsTampil(R); toast(label+": "+R.baru+" baru, "+R.ubah+" diperbarui","ok");
+  const R=await fsProses(scans); K.fsLast=scans; K.fsSaran=fsSaranShift(scans); fsTampil(R); toast(label+": "+R.baru+" baru, "+R.ubah+" diperbarui","ok");
   if(typeof render==="function" && !R.tanpaPin.length) render(false);
 }
 
 Object.assign(ACT,{
+  async "fs-shift-buat"(el){ const [a,b]=el.dataset.v.split("–"); const sh=[...(S.cfg.shifts||[]),{k:"s"+Date.now().toString(36),nama:"Shift "+a.replace(":00","")+"–"+b.replace(":00",""),masuk:a,pulang:b}];
+    try{ await API.saveConfig({shifts:sh}); S.cfg.shifts=sh; K.fsSaran=fsSaranShift(K.fsLast||[]); fsTampil(K.fsRes); render(false); toast("Shift dibuat ✓","ok"); }catch(e){ console.error(e); toast("Gagal membuat shift","err"); } },
+  async "fs-shift-semua"(el){ const L=[...document.querySelectorAll("[data-sg]")]; if(!L.length) return toast("Tidak ada saran yang bisa diterapkan","err");
+    el.disabled=true; try{ for(const x of L) await API.savePegawai({id:x.dataset.sg,shift:x.dataset.sk},null); S.pegawai=await API.listPegawai(); K.fsSaran=fsSaranShift(K.fsLast||[]); fsTampil(K.fsRes); render(false); toast(L.length+" karyawan diberi shift ✓","ok"); }
+    catch(e){ console.error(e); toast("Gagal menyimpan shift","err"); el.disabled=false; } },
   async "fs-simpan"(){
     const f=fsBacaForm(), sm=$("#fsSumber").value;
     if(!f.cloudId) return toast("Isi Cloud ID dulu","err");
@@ -4547,6 +4585,13 @@ Object.assign(ACT,{
     fsTampil({tes:"Menarik data dari Fingerspot…"});
     try{ const scans=await fsPanggil(f,dari,sampai); if(!scans.length) return fsTampil({err:"Tidak ada scan terbaca pada rentang itu (atau bentuk respons belum dikenali).",raw:(K.fsRaw||"").slice(0,700)}); await fsJalankan(scans,"Sinkron"); }
     catch(e){ console.error(e); fsTampil({err:/Failed to fetch|NetworkError|Load failed/i.test(e.message)?"Browser tidak bisa menghubungi Fingerspot (kemungkinan diblokir CORS atau jaringan). Gunakan “Impor file”.":e.message}); }
+  },
+  async "fs-hubung-semua"(el){
+    const pasang=[...document.querySelectorAll("[data-fsp]")].filter(x=>x.value).map(x=>({id:x.value,pin:x.dataset.fsp}));
+    if(!pasang.length) return toast("Belum ada yang terpilih","err");
+    const dobel=pasang.filter((a,i)=>pasang.findIndex(b=>b.id===a.id)!==i); if(dobel.length) return toast("Ada karyawan yang dipilih dua kali: "+nmP(dobel[0].id),"err");
+    el.disabled=true; try{ for(const q of pasang) await API.savePegawai({id:q.id,pinMesin:q.pin},null); S.pegawai=await API.listPegawai(); toast(pasang.length+" ID terhubung ✓","ok"); if(K.fsLast) await fsJalankan(K.fsLast,"Terhubung"); else render(false); }
+    catch(e){ console.error(e); toast("Gagal menghubungkan","err"); el.disabled=false; }
   },
   async "fs-hubung"(el){
     const pin=el.dataset.pin, sel=document.querySelector(`[data-fsp="${CSS.escape(pin)}"]`), uid=sel?.value; if(!uid) return toast("Pilih karyawannya dulu","err");
